@@ -80,6 +80,9 @@ enableGitInfo = true
   pagerPath = "page"
 
 [params]
+  # Website chat (PULSE visitor-mode receptionist). Empty key = no widget. The owner creates the key in PULSE (Settings > Website chat),
+  # which pins it to this site origin; the key is public by design and can be revoked there.
+  siteChat = { src = "https://pulse.runink.org/site-chat/widget.js", key = "" }
   disablePostCSS = false
   # Body copy, not config: this is the fallback <meta name="description"> and it
   # reaches a reader as a search result and a shared link, so CONTENT.md rules 1

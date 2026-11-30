@@ -1,0 +1,16 @@
+{{- /* Website chat: the receptionist widget served by PULSE (visitor mode: approved public facts only, leads only).
+       Off unless [params.siteChat] key is set in hugo.toml. The key is public by design (origin-pinned, revocable).
+       PERSONA: each product page gets the assistant specialised on that product (face, pulse, tidde, river); every other
+       page gets the general receptionist. Set it per page with front matter `chatPersona`, otherwise it follows the path.
+       The persona only SELECTS which approved public facts and tone the server uses: no knowledge, prompt or rule is in this repo. */ -}}
+{{- with .Site.Params.siteChat }}{{ if and .key .src }}
+{{- $persona := "reception" }}
+{{- $path := "" }}{{ with $.File }}{{ $path = lower .Path }}{{ end }}
+{{- if $.Params.chatPersona }}{{ $persona = $.Params.chatPersona }}
+{{- else if hasPrefix $path "products/face" }}{{ $persona = "face" }}
+{{- else if hasPrefix $path "products/pulse" }}{{ $persona = "pulse" }}
+{{- else if or (hasPrefix $path "products/tide") (hasPrefix $path "products/tidde") }}{{ $persona = "tidde" }}
+{{- else if hasPrefix $path "river" }}{{ $persona = "river" }}
+{{- end }}
+<script async src="{{ .src }}" data-site-key="{{ .key }}" data-persona="{{ $persona }}"></script>
+{{- end }}{{ end -}}

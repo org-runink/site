@@ -70,6 +70,16 @@ We use what we collect to run the Runink Ecosystem.
 
 ---
 
+## Our Website Assistant
+
+Some pages of this site have a chat assistant that answers questions about what our products do and what they are worth to you. It is an automated assistant, not a person, and it says so. If you choose to leave your details so a person can follow up, we use them only to answer you.
+
+We do not record your IP address or your location when you chat normally. Chats are kept for a short time so the assistant can follow the conversation, with email addresses and phone numbers hidden.
+
+If someone uses the assistant to try to get at confidential information, or to probe or attack our systems, we record that attempt, including the visitor's IP address and approximate location (country and region), so we can protect our systems and our customers. We keep these records for 30 days, then erase them. Only a few authorised people can read them. We do not look the address up with any outside service, and we do not scan or contact the visitor. The approximate location comes from an offline database: IP Geolocation by [DB-IP](https://db-ip.com).
+
+---
+
 ## Data Security
 
 We put appropriate technical and organizational security measures in place to protect your personal information. But no way of sending data over the Internet is 100% secure.
