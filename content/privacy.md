@@ -76,7 +76,7 @@ Some pages of this site have a chat assistant that answers questions about what 
 
 We do not record your IP address or your location when you chat normally. Chats are kept for a short time so the assistant can follow the conversation, with email addresses and phone numbers hidden.
 
-If someone uses the assistant to try to get at confidential information, or to probe or attack our systems, we record that attempt, including the visitor's IP address and approximate location (country and region), so we can protect our systems and our customers. We keep these records for 30 days, then erase them. Only a few authorised people can read them. We do not look the address up with any outside service, and we do not scan or contact the visitor. The approximate location comes from an offline database: IP Geolocation by [DB-IP](https://db-ip.com).
+If someone uses the assistant to try to get at confidential information, or to probe or attack our systems, we record that attempt, including the visitor's IP address and approximate location (country and region), so we can protect our systems and our customers. We keep these records for 30 days, then erase them, unless we need them to establish, exercise or defend legal claims, in which case we keep them for as long as that takes and may share them with our lawyers, with the authorities and with the visitor's internet provider. Only a few authorised people can read them. We do not look the address up with any outside service, and we do not scan or contact the visitor. The approximate location comes from an offline database: IP Geolocation by [DB-IP](https://db-ip.com).
 
 ---
 
