@@ -16,7 +16,7 @@ description: "Runink River is a free, open-source workstation operating system f
 #
 # What changed from the page this replaces: Runink River used to be described here as
 # the Runink sovereignty server. It is the developer workstation now; the server image
-# that carries Runink TIDE is a separate, downstream distribution. The mascot and
+# that carries Runink TIDDE is a separate, downstream distribution. The mascot and
 # brand-files block moved to the river repository's own documentation (owner,
 # 2026-09-26: "put this within the river repo").
 #
@@ -49,7 +49,7 @@ description: "Runink River is a free, open-source workstation operating system f
 # with why an open-source workstation matters before naming the kernel.
 #
 # 2026-10-01 (mine): CONTENT.md rule 3 pass — same business-value/less-jargon restyle
-# already done to the TIDE/FACE/PULSE product pages, applied here. Changed: the ZFS
+# already done to the TIDDE/FACE/PULSE product pages, applied here. Changed: the ZFS
 # "boot environments" / "encryption root" vocabulary (hero promise, meta description,
 # the storage card body) into plain language — "an encrypted ZFS disk with snapshot
 # rollback" and "the whole disk is encrypted, and `/home` is encrypted separately" —
@@ -66,7 +66,7 @@ description: "Runink River is a free, open-source workstation operating system f
 # supervises everything" for the same reason, keeping "s6" as the stat label.
 # Left alone, on purpose: the "RIVER · Raft-Integrated Validated Event Runtime"
 # lockup — it is the same deliberate, owner-approved acronym-spelling pattern as
-# Runink TIDE's "Trusted Intelligence for Developer & Data Experience" lockup, and it is
+# Runink TIDDE's "Trusted Intelligence for Developer & Data Experience" lockup, and it is
 # repeated verbatim on the homepage (all four languages) and content/products/_index.md;
 # changing it here only would make this page disagree with the rest of the site, and
 # those pages are out of scope for a river.md-only pass. Also left alone: the
@@ -76,7 +76,7 @@ description: "Runink River is a free, open-source workstation operating system f
 # release-status or CTA wording touched: "Get the source" / "Read the
 # documentation" and their URLs are byte-for-byte what they were before this pass.
 #
-# 2026-10-03 (mine): business-value pass, same brief as the TIDE/FACE/PULSE pages. The
+# 2026-10-03 (mine): business-value pass, same brief as the TIDDE/FACE/PULSE pages. The
 # page now leads with the reader's week, not with the parts list: days lost setting up a
 # new machine (the installer split), a laptop that can't be trusted with sensitive data,
 # an update that breaks and costs a day, a long data job that slows to a crawl, code you
@@ -84,7 +84,7 @@ description: "Runink River is a free, open-source workstation operating system f
 # Each card names the burden, says what River does about it in plain verbs, and stops.
 # The rp.steps band is back, with no terminal block and no install command: it now holds
 # the three cost lines (no per-seat licence, hardware you own put to work, fewer lost
-# days), with no figures (CONTENT.md rule 1). Technology names (s6, ZFS, KDE Plasma,
+# days), with no figures (CONTENT.md rule 1). Technology names (s6, ZFS,
 # linux-runink) moved out of the hero and down to the card labels and bodies, where the
 # technical evaluator reads them. Every claim is one the cards already made, or the
 # river docs' feature pages state; nothing new. Still no install command, download or
@@ -116,7 +116,6 @@ rp:
     - { text: "Read the documentation", url: "https://docs.runink.org/river/", style: "ghost" }
   fine: "MIT userspace · GPL-2.0-only kernel · CDDL-1.0 ZFS · CC-BY-4.0 artwork"
   shots:
-    - { src: "/images/products/river/desktop.jpg", w: 1280, h: 800, bar: "Runink River · Plasma", alt: "The Runink River desktop: KDE Plasma on the river-lines wallpaper, with the Runink River mark in the corner." }
     - { src: "/images/products/river/installer-welcome.jpg", w: 1280, h: 800, bar: "Install Runink River", alt: "The graphical installer's welcome screen: choose English, Spanish, French or Portuguese and a keyboard layout, then Next." }
   mission: "You shouldn't have to trust an operating system you can't look inside. *So we opened ours.*"
   facts:
@@ -152,13 +151,14 @@ rp:
     intro: "We put no number here. Your own records show what each line costs you today."
     items:
       - { title: "No per-seat licence", body: "River is free and open source. Adding an analyst adds hardware, not an operating-system bill. **Opex.**" }
-      - { title: "Hardware you own, put to work", body: "Data and AI work that would go to a rented cloud workstation can run on the laptops and desktops you already bought. **Capex** you have spent, and **Opex** you don't add." }
+      - { title: "Hardware you own, put to work", body: "Data and AI work that would go to a rented cloud workstation can run on the laptops and desktops you already bought. That hardware is already paid for, and it adds no **Opex**." }
       - { title: "Fewer lost days", body: "Less time setting up machines, rebuilding after a bad update, or waiting on a slow job. Count it in staff hours. **Opex.**" }
   papers:
     heading: "See it for yourself"
     items:
       - { url: "https://docs.runink.org/river/", title: "Runink River documentation", note: "Install, features, the sandbox, the firewall and the release process.", cta: "Open the docs" }
       - { url: "https://github.com/org-runink/river", title: "Source on GitHub", note: "The distribution, the installer, install.sh and the KEYS file.", cta: "Open the repository" }
+      - { url: "/river/kernel/", title: "linux-runink, the kernel", note: "How it differs from linux-zen, and how to install it on Arch Linux from the AUR.", cta: "Read about the kernel" }
   final:
     heading: "Want Runink River on your team's machines?"
     body: "Tell us about the work your developers and analysts do, and the hardware they do it on. We will walk you through Runink River on a machine like theirs."

@@ -15,9 +15,23 @@ At Runink, we take your privacy seriously. This policy explains how we collect, 
 
 ## Other Runink Apps
 
-The Luna mobile app is published separately and handles a different kind of
-data. It is covered by [the Luna privacy policy](/luna-privacy/), not by this
-one.
+Runink's mobile apps are published separately and each has its own policy for
+what the app itself handles:
+
+*   **FACE** (`org.runink.face`): sign-in, the camera, the microphone and what
+    stays on the phone are covered by [the FACE privacy policy](/face-privacy/).
+    This policy still covers your organisation's account and the operational
+    data FACE processes for it.
+*   **PULSE** (`org.runink.pulse`): sign-in, what you make in PULSE, connected
+    accounts and voice commands are covered by
+    [the PULSE privacy policy](/pulse-privacy/).
+*   **Runink TIDDE** (`org.runink.tide`): sign-in, what you do in the console and
+    what stays on your device are covered by
+    [the TIDDE privacy policy](/tide-privacy/).
+*   **Luna** (`org.runink.luna`) handles a different kind of data and is
+    covered by [the Luna privacy policy](/luna-privacy/), not by this one.
+
+To ask for an account to be deleted, see [Delete your account](/account-deletion/).
 
 ---
 
@@ -118,7 +132,7 @@ We may update this policy from time to time. We will tell you about a change by 
 
 Do you have a question about this policy? Here is how to reach us.
 
-*   **Email:** privacy@runink.org
+*   **Email:** contact@runink.org
 *   **Mailing Address:** Email us to ask for our current mailing address.
 
-*Last Updated: January 2026*
+*Last Updated: November 2026*

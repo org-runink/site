@@ -57,9 +57,12 @@ removed the same way.
   step goals, and level-up records.
 * Training plans and nutrition plans, including the calorie and macronutrient
   targets derived from them.
-* Your body mass, when you give it, is used to compute nutrition targets. It is
-  not stored as a separate field, but it will appear inside whatever you typed
-  and inside the plan's written rationale.
+* Your body measurements, when you give them, are stored as records in your profile: weight, body fat and the other
+  figures a scale or Health Connect reports, tape-measure circumferences (waist, hip, chest, neck, thigh, upper arm)
+  and two ratios the server works out from them (waist to height, waist to hip). Each record says where it came from:
+  typed by you, read from a photo, or from Health Connect. Nothing is filled in for you, and a ratio is worked out only
+  when both figures it needs are there. Your body mass is also used to compute nutrition targets, and it will appear
+  inside whatever you typed and inside the plan's written rationale.
 
 ### Photos and video
 
@@ -67,6 +70,15 @@ removed the same way.
   still frames — are sent to our servers, read by our own vision model, and
   then discarded. **We do not keep the image.** What we keep is the resulting
   text (for example "Meal analysis: …"), stored as part of your conversation.
+* **Photos that read a number.** A photo of a nutrition label, of a tape measure held against you, or of the screen of a
+  smart scale or a ring's app is sent to our servers and read by our own vision model for the numbers printed on it,
+  then discarded: **we do not keep the image**. For a tape measure you say which part of the body it is for; Luna never
+  decides that from the picture. Nothing from these reads is saved until you have looked at it and confirmed it, and
+  a scale or ring screen is read figure by figure, so you can leave out any one. A score a vendor prints (a sleep or
+  readiness score, for example) is not read.
+* **Documents and animals or plants.** A document you attach (for example a PDF of a plan, a resume or a program sheet) is
+  turned into page images on your phone, sent to our vision model and used for that reply; a photo of an animal or a
+  plant is read the same way. We do not keep these images either.
 * Photos are normally resized and re-encoded before upload, which removes
   camera metadata such as GPS tags. If the app cannot decode the file (some
   iPhone HEIC photos), the **original file is uploaded unchanged, including any
@@ -100,25 +112,62 @@ position.
 * The permission is requested the first time you press start, and you can
   refuse it. Refusing disables the tracker and nothing else.
 
-### Steps, on Android
+### Health Connect, on Android
 
-Luna reads your **step count** from **Health Connect**, Android's own health
-data store, so that you never have to type it. This needs your explicit
-permission, granted through Health Connect's own dialog, and you can withdraw
-it there at any time without uninstalling Luna.
+Luna can read some of your health and fitness data from **Health Connect**,
+Android's own health data store, so that you never have to type it. This is how
+a step counter, a smart scale or a ring such as a RingConn reaches Luna: the
+device writes into Health Connect, and Luna reads from there. Luna does not
+talk to those devices directly.
 
-* Luna reads **two numbers**: your step total for today and your step total for
-  yesterday, each for your local day. Nothing else — no heart rate, no sleep,
-  no weight, no exercise sessions, no other health data type.
-* Luna **only reads. It never writes anything into Health Connect.**
-* Those totals **are sent to our servers** and stored in your habit journal, so
-  your streak, your habit score and your coaching can use them. This is health
-  data, and we count it as such.
-* Withdrawing the permission stops the reading immediately. Step totals already
-  journaled stay until you delete your data (see "How long we keep it").
+Each group below is asked for separately, through Health Connect's own dialog,
+so you can allow steps and refuse the rest. You can withdraw any of it there at
+any time without uninstalling Luna.
+
+* **Steps.** Your step total for today and for yesterday, each for your local
+  day. Read when you tap, and again when you open Luna once you have allowed it.
+* **Body measurements.** Weight, body fat, lean body mass, body water and basal
+  metabolic rate, from the last 30 days. Read **only when you tap "Sync now"** in
+  your profile. They set your nutrition targets from a real body mass instead of
+  an estimate.
+* **Sleep and heart rate.** The last night's sleep (the time asleep and in each
+  stage, and when you went to bed and woke up), your resting heart rate, and your
+  heart rate while you slept. Read when you tap "Sync now" in your profile, and
+  again when you open Luna once you have allowed it. Luna keeps the night's
+  summary (the totals, the bedtime and wake time, the average and lowest heart
+  rate while you slept and your resting heart rate), **not** the individual
+  heart-rate readings.
+* Luna **only reads. It never writes anything into Health Connect.** It does not
+  ask for older data than Health Connect gives by default, and it reads nothing in
+  the background while the app is closed.
+* What Luna reads **is sent to our servers** and stored in your account (steps in
+  your habit journal, the rest in your profile), so your streak, your coaching and
+  your nutrition targets can use it. This is health data, and we count it as such.
+  It is not sold, not shared with anyone, and not placed in the prompts the chat
+  model sees. Nutrition targets are worked out by ordinary code, not by the model.
+* Withdrawing a permission stops that reading immediately. What was already
+  stored stays until you delete your data (see "How long we keep it").
 * On Android 13 and older, Health Connect is a separate app you install
   yourself. If it isn't there, Luna tells you so rather than silently showing
-  no steps.
+  nothing.
+
+### Food orders and reservations (only when you ask)
+
+If you ask Luna to find a restaurant, a table or a food order, Luna sends the words of that one request, such as
+the kind of food and the place you named, to Runink's own search service and shows you the results. Luna does not
+use your location, health records or history for this, and it asks you for the place instead of guessing it. Luna
+does not book, order or pay for anything: you open a result and finish on the provider's own page, where that
+provider's privacy policy applies. These requests are not saved in your conversation history.
+
+### Service counts
+
+To keep Luna's assistant safe and working, our servers count how often its assistant runs, whether a
+run finished, was stopped by a safety rule, or failed, and whether its own quality check passed. These
+are plain counts, grouped by hour. They contain none of your messages, replies or notes, no reason for a
+stop, and nothing about your health. They are not tied to your name or account, and they cannot be
+traced back to you. They go to Runink's own operations service and are never shared or sold. Because
+they hold nothing that identifies you, there is nothing in them to delete when you ask us to delete
+your account at contact@runink.org.
 
 ### On your device
 
@@ -134,21 +183,27 @@ Signing out deletes the session record.
 
 * **No advertising.** There are no ads, no ad SDK, no advertising identifier.
 * **No analytics and no crash-reporting SDK.** No Firebase, no Crashlytics, no
-  attribution or measurement library of any kind is built into the app.
+  attribution or measurement library of any kind is built into the app. The only usage numbers
+  are the anonymous hourly counts of the assistant described under "Service counts" above, kept
+  on our own servers.
 * **No location history.** Luna does read your GPS position, but only on the
   activity-tracking screen and only while a session is running — see
   "Location" above. No coordinates and no route are ever sent to us or stored
   by us; a finished session reaches our servers as a distance in kilometres and
   nothing more. Luna holds no location permission for background use. The
   app's permissions, as built, are: internet access, network state,
-  microphone, keeping the screen awake, precise and approximate location, and
-  reading steps from Health Connect.
-* **No health data beyond steps.** Luna's Health Connect access is read-only
-  and covers exactly one type — step count. It cannot read heart rate, sleep,
-  weight, blood glucose, menstrual data or anything else Health Connect holds,
-  and it never writes to Health Connect at all.
-* **No camera.** Luna has no camera integration; photos come from the system
-  file picker, which is why the app needs no photo or storage permission.
+  microphone, keeping the screen awake, precise and approximate location, the
+  camera, a Bluetooth headset's microphone, notifications (only if you switch
+  reminders on) and reading from Health Connect the data listed above.
+* **No other health data.** Luna's Health Connect access is read-only and covers
+  steps, weight, body fat, lean body mass, body water, basal metabolic rate, sleep,
+  heart rate and resting heart rate, as listed under "Health Connect, on Android"
+  above. It cannot read blood glucose, blood pressure, menstrual data or anything
+  else Health Connect holds, and it never writes to Health Connect at all.
+* **The camera only when you use it.** Scanning a barcode opens the camera on the
+  screen; each frame is read on your phone and is never stored or sent. A photo you
+  choose to send comes from the camera or the system file picker and is covered
+  under "Photos and video".
 * **No contacts, no calendar, no SMS, no browsing history, no installed-app
   list, no financial data.**
 
@@ -232,7 +287,8 @@ means:
   ask. There is no in-app delete button today.
 
 To have your Luna data deleted, or to ask what is stored about you, email
-**privacy@runink.org** from the address your Luna account uses. Deleting your
+**contact@runink.org** from the address your Luna account uses. We answer
+within 30 days. Deleting your
 data does not require you to lose access to the app; removing your address from
 the allowlist and deleting your data are separate actions and you can request
 either or both.
@@ -245,16 +301,17 @@ either or both.
   microphone permission leaves everything else working; you type instead.
 * **Spoken replies** — a toggle in the chat bar; off means Luna never speaks.
 * **Photos** — entirely optional. Luna works without ever being shown one.
-* **Steps** — optional. Grant or withdraw Luna's step access in Health
-  Connect's own settings, not in Luna. Withdrawing it leaves the rest of the
-  app working; your streak simply stops counting steps.
+* **Health Connect data** — optional, and each group (steps, body measurements,
+  sleep and heart rate) is allowed or withdrawn separately in Health Connect's own
+  settings, not in Luna. Withdrawing any of it leaves the rest of the app working;
+  for example your streak simply stops counting steps.
 * **Location** — optional, and only the activity tracker asks. Refusing it
   disables that one screen and nothing else.
 * **Custom avatar video** — optional; the built-in animated forms need no
   upload.
 * **Signing out** removes the session and your email from the device.
 * **Access, correction, export and deletion** — email
-  privacy@runink.org.
+  contact@runink.org.
 
 ---
 
@@ -275,8 +332,8 @@ an optional **Google Fit** connection that reads your daily step count. Both
 are off until you switch them on, and neither exists in the Android or iOS app.
 
 To be precise about the second one, because the difference matters: the Android
-app also reads your steps, but through **Health Connect on the device** (see
-"Steps, on Android" above), not through Google Fit. Google Fit is a Google
+app also reads your health data, but through **Health Connect on the device** (see
+"Health Connect, on Android" above), not through Google Fit. Google Fit is a Google
 cloud service the browser talks to; Health Connect is a store on your own
 phone. The web build is the only place Google Fit is used.
 
@@ -290,8 +347,25 @@ disclosure at the same time.
 
 ---
 
+## Your rights and complaints
+
+Runink is published by **Technologies Runink Inc.**, Montréal, Québec, Canada.
+
+You can ask us to show you the personal information we hold about you, to
+correct it, to delete it, or to give you a copy. For privacy requests, email **contact@runink.org**.
+We read that mailbox, and we answer within 30 days.
+
+If you are not satisfied with our answer, you can complain to the
+**Commission d'accès à l'information du Québec** or to the **Office of the
+Privacy Commissioner of Canada**.
+
+This policy is governed by the laws of Québec and the federal laws of Canada
+that apply there.
+
+---
+
 ## Contact
 
-* **Email:** privacy@runink.org
+* **Email:** contact@runink.org
 
-*Last Updated: September 2026*
+*Last Updated: November 2026*

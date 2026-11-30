@@ -11,7 +11,7 @@ description: "Des délais de plusieurs semaines, une pile technologique qui ne c
 # therefore not automatically this product. Attribute by product, not by topic:
 # the capabilities below are PULSE services (DiagnosticService.AuditURL,
 # RadarService, ContentService, StudioService, LeadService), and the two
-# foundations at the bottom belong to the TIDE platform and the shared web
+# foundations at the bottom belong to the TIDDE platform and the shared web
 # engine that PULSE runs on.
 #
 # `product` is not rendered by layouts/industries/single.html today. It is set so
@@ -48,7 +48,7 @@ owners:
   - role: "Le responsable marketing"
     line: "Votre temps passe de la production de matériel à la prise de décision à son sujet. La file d'attente d'approbation de PULSE devient votre surface de travail."
   - role: "L'informatique et la sécurité de l'information"
-    line: "Le raisonnement et l'écriture s'exécutent sur vos serveurs, dans votre cloud ou dans le nôtre, jamais chez un service d'IA extérieur. C'est une propriété de la plateforme Runink TIDE sur laquelle fonctionne PULSE, et non un paramètre que quelqu'un de l'équipe marketing doit se souvenir de respecter."
+    line: "Le raisonnement et l'écriture s'exécutent sur vos serveurs, dans votre cloud ou dans le nôtre, jamais chez un service d'IA extérieur. C'est une propriété de la plateforme Runink TIDDE sur laquelle fonctionne PULSE, et non un paramètre que quelqu'un de l'équipe marketing doit se souvenir de respecter."
   - role: "Les ventes"
     line: "PULSE recherche un prospect et rédige un e-mail à froid, un script d'appel et un message direct par entreprise, et les prospects se synchronisent avec le système de gestion de la relation client dans lequel l'équipe travaille déjà."
   - role: "Le conseil d'administration"
@@ -59,12 +59,12 @@ outcomes:
   - "Un diagnostic PULSE alimente l'analyse des canaux, le plan de contenu, le calendrier et chaque brouillon, de sorte que ce qui est publié porte un seul argument plutôt que quatre versions de celui-ci."
   # Narrowed for the same reason as the FACE approval claim in
   # content/use-cases/_index.md. The review queue, its approve and reject, and the
-  # six statuses on the line after next are all real. The claim stops where it
+  # board columns on the line after next (PULSE R10) are all real. The claim stops where it
   # does on purpose: it describes a discipline the queue supports, never a
   # guarantee that nothing can reach a customer unapproved. Do not strengthen it.
-  - "Chaque brouillon — article, livre blanc, e-mail à froid, script d'appel — atterrit dans une file d'attente de révision avec une approbation et un rejet, et l'approbation est une étape franchie par une personne désignée plutôt qu'une formalité accomplie par le système pour elle. Voyez cela comme le lieu où le travail est validé, et non comme un verrouillage sur chaque voie de sortie possible."
-  - "Chaque pièce a un statut défini : brouillon, en attente de révision, approuvé, rejeté, publié, archivé. Ce sont les six statuts que PULSE conserve réellement, afin que ce qui vous attend et ce qui est réellement sorti soient tous deux visibles."
-  - "Marquer un résultat PULSE comme utile ou non se répercute sur le cycle suivant, de sorte que la compréhension s'accumule dans un système au lieu de la tête d'une seule personne."
+  - "Chaque brouillon — article, guide, e-mail à froid, script d'appel — atterrit dans une file d'attente de révision avec une approbation et un rejet, et l'approbation est une étape franchie par une personne désignée plutôt qu'une formalité accomplie par le système pour elle. Voyez cela comme le lieu où le travail est validé, et non comme un verrouillage sur chaque voie de sortie possible."
+  - "Chaque publication occupe une colonne du tableau Campagnes : prévue, brouillons à approuver, programmée, envoyée. Une publication retenue, en échec ou dont l'heure est passée l'indique, avec la raison, afin que ce qui vous attend et ce qui est réellement sorti soient tous deux visibles."
+  - "Chaque bilan est conservé, avec le plan, les prospects et les idées de contenu qu'il a produits, de sorte que la campagne suivante part de ce que la précédente a trouvé, et non de la mémoire d'une seule personne."
 
 measures_heading: "Comment vous saurez que cela a fonctionné"
 measures_intro: "Ces chiffres sont les vôtres, pas les nôtres. Notez où vous en êtes la première semaine — une fois que le rythme de travail change, ce qui vous indiquerait d'où vous êtes parti est ce qui a changé."
@@ -86,12 +86,12 @@ measures:
     moves: "Temps de qualification en baisse, part qualifiée en hausse, car PULSE attache des recherches sur cette entreprise spécifique à la prise de contact au lieu de laisser cela à assembler manuellement par la suite."
   - metric: "Visibilité organique et façon dont le site est perçu par les moteurs de recherche"
     today: "Impressions et clics depuis votre console de recherche pour le trimestre écoulé, accompagnés d'un audit évalué du site conservé depuis votre premier jour, avant que quoi que ce soit ne soit modifié."
-    moves: "Hausse, car l'audit de PULSE renvoie ses recommandations classées et les applique depuis le même écran plutôt que de les exporter vers un ticket que quelqu'un ouvre quinze jours plus tard."
+    moves: "Hausse, car le score de site de PULSE classe ses corrections et, une fois le dépôt de votre site web connecté, propose chacune sous forme de pull request que vous relisez et fusionnez, plutôt que de la laisser dans un ticket que quelqu'un ouvre quinze jours plus tard."
 
 foundations_heading: "Deux choses qui rendent ce qui précède possible — et aucune n'est une fonctionnalité marketing"
 foundations:
   - name: "Aucun service d'IA extérieur n'apprend de vos contenus"
-    plain: "L'analyse et l'écriture se font sur les machines où tourne PULSE. Les listes de clients, la logique de tarification, les plans non publiés et le positionnement que vous n'avez pas annoncé sont traités là, et non remis à un fournisseur de modèles externe pour qu'il apprenne. Cela provient de la plateforme Runink TIDE sur laquelle PULSE est déployé — la couche qui exécute le logiciel et maintient les connexions à vos propres données — plutôt que de quoi que ce soit dans le produit marketing lui-même."
+    plain: "L'analyse et l'écriture se font sur les machines où tourne PULSE. Les listes de clients, la logique de tarification, les plans non publiés et le positionnement que vous n'avez pas annoncé sont traités là, et non remis à un fournisseur de modèles externe pour qu'il apprenne. Cela provient de la plateforme Runink TIDDE sur laquelle PULSE est déployé — la couche qui exécute le logiciel et maintient les connexions à vos propres données — plutôt que de quoi que ce soit dans le produit marketing lui-même."
     measured_by: "La révision qui se dresse entre une équipe marketing et un nouvel outil. Lorsque le service juridique ou la sécurité demande où les documents de l'entreprise sont traités, la réponse est le nom d'une machine, donné une seule fois et par écrit — la même réponse qu'exigent le questionnaire de sécurité d'un client et une clause de résidence des données."
   - name: "Recherche sur le web ouvert qui ne s'annonce pas"
     plain: "PULSE lit directement le web public, par le biais du propre moteur de navigateur headless de Runink piloté sur des résultats de recherche publics ordinaires et les pages qui les sous-tendent, plutôt que de soumettre vos questions au service payant d'une entreprise de recherche. Le moteur est une infrastructure partagée de Runink, pas une fonctionnalité PULSE — PULSE est l'un des produits qui l'utilise."

@@ -39,7 +39,7 @@ var furnitureRe = regexp.MustCompile(`(?i)^(?:` +
 	`|\*Pages? \d` + // *Page 1 — Cover* / *Pages 17–18 — ...*
 	`|#{1,3} Pages? \d` + // ## Page 7 — Title / ## Pages 21–23 — Title
 	`|!\[\]` + // bare images
-	`|\*[^*\n]*page \d+[^*\n]*\*\s*$` + // *Runink TIDE — page 7 of 21*
+	`|\*[^*\n]*page \d+[^*\n]*\*\s*$` + // *Runink TIDDE — page 7 of 21*
 	`)`)
 
 var colophonRe = regexp.MustCompile(`\A\*[^*]+\*\z`)
@@ -91,7 +91,7 @@ func Audit(w io.Writer, siteDir, mirrorDir, name string, mode AuditMode) (int, e
 	// covers were reported as stale prose.
 	//
 	// Keying on the FIRST site chapter alone was still wrong for one mirror:
-	// runink-tide-atlas folds its whole first chapter into the cover as bold
+	// a mirror may fold its whole first chapter into the cover as bold
 	// running text, so that chapter has no heading in the mirror at all and
 	// the search fell through to 0 — an empty cover again, and the tool then
 	// reported the cover as six paragraphs of stale prose. Its only fix would

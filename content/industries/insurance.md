@@ -2,19 +2,16 @@
 date: 2026-09-07T00:00:00Z
 title: "Insurance"
 description: "Claims decisioning, reserving and reinsurance recovery, delegated authority and conduct evidence. How Runink FACE sets the rule as written beside the logic your systems actually run, and sorts every rule into aligned, drift, shadow or missing."
-# This page is Runink FACE, and the attribution was previously absent — the
-# page named no product and linked to the TIDE and Atlas paper, which made it
-# read as the platform arrangement described on the banking and telecom pages.
-# It is not. Insurance is a FACE domain in the most literal sense: FACE's
+# This page is Runink FACE. Insurance is a FACE domain in the most literal sense: FACE's
 # Finance domain covers claims, reserves, adjusters, premiums, deductibles,
 # settlements, payouts and underwriting ("a claim is a reserve against a
 # policy"), FACE connects to Guidewire alongside SAP, D365, Salesforce and the
 # SQL engines, and the rules-as-written-against-rules-as-applied mechanism on
 # this page is FACE's rules reconciliation agent (shown on its Reconcile
-# page) with its four states, not the TIDE assessor.
+# page) with its four states, not the TIDDE assessor.
 #
 # What was cut, and why the paper link moved: the outcomes claimed "a second,
-# independent judgement" on every finding. That is TIDE's assessor, which
+# independent judgement" on every finding. That is TIDDE's assessor, which
 # accepts findings from an outside submitting platform through a credentialed
 # door and hands verdicts back. FACE does not submit its findings there — there
 # is no wiring between the two — so the page was selling a join that does not

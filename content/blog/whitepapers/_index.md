@@ -46,22 +46,21 @@ more:
   link_url: "/blog/"
 headline: "Papers that open with what can be proven."
 # FACE first: it is `weight: 10`, and it is what the list sorts to the top.
-# FACE, PULSE and TIDE are named as three separate products, each sold on its
+# FACE, PULSE and TIDDE are named as three separate products, each sold on its
 # own (the owner, 26 September 2026), so that nothing in one paper reads as
-# another product's capability. TIDE has no landing page: its paper IS its
+# another product's capability. TIDDE has no landing page: its paper IS its
 # product home, so this deck is where a reader learns it is a product at all.
-# The wording once said TIDE was "not a product"; that was wrong.
-description: "Long-form documents on Runink FACE, Runink PULSE and Runink TIDE, three separate products. No case studies, no customer names and no return-on-investment figures — the mechanism instead, and where every claim stands."
+# The wording once said TIDDE was "not a product"; that was wrong.
+description: "Long-form documents on Runink FACE, Runink PULSE and Runink TIDDE, three separate products. No case studies, no customer names and no return-on-investment figures — the mechanism instead, and where every claim stands."
 deck: |
-  Long-form documents, each about one Runink product or about an arrangement
-  with a partner. The ones at the top are about **Runink FACE: Fulfilment Autonomous Claims Engine**. **Runink PULSE: Prescriptive Unified Lead & Social Engine** is a different product, for market analysis and
+  Long-form documents, each about one Runink product.
+  The ones at the top are about **Runink FACE: Fulfilment Autonomous Claims Engine**. **Runink PULSE: Prescriptive Unified Lead & Social Engine** is a different product, for market analysis and
   marketing, and its paper describes its own work rather than FACE's.
-  **Runink TIDE: Trusted Intelligence for Developer & Data Experience** is a product in its own right, sold separately. It is the
+  **Runink TIDDE: Trusted Intelligence for Developer & Data Experience** is a product in its own right, sold separately. It is the
   operations layer, on your servers, your cloud or ours, that keeps your Runink
   applications and your own data in order, and the honest answer to where your
   data is processed and who can see it. Its paper is where this site describes
-  it. The joint papers with Logical Leap cover Atlas's oversight screens, which
-  run inside TIDE.
+  it.
 
   They carry no case studies, no customer names and no return-on-investment
   figures. Those things are easy to write and impossible to check, and a buyer
@@ -69,9 +68,7 @@ deck: |
   these papers explain instead is the mechanism: what the software looks at,
   what it produces, who approves it, and where it all runs.
 
-  Where a paper describes something we have built, it says so plainly. Where it
-  describes an arrangement with another company's product, it says which part of
-  that arrangement is ours. We have not been audited against SOC 2 or ISO
+  Where a paper describes something we have built, it says so plainly. We have not been audited against SOC 2 or ISO
   27001 by anyone, and the papers say that in their own sentences rather than in
   a footnote.
 next:

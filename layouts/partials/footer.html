@@ -132,8 +132,6 @@
       "river"      "/river"
       "ind_logistics" "/industries/logistics-supply-chain"
       "ind_insurance" "/industries/insurance"
-      "ind_banking"   "/industries/banking-financial-services"
-      "ind_telecom"   "/industries/telecom"
       "ind_marketing" "/industries/marketing"
       "pricing"    "/pricing"
       "downloads"  "/downloads"
@@ -183,7 +181,7 @@
           {{/* The address partials/schema-org.html already publishes as this
                organisation's `email` on every page, and the one contact route
                that still works on a printed sheet. */}}
-          <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="mailto:paes@runink.org">paes@runink.org</a></li>
+          <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="mailto:contact@runink.org">contact@runink.org</a></li>
         </ul>
       </div>
 
@@ -202,7 +200,7 @@
         <ul class="m-0 list-none p-0">
           <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "face" }}">Runink FACE</a></li>
           <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "pulse" }}">Runink PULSE</a></li>
-          <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "tide" }}">Runink TIDE</a></li>
+          <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "tide" }}">Runink TIDDE</a></li>
           <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "river" }}">Runink River</a></li>
           <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "pricing" }}">{{ $f.pricing }}</a></li>
         </ul>
@@ -213,8 +211,6 @@
         <ul class="m-0 list-none p-0">
           <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "ind_logistics" }}">{{ $f.ind_logistics }}</a></li>
           <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "ind_insurance" }}">{{ $f.ind_insurance }}</a></li>
-          <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "ind_banking" }}">{{ $f.ind_banking }}</a></li>
-          <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "ind_telecom" }}">{{ $f.ind_telecom }}</a></li>
           <li><a class="block py-1 text-sm leading-6 text-ink-2 hover:text-ink transition-colors duration-200" href="{{ $s.Get "ind_marketing" }}">{{ $f.ind_marketing }}</a></li>
         </ul>
       </nav>
@@ -272,7 +268,7 @@
 
       {{/* Paper only — see the print note at the top of this file. Plain text,
            no anchor, so there is no destination to print after it. */}}
-      <p class="rk-foot-paper">Runink &middot; runink.org &middot; paes@runink.org &middot; &copy; {{ now.Format "2006" }} Runink</p>
+      <p class="rk-foot-paper">Runink &middot; runink.org &middot; contact@runink.org &middot; &copy; {{ now.Format "2006" }} Runink</p>
     </div>
   </div>
 
