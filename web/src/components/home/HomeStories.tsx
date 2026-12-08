@@ -28,7 +28,7 @@ export function HomeStories() {
             <h2 id="home-products-title">Less chasing answers.<br /><em>More owning the next move.</em></h2>
             <p>A claim stuck between teams. An incident nobody can explain. A lead left unanswered. Start where the work keeps getting stuck.</p>
           </div>
-          <div className="home-product-tabs" role="tablist" aria-label="Explore Runink products">
+          <div className="home-product-tabs" data-motion="reveal" role="tablist" aria-label="Explore Runink products">
             {stories.map((s, i) => <Button key={s.id} id={`home-tab-${s.id}`} variant="ghost" role="tab" aria-selected={selected === i} aria-controls="home-product-panel" tabIndex={selected === i ? 0 : -1} onClick={() => setSelected(i)} onKeyDown={(e) => {
               const next = e.key === "ArrowRight" ? (i + 1) % stories.length : e.key === "ArrowLeft" ? (i + stories.length - 1) % stories.length : e.key === "Home" ? 0 : e.key === "End" ? stories.length - 1 : null;
               if (next === null) return;
@@ -58,7 +58,7 @@ export function HomeStories() {
 }
 
 export function HomePrinciples() {
-  return <div className="home-principles">{[
+  return <div className="home-principles" data-motion="reveal">{[
     { icon: LockKeyhole, title: "Your infrastructure", body: "Run on your servers, your cloud account or the Runink hosting your plan names." },
     { icon: Eye, title: "Evidence, not a black box", body: "Review the records and the reason behind a finding. Know when an answer cannot be checked." },
     { icon: UserCheck, title: "An accountable decision", body: "A named person approves, or a limit you set in advance. The next move has an owner." },

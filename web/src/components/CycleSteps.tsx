@@ -34,7 +34,7 @@ export function CycleSteps() {
         <p className="cycle-intro">
           Intelligence is only useful when it reaches the work. The same loop connects a finding to evidence, an owner and an authorised action.
         </p>
-        <div className="cycle-grid">
+        <div className="cycle-grid" data-motion="reveal">
           {steps.map((s) => (
             <article className="cycle-card" key={s.n} style={{ ["--accent" as string]: s.accent }}>
               <span className="cycle-n">{s.n}</span>

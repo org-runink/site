@@ -2343,3 +2343,50 @@ html:has(.libraries-page) { scroll-behavior: auto; }
 .consent-row [role="switch"][data-state="unchecked"] { background: var(--secondary); }
 .consent-row [role="switch"] > span { background: var(--foreground); }
 .consent-row [role="switch"][data-state="checked"] > span { background: var(--primary-foreground); }
+
+/* ------------------------------------------------------------------ motion
+   Throwaway nodes the motion layer adds for a moment and removes. Without the
+   script none of them exists; under reduced motion none is ever created, and the
+   rule below hides any that somehow were. */
+
+.motion-sheen {
+  position: absolute;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+.motion-sheen-band {
+  position: absolute;
+  inset: 0 auto 0 0;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  background: linear-gradient(100deg, transparent 0%, oklch(1 0 0 / 0.9) 50%, transparent 100%);
+}
+.motion-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, oklch(0.82 0.13 76 / 0.55) 0%, transparent 68%);
+}
+.motion-glint {
+  position: absolute;
+  z-index: 40;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+  background: oklch(0.95 0.08 76);
+  box-shadow: 0 0 8px 2px oklch(0.82 0.13 76 / 0.8);
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-sheen,
+  .motion-glow,
+  .motion-glint {
+    display: none;
+  }
+}
