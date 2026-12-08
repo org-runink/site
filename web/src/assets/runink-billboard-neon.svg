@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1555" height="620" viewBox="187 160 1555 620">
+  <defs>
+    <filter id="neonLogo" filterUnits="userSpaceOnUse" x="0" y="0" width="1980" height="940">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="36" result="halo"/>
+      <feFlood flood-color="#E9A85B" flood-opacity="1.0"/>
+      <feComposite in2="halo" operator="in" result="haloC"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="core"/>
+      <feFlood flood-color="#FFF2CA" flood-opacity="0.95"/>
+      <feComposite in2="core" operator="in" result="coreC"/>
+      <feMerge>
+        <feMergeNode in="haloC"/>
+        <feMergeNode in="coreC"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="neonText" filterUnits="userSpaceOnUse" x="0" y="0" width="1980" height="940">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="30" result="halo"/>
+      <feFlood flood-color="#E9A85B" flood-opacity="1.0"/>
+      <feComposite in2="halo" operator="in" result="haloC"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="core"/>
+      <feFlood flood-color="#FFF2CA" flood-opacity="0.9"/>
+      <feComposite in2="core" operator="in" result="coreC"/>
+      <feMerge>
+        <feMergeNode in="haloC"/>
+        <feMergeNode in="coreC"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- logo as neon outline -->
+  <g filter="url(#neonLogo)">
+    <g transform="translate(277.1 250.0) scale(0.44)">
+      <path d="M255.7 0.0 L257.4 8.2 L268.9 21.3 L267.2 26.2 L232.8 26.2 L216.4 29.5 L182.0 44.3 L180.3 49.2 L203.3 50.8 L204.9 55.7 L162.3 72.1 L123.0 98.4 L98.4 126.2 L85.2 150.8 L77.0 180.3 L77.0 191.8 L80.3 191.8 L93.4 177.0 L101.6 177.0 L91.8 213.1 L93.4 255.7 L96.7 255.7 L111.5 236.1 L116.4 237.7 L113.1 268.9 L106.6 290.2 L83.6 329.5 L54.1 360.7 L24.6 380.3 L24.6 383.6 L57.4 385.2 L70.5 382.0 L72.1 386.9 L45.9 413.1 L19.7 452.5 L3.3 498.4 L0.0 536.1 L3.3 536.1 L16.4 516.4 L44.3 490.2 L49.2 491.8 L27.9 537.7 L14.8 593.4 L14.8 641.0 L19.7 668.9 L34.4 709.8 L47.5 732.8 L50.8 732.8 L50.8 714.8 L59.0 683.6 L63.9 682.0 L70.5 714.8 L83.6 749.2 L111.5 790.2 L131.1 809.8 L160.7 831.1 L291.8 893.4 L318.0 911.5 L352.5 949.2 L365.6 978.7 L368.9 1000.0 L372.1 1000.0 L391.8 968.9 L406.6 923.0 L406.6 872.1 L396.7 837.7 L380.3 806.6 L365.6 786.9 L265.6 686.9 L247.5 659.0 L236.1 631.1 L236.1 626.2 L241.0 624.6 L260.7 645.9 L285.2 662.3 L316.4 675.4 L331.1 677.0 L329.5 670.5 L309.8 642.6 L300.0 619.7 L291.8 588.5 L290.2 550.8 L295.1 549.2 L313.1 573.8 L332.8 585.2 L321.3 541.0 L319.7 503.3 L326.2 470.5 L339.3 439.3 L357.4 414.8 L373.8 398.4 L377.0 398.4 L378.7 404.9 L370.5 421.3 L365.6 441.0 L365.6 482.0 L368.9 496.7 L372.1 496.7 L380.3 482.0 L396.7 465.6 L401.6 467.2 L396.7 488.5 L396.7 519.7 L400.0 534.4 L403.3 534.4 L418.0 508.2 L436.1 490.2 L467.2 468.9 L519.7 450.8 L542.6 447.5 L559.0 449.2 L557.4 454.1 L532.8 462.3 L504.9 478.7 L473.8 506.6 L450.8 539.3 L437.7 572.1 L432.8 598.4 L432.8 642.6 L437.7 675.4 L459.0 747.5 L470.5 813.1 L470.5 857.4 L457.4 914.8 L437.7 952.5 L421.3 973.8 L421.3 977.0 L426.2 977.0 L473.8 941.0 L509.8 900.0 L526.2 870.5 L536.1 844.3 L542.6 793.4 L549.2 793.4 L560.7 818.0 L563.9 832.8 L563.9 862.3 L568.9 860.7 L588.5 808.2 L591.8 786.9 L588.5 739.3 L577.0 704.9 L560.7 673.8 L567.2 672.1 L595.1 701.6 L598.4 701.6 L590.2 667.2 L582.0 650.8 L542.6 596.7 L529.5 568.9 L526.2 555.7 L526.2 529.5 L536.1 504.9 L549.2 490.2 L575.4 475.4 L606.6 468.9 L693.4 460.7 L732.8 447.5 L757.4 432.8 L782.0 409.8 L803.3 380.3 L831.1 327.9 L837.7 300.0 L832.8 285.2 L821.3 275.4 L704.9 229.5 L672.1 211.5 L652.5 191.8 L645.9 180.3 L636.1 129.5 L618.0 96.7 L586.9 67.2 L536.1 34.4 L486.9 14.8 L429.5 3.3 L396.7 1.6 L306.6 9.8 Z M591.8 213.1 L590.2 219.7 L577.0 224.6 L560.7 224.6 L539.3 214.8 L516.4 223.0 L503.3 221.3 L504.9 216.4 L519.7 209.8 L541.0 190.2 L560.7 180.3 L572.1 182.0 L583.6 191.8 Z M367.2 113.1 L368.9 118.0 L362.3 154.1 L365.6 208.2 L363.9 244.3 L357.4 283.6 L345.9 316.4 L332.8 339.3 L311.5 360.7 L286.9 370.5 L268.9 370.5 L257.4 367.2 L227.9 349.2 L195.1 318.0 L163.9 278.7 L147.5 252.5 L145.9 244.3 L150.8 242.6 L182.0 278.7 L214.8 309.8 L252.5 337.7 L268.9 344.3 L282.0 344.3 L295.1 339.3 L316.4 318.0 L334.4 273.8 L342.6 231.1 L344.3 182.0 L349.2 145.9 L359.0 119.7 L363.9 113.1 Z" fill="none" stroke="#FFF2CA" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- wordmark -->
+  <g filter="url(#neonText)">
+    <text x="735.7" y="558.0" font-family="'Poppins','Liberation Sans',sans-serif" font-weight="700" font-size="250" fill="#FFF2CA">Runink.</text>
+  </g></svg>
