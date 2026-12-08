@@ -11,6 +11,7 @@ import { useTideEntry } from "@/components/tide/TideEntry";
 import { useSceneEntry } from "@/components/entry/SceneEntry";
 import { HomeStories, HomePrinciples } from "@/components/home/HomeStories";
 import { HomeAssistants } from "@/components/home/HomeAssistants";
+import { useHomeMotion } from "@/motion/useHomeMotion";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -77,6 +78,7 @@ function Index() {
     };
   }, [contact]);
 
+  useHomeMotion();
   const navigate = useNavigate();
   const { enter } = useFaceEntry();
   const { enter: enterTide } = useTideEntry();
@@ -136,8 +138,8 @@ function Index() {
                 Turn scattered records into a next step your team can stand behind.
               </p>
               <div className="home-hero-actions">
-                <Button asChild><a href="#products">Find your starting point<ArrowDown size={16} /></a></Button>
-                <Button variant="outline" onClick={demo}>Talk to Runink<ArrowUpRight size={16} /></Button>
+                <Button asChild data-motion="magnetic"><a href="#products">Find your starting point<ArrowDown size={16} /></a></Button>
+                <Button variant="outline" data-motion="magnetic" onClick={demo}>Talk to Runink<ArrowUpRight size={16} /></Button>
               </div>
             </div>
 
@@ -199,7 +201,7 @@ function Index() {
                 The disputed charge. The recurring incident. The campaign that never gets out.
                 Tell us where your team gets stuck. Let’s look at the right starting point together.
               </p>
-              <Button size="lg" onClick={demo}>
+              <Button size="lg" data-motion="magnetic" onClick={demo}>
                 Request a demo
                 <ArrowUpRight size={16} />
               </Button>
