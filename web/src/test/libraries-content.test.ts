@@ -18,9 +18,11 @@ describe("Libraries product content", () => {
     ]);
   });
 
-  it("describes eighteen standalone RUNI packages using only the standard library", () => {
-    expect(runi?.role).toContain("Eighteen");
-    expect(runi?.about.join(" ")).toContain("eighteen small Go packages");
+  it("describes standalone RUNI packages using only the standard library, without a count", () => {
+    const text = [runi?.role ?? "", ...(runi?.about ?? [])].join(" ");
+    expect(text).toContain("small Go packages");
+    expect(text).toContain("Rust crates named runi-<topic> on crates.io");
+    expect(text).not.toMatch(/\b(eighteen|nineteen|\d+ (Go )?packages)\b/i);
     expect(runi?.about.join(" ")).toContain("Each package stands on its own");
     expect(runi?.principles?.[0]?.body).toContain("Standard library only");
   });
@@ -30,7 +32,7 @@ describe("Libraries product content", () => {
     expect(runi?.principles?.[1]?.href).toBe("https://pkg.go.dev/github.com/org-runink/runi#readme-benchmarks");
   });
 
-  it("explains how RUNI fits Spark, Kubernetes and microservice environments", () => {
+  it("explains how RUNI fits Kubernetes and microservice environments, with no Spark or Python framing", () => {
     const enhances = runi?.enhances;
     const items = enhances?.items ?? [];
     expect(items).toHaveLength(4);
@@ -39,7 +41,7 @@ describe("Libraries product content", () => {
       enhances?.lead ?? "",
       ...items.map((item) => `${item.tag} ${item.title} ${item.body}`),
     ].join(" ");
-    expect(text).toContain("Spark");
+    expect(text).not.toMatch(/spark|python/i);
     expect(text).toContain("Kubernetes pods and Linux edge nodes");
     expect(text).toContain("Ollama, vLLM, llama.cpp");
     expect(enhances?.href).toBe("https://pkg.go.dev/github.com/org-runink/runi#readme-benchmarks");

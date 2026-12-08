@@ -74,7 +74,7 @@ export const products: readonly Product[] = [
     name: "RUNI",
     role: "Go packages for data and AI",
     status: "Open source",
-    description: "Eighteen small Go packages for data and AI work, with zero dependencies.",
+    description: "Small Go packages for data and AI work, with zero dependencies.",
     cta: "View the packages",
     x: 60,
     y: 34,

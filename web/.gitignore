@@ -30,3 +30,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Held out of git for owner review (third-party contact details / outdated WhatsApp text in the picture):
+# the build still needs them locally; see the PR body.
+public/img/pulse-screen-leads.png
+public/img/face-screen-briefs.png

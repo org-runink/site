@@ -262,28 +262,28 @@ export const libraries: Library[] = [
   {
     id: "runi",
     name: "RUNI",
-    role: "Eighteen Go packages that put Data & AI for your Spark and local-model stack right inside your handler.",
+    role: "Small Go packages, and matching Rust crates, that put data and AI work right inside your handler.",
     install: null,
     license: "Apache-2.0",
     github: GITHUB_ORG,
     docs: "https://docs.runink.org/runi/user-guide/choosing",
     about: [
-      "It is a set of eighteen small Go packages for the data and AI work that shows up inside a running service: describing a column, ranking documents, getting JSON out of a language model, forecasting a series, versioning a table, deciding whether a signal has genuinely changed.",
+      "It is a set of small Go packages for the data and AI work that shows up inside a running service: describing a column, ranking documents, getting JSON out of a language model, forecasting a series, versioning a table, deciding whether a signal has genuinely changed.",
       "Runi brings statistical analysis, BM25 text ranking, time-series forecasting and LLM output repair directly into your Go handler — no heavy container image, no sidecar RPC round-trip, no cluster overhead between the request and the answer.",
-      "Each package stands on its own. Take one, take all eighteen, or copy a file out. Nothing needs more than the standard library.",
+      "Each package stands on its own. Take one, take them all, or copy a file out. Nothing needs more than the standard library. The same ideas are also published as Rust crates named runi-<topic> on crates.io, listed with their descriptions in the documentation.",
     ],
     enhances: {
       paths: [
-        { label: "Without RUNI", steps: [{ text: "Request" }, { text: "Go handler" }, { text: "Sidecar / Python service", kind: "far" }, { text: "Answer" }], note: "Every small question pays a network hop and a heavier image." },
-        { label: "With RUNI", highlight: true, steps: [{ text: "Request" }, { text: "Go handler + RUNI", kind: "hero" }, { text: "Answer" }], note: "Spark keeps the big jobs. The quick ones never leave the pod." },
+        { label: "Without RUNI", steps: [{ text: "Request" }, { text: "Go handler" }, { text: "Sidecar service", kind: "far" }, { text: "Answer" }], note: "Every small question pays a network hop and a heavier image." },
+        { label: "With RUNI", highlight: true, steps: [{ text: "Request" }, { text: "Go handler + RUNI", kind: "hero" }, { text: "Answer" }], note: "The quick questions never leave the pod." },
       ],
-      heading: "Your Spark cluster thinks big. RUNI makes every service think fast.",
-      lead: "Spark and Python keep the heavy lifting. The small, constant calls your services make around them — rank this, forecast that, fix this LLM JSON — stop travelling across the network and run where the request already is.",
+      heading: "RUNI makes every service think fast.",
+      lead: "The small, constant calls your services make — rank this, forecast that, fix this LLM JSON — stop travelling across the network and run where the request already is.",
       items: [
         {
-          tag: "Spark · Python",
-          title: "Keep the cluster. Lose the queue.",
-          body: "Statistics, BM25 ranking and forecasting run in the Go service next to Spark, so results get checked on the way in and out — without booking cluster time for a one-line question.",
+          tag: "Data jobs",
+          title: "Check the data where it flows.",
+          body: "Statistics, BM25 ranking and forecasting run in the service itself, so results get checked on the way in and out — without booking cluster time for a one-line question.",
         },
         {
           tag: "Microservices",

@@ -14,9 +14,9 @@ export const Route = createFileRoute("/libraries")({
   head: () => ({
     meta: [
       { title: "Libraries — RUNINK" },
-      { name: "description", content: "Try or install RIVER's KDE Plasma desktop, and explore RUNI's eighteen dependency-free Go packages for data and AI, from Spark environments to Kubernetes pods." },
+      { name: "description", content: "Try or install RIVER's KDE Plasma desktop, and explore RUNI's dependency-free Go packages for data and AI, from microservices to Kubernetes pods." },
       { property: "og:title", content: "Libraries — RUNINK" },
-      { property: "og:description", content: "RIVER: an Arch Linux OS with its installer. RUNI: eighteen standalone Go packages for data and AI, beside Spark, inside microservices, on Kubernetes and Linux edge." },
+      { property: "og:description", content: "RIVER: an Arch Linux OS with its installer. RUNI: standalone Go packages for data and AI, inside microservices, on Kubernetes and Linux edge." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://runink.org/libraries" },
@@ -59,7 +59,7 @@ function Libraries() {
               <p className="eyebrow">{l.id === "river" ? "Arch Linux operating system" : "Open-source Go packages"}</p>
               <h2 id={`${l.id}-h2`} tabIndex={-1}>{l.name}</h2>
               <p className="sub-statement">{l.role}</p>
-              {l.id === "river" ? <p className="sub-copy">Your computer, your choice: nothing is installed until you say so.</p> : <p className="sub-copy">Statistics, BM25 ranking, forecasting and LLM output repair — next to Spark, beside Ollama, vLLM and llama.cpp, on every Kubernetes pod and Linux edge node. Standard library only. BSD-3-Clause.</p>}
+              {l.id === "river" ? <p className="sub-copy">Your computer, your choice: nothing is installed until you say so.</p> : <p className="sub-copy">Statistics, BM25 ranking, forecasting and LLM output repair — beside Ollama, vLLM and llama.cpp, on every Kubernetes pod and Linux edge node. Standard library only. Apache-2.0.</p>}
               <div className="sub-actions">
                 {l.installer ? <Button asChild><a href={l.installer} target="_blank" rel="noreferrer">Install RIVER <ArrowUpRight size={14} /></a></Button> : <a href={l.github} className="sub-btn" target="_blank" rel="noreferrer">View on GitHub <ArrowUpRight size={14} /></a>}
                 {l.id !== "river" && l.docs && <a href={l.docs} className="sub-btn sub-btn-ghost" target="_blank" rel="noreferrer">Choose a package <ArrowUpRight size={14} /></a>}
@@ -72,7 +72,7 @@ function Libraries() {
             <div className="library-about-grid">
               <div className="library-about-copy">
                 {l.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {l.id === "runi" && l.docs && <a className="library-text-link" href={l.docs} target="_blank" rel="noreferrer">Explore all eighteen packages <ArrowUpRight size={15} /></a>}
+                {l.id === "runi" && l.docs && <a className="library-text-link" href={l.docs} target="_blank" rel="noreferrer">Explore all the packages <ArrowUpRight size={15} /></a>}
                 {l.id === "runi" && <p className="sub-copy">Licence: {l.license}</p>}
                 {l.commands && <div className="library-command">
                   <h4>{l.commands.title}</h4>

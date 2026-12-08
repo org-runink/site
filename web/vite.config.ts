@@ -47,6 +47,9 @@ function assetDescriptors(): Plugin {
 
 export default defineConfig({
   base: BASE,
+  // The repository root has a PostCSS config for the Hugo site. An empty inline config stops Vite
+  // from searching upward and loading it (Tailwind here runs through its own Vite plugin).
+  css: { postcss: {} },
   plugins: [
     assetDescriptors(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
