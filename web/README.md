@@ -6,10 +6,10 @@ database, no third-party builder.
 
 ## Build
 
-    npm install
-    npm test
-    SITE_BASE=/site/ npm run build      # GitHub Pages project path
-    SITE_BASE=/ npm run build           # a custom domain at the root
+    bun install
+    bun run test
+    SITE_BASE=/site/ bun run build      # GitHub Pages project path
+    SITE_BASE=/ bun run build           # a custom domain at the root
 
 Output is in `dist/client`. `SITE_BASE` is read by the build and by the router, so assets and
 links cannot disagree.
@@ -17,7 +17,7 @@ links cannot disagree.
 ## Pictures
 
 The exported source held only descriptors (`src/assets/*.asset.json`). The files belong in
-`public/img/`. `sh scripts/fetch-images.sh` copies them once from the live site; `npm run build`
+`public/img/`. `sh scripts/fetch-images.sh` copies them once from the live site; `bun run build`
 refuses to run while any is missing.
 
 ## What needs a service

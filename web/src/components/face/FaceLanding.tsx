@@ -214,11 +214,7 @@ export function FaceLanding() {
 
           <div className="fx-services">
             <h3>Help getting started <span>(optional)</span></h3>
-            <p>Delivered by Runink or a certified partner, billed after you sign, at ${FACE_PRICING.services.hourly} an hour in blocks of {FACE_PRICING.services.blockHours} hours:</p>
-            <ul>
-              <li><strong>Landscape audit and roadmap</strong><span>${FACE_PRICING.services.landscapeAudit.toLocaleString("en-US")} ({FACE_PRICING.services.landscapeBlocks} blocks). We map the systems and records you have and plan what to connect first.</span></li>
-              <li><strong>Onboarding</strong><span>${FACE_PRICING.services.onboarding.toLocaleString("en-US")} ({FACE_PRICING.services.onboardingBlocks} blocks).</span></li>
-            </ul>
+            <p>Help with the first set-up is shaped around your business, so it is discussed on a call and not priced here: mapping what you run today, deciding what to connect first, onboarding your team.</p>
           </div>
 
           <div className="fx-pricing-close"><p>Not sure what it adds up to? Send one month of invoices. Your month will show you yours.</p><InvoiceLink /></div>

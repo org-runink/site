@@ -39,13 +39,5 @@ export const FACE_PRICING = {
       { name: "EVO-X3", monthly: 599 },
     ],
   },
-  services: {
-    hourly: 200,
-    blockHours: 50,
-    landscapeAudit: 20000,
-    landscapeBlocks: 2,
-    onboarding: 30000,
-    onboardingBlocks: 3,
-  },
   workedExample: { users: 50, annualSeat: 75, monthly: 3750 },
 } as const;

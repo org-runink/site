@@ -40,8 +40,8 @@ describe("Runink FACE public offer", () => {
     expect(FACE_PRICING.recoveryExample).toEqual({ recovered: 10000, fee: 2000 });
   });
 
-  it("prices optional services and the worked seat example exactly as supplied", () => {
-    expect(FACE_PRICING.services).toEqual({ hourly: 200, blockHours: 50, landscapeAudit: 20000, landscapeBlocks: 2, onboarding: 30000, onboardingBlocks: 3 });
+  it("publishes no services price and keeps the worked seat example exactly as supplied", () => {
+    expect("services" in FACE_PRICING).toBe(false);
     expect(FACE_PRICING.workedExample).toEqual({ users: 50, annualSeat: 75, monthly: 3750 });
   });
 });
