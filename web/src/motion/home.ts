@@ -1,8 +1,10 @@
 import { heroEntrance } from "./hero";
+import { heroGlow } from "./glow";
 import { magneticButtons } from "./magnetic";
 import { neonPowerOn } from "./neon";
 import { reducedMotion } from "./reduced";
 import { revealGroups } from "./reveal";
+import { sheen } from "./sheen";
 import type { Stop } from "./dom";
 
 /**
@@ -13,7 +15,14 @@ import type { Stop } from "./dom";
  */
 export function startHomeMotion(root: ParentNode = document): Stop {
   if (reducedMotion()) return () => {};
-  const stops = [heroEntrance(root), neonPowerOn(root), revealGroups(root), magneticButtons(root)];
+  const stops = [
+    heroEntrance(root),
+    neonPowerOn(root),
+    revealGroups(root),
+    magneticButtons(root),
+    sheen(root),
+    heroGlow(root),
+  ];
   let stopped = false;
   return () => {
     if (stopped) return;

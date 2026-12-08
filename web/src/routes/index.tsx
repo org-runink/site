@@ -138,7 +138,7 @@ function Index() {
                 Turn scattered records into a next step your team can stand behind.
               </p>
               <div className="home-hero-actions">
-                <Button asChild data-motion="magnetic"><a href="#products">Find your starting point<ArrowDown size={16} /></a></Button>
+                <Button asChild data-motion="magnetic" data-sheen><a href="#products">Find your starting point<ArrowDown size={16} /></a></Button>
                 <Button variant="outline" data-motion="magnetic" onClick={demo}>Talk to Runink<ArrowUpRight size={16} /></Button>
               </div>
             </div>
@@ -201,7 +201,7 @@ function Index() {
                 The disputed charge. The recurring incident. The campaign that never gets out.
                 Tell us where your team gets stuck. Let’s look at the right starting point together.
               </p>
-              <Button size="lg" data-motion="magnetic" onClick={demo}>
+              <Button size="lg" data-motion="magnetic" data-sheen onClick={demo}>
                 Request a demo
                 <ArrowUpRight size={16} />
               </Button>

@@ -56,6 +56,38 @@ export const MOTION = {
     settleMs: 520,
   },
 
+  /** A band of light passes once over the headline and the primary buttons. */
+  sheen: {
+    /** Wait after the hero has arrived before the headline is swept. */
+    heroDelay: 900,
+    /** How long one pass takes, headline and button alike. */
+    duration: 1100,
+    /** Width of the band as a share of the thing it crosses. */
+    band: 0.35,
+    /** Peak opacity of the band. */
+    peak: 0.55,
+  },
+
+  /** A soft light that follows a mouse over the hero. Mouse and pen only. */
+  glow: {
+    size: 360,
+    opacity: 0.4,
+    followMs: 420,
+    fadeMs: 360,
+  },
+
+  /** Sparks thrown when the sign powers on: a handful of nodes, then gone. */
+  glint: {
+    count: 9,
+    /** How far a spark travels from the sign's edge, in pixels. */
+    spread: 56,
+    size: 6,
+    duration: 900,
+    stagger: 70,
+    /** Wait after the power-on starts: the first full-brightness step. */
+    after: 560,
+  },
+
   /** The sign powers on: opacity steps, first to last, ending at full. */
   neon: {
     steps: [0.15, 1, 0.35, 1, 0.7, 1],
