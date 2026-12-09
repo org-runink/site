@@ -1,4 +1,4 @@
 {
-  "assistant": { "endpoint": "", "siteKey": "" },
+  "assistant": { "endpoint": "" },
   "contact": { "endpoint": "" }
 }
