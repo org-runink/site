@@ -1,6 +1,7 @@
 import { MOTION } from "./config";
 import { childrenOf, noop, restore, type Stop } from "./dom";
 import { animate, set, stagger } from "./engine";
+import { fit } from "./fit";
 
 /**
  * A group that has an order (the loop's four steps, the three principles, the
@@ -25,7 +26,7 @@ export function revealGroups(root: ParentNode): Stop {
         const items = childrenOf(entry.target as HTMLElement);
         if (items.length === 0) continue;
         items.forEach((item) => touched.add(item));
-        set(items, { opacity: 0, translateY: MOTION.distance.reveal });
+        set(items, { opacity: 0, translateY: fit(MOTION.distance.reveal, window.innerWidth) });
         running.push(
           animate(items, {
             opacity: 1,

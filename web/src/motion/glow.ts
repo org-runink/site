@@ -1,6 +1,7 @@
 import { MOTION } from "./config";
 import { noop, type Stop } from "./dom";
 import { createAnimatable } from "./engine";
+import { glowSize, onWidthChange } from "./fit";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
@@ -19,14 +20,19 @@ export function heroGlow(root: ParentNode): Stop {
   const hero = root.querySelector<HTMLElement>(".hero");
   if (!hero) return noop;
 
-  const { size, opacity, followMs, fadeMs } = MOTION.glow;
+  const { opacity, followMs, fadeMs } = MOTION.glow;
+  const resize = (width: number) => {
+    const size = glowSize(width);
+    glow.style.width = `${size}px`;
+    glow.style.height = `${size}px`;
+    glow.style.margin = `${-size / 2}px 0 0 ${-size / 2}px`;
+  };
   const glow = document.createElement("div");
   glow.className = "motion-glow";
   glow.setAttribute("aria-hidden", "true");
-  glow.style.width = `${size}px`;
-  glow.style.height = `${size}px`;
-  glow.style.margin = `${-size / 2}px 0 0 ${-size / 2}px`;
+  resize(window.innerWidth);
   document.body.appendChild(glow);
+  const stopWidth = onWidthChange(resize);
 
   const rig = createAnimatable(glow, {
     x: followMs,
@@ -63,6 +69,7 @@ export function heroGlow(root: ParentNode): Stop {
   window.addEventListener("blur", onLeave);
 
   return () => {
+    stopWidth();
     window.removeEventListener("pointermove", onMove);
     document.documentElement.removeEventListener("pointerleave", onLeave);
     window.removeEventListener("blur", onLeave);

@@ -1,6 +1,7 @@
 import { MOTION } from "./config";
 import { noop, restore, type Stop } from "./dom";
 import { createTimeline, set } from "./engine";
+import { fit } from "./fit";
 
 const STEPS = [".sovereign-label", "h1", ".hero-copy > p", ".home-hero-actions"] as const;
 
@@ -24,7 +25,7 @@ export function heroEntrance(root: ParentNode): Stop {
   const everything = bottom ? [...steps, bottom] : steps;
   if (everything.length === 0) return noop;
 
-  set(everything, { opacity: 0, translateY: MOTION.distance.hero });
+  set(everything, { opacity: 0, translateY: fit(MOTION.distance.hero, window.innerWidth) });
 
   const timeline = createTimeline({
     defaults: { ease: MOTION.ease, duration: MOTION.duration.hero },

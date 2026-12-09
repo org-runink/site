@@ -1,6 +1,7 @@
 import { MOTION } from "./config";
 import { noop, type Stop } from "./dom";
 import { animate } from "./engine";
+import { onWidthChange } from "./fit";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
@@ -84,7 +85,16 @@ export function sheen(root: ParentNode): Stop {
   }
 
   if (timers.length === 0 && cleanups.length === 0) return noop;
+  // A pass was measured for the old width: end it rather than let it sweep the wrong box.
+  const stopWidth = onWidthChange(() => {
+    for (const pass of passes) {
+      pass.animation.pause();
+      pass.box.remove();
+    }
+    passes.clear();
+  });
   return () => {
+    stopWidth();
     timers.forEach((t) => window.clearTimeout(t));
     cleanups.forEach((fn) => fn());
     for (const pass of passes) {
