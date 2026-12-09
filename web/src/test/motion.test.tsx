@@ -17,6 +17,7 @@ const engine = vi.hoisted(() => {
 });
 vi.mock("../motion/engine", () => engine);
 
+import { fit } from "@/motion/fit";
 import { MOTION } from "../motion/config";
 import { REDUCED_QUERY, reducedMotion } from "../motion/reduced";
 import { startHomeMotion } from "../motion/home";
@@ -134,7 +135,7 @@ describe("with motion allowed", () => {
     // The hero is armed at play, with opacity and transform only, and five steps are queued.
     expect(engine.set).toHaveBeenCalledWith(expect.any(Array), {
       opacity: 0,
-      translateY: MOTION.distance.hero,
+      translateY: fit(MOTION.distance.hero, window.innerWidth),
     });
     expect(engine.timeline.add).toHaveBeenCalledTimes(5);
     const offsets = engine.timeline.add.mock.calls.map((call) => (call as unknown[])[2]);
@@ -153,7 +154,7 @@ describe("with motion allowed", () => {
     );
     expect(engine.set).toHaveBeenCalledWith(Array.from(group.children), {
       opacity: 0,
-      translateY: MOTION.distance.reveal,
+      translateY: fit(MOTION.distance.reveal, window.innerWidth),
     });
     expect(engine.animate).toHaveBeenCalledWith(
       Array.from(group.children),

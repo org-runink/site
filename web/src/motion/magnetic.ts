@@ -1,6 +1,7 @@
 import { MOTION } from "./config";
 import { noop, restore, type Stop } from "./dom";
 import { createAnimatable } from "./engine";
+import { fit, onWidthChange } from "./fit";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
@@ -32,7 +33,11 @@ export function magneticButtons(root: ParentNode): Stop {
     return { el, rig, ...axesOf(rig), atRest: true };
   });
 
-  const clamp = (n: number) => Math.max(-max, Math.min(max, n));
+  let reach = fit(max, window.innerWidth);
+  const stopWidth = onWidthChange((width) => {
+    reach = fit(max, width);
+  });
+  const clamp = (n: number) => Math.max(-reach, Math.min(reach, n));
   let frame = 0;
   let pointer: { x: number; y: number } | null = null;
 
@@ -83,6 +88,7 @@ export function magneticButtons(root: ParentNode): Stop {
   window.addEventListener("blur", onLeave);
 
   return () => {
+    stopWidth();
     window.removeEventListener("pointermove", onMove);
     document.documentElement.removeEventListener("pointerleave", onLeave);
     window.removeEventListener("blur", onLeave);

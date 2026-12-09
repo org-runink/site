@@ -1,6 +1,7 @@
 import { MOTION } from "./config";
 import { noop, restore, type Stop } from "./dom";
 import { animate, set } from "./engine";
+import { glintSizes, inViewport } from "./fit";
 
 /**
  * A handful of sparks thrown off the sign as it comes up to full brightness.
@@ -12,8 +13,11 @@ import { animate, set } from "./engine";
 function glints(sign: Element): Stop {
   const rect = sign.getBoundingClientRect();
   if (rect.width === 0 || rect.height === 0) return noop;
+  // A sign scrolled or dragged out of view throws no sparks at nothing.
+  if (!inViewport(rect, window.innerWidth, window.innerHeight)) return noop;
 
-  const { count, spread, size, duration, stagger: gap, after } = MOTION.glint;
+  const { count, duration, stagger: gap, after } = MOTION.glint;
+  const { spread, size } = glintSizes(rect.width);
   const nodes = Array.from({ length: count }, (_, i) => {
     const node = document.createElement("i");
     node.className = "motion-glint";
