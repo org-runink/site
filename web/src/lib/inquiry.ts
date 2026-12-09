@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: LicenseRef-Runink-Proprietary
 // SPDX-FileCopyrightText: 2026 Runink
 //
-// The information-request form of the Runink assistant. Validation only: nothing here is sent
-// anywhere. The caller posts the parsed fields with sendInquiry() and may say "sent" only when
-// the server answered success.
+// The information-request form of the Runink assistant. Validation is a convenience for the
+// visitor only: the service validates everything again and nothing here protects anything.
+// Nothing here is sent anywhere. The caller posts the parsed fields with sendInquiry() and may
+// say "received" only when the server answered success.
 import { z } from "zod";
 
 export const inquirySchema = z
@@ -14,8 +15,6 @@ export const inquirySchema = z
     consent: z.literal(true, {
       errorMap: () => ({ message: "Please accept the privacy policy." }),
     }),
-    // A field real visitors never see or fill. A bot that fills it is dropped without a word.
-    website: z.string().max(0).optional(),
   })
   .strict();
 
@@ -27,11 +26,9 @@ export type InquiryFields = {
 };
 
 export type InquiryCheck =
-  { ok: true; data: InquiryFields } | { ok: false; spam: boolean; errors: Record<string, string> };
+  { ok: true; data: InquiryFields } | { ok: false; errors: Record<string, string> };
 
 export function checkInquiry(raw: Record<string, unknown>): InquiryCheck {
-  const filled = typeof raw["website"] === "string" && raw["website"].length > 0;
-  if (filled) return { ok: false, spam: true, errors: {} };
   const parsed = inquirySchema.safeParse(raw);
   if (parsed.success) {
     const { name, email, message } = parsed.data;
@@ -41,5 +38,5 @@ export function checkInquiry(raw: Record<string, unknown>): InquiryCheck {
   parsed.error.issues.forEach((i) => {
     errors[String(i.path[0] ?? "form")] ??= i.message;
   });
-  return { ok: false, spam: false, errors };
+  return { ok: false, errors };
 }

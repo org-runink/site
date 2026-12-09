@@ -13,7 +13,13 @@ vi.mock("@/lib/site-config", async (orig) => ({
 }));
 
 import { HomeAssistants } from "@/components/home/HomeAssistants";
-import { askRuninkAssistant, sendInquiry } from "@/lib/assistant-client";
+import {
+  NOT_AVAILABLE_NOW,
+  TYPING_FLOOR_MS,
+  askRuninkAssistant,
+  sendInquiry,
+  withTypingFloor,
+} from "@/lib/assistant-client";
 
 const turns = [{ role: "user" as const, content: "What does Runink build?" }];
 
@@ -55,7 +61,10 @@ describe("while the service is not configured", () => {
       target: { value: "What is PULSE?" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
-    await waitFor(() => expect(screen.getAllByText(/not available yet/).length).toBeGreaterThan(0));
+    await waitFor(
+      () => expect(screen.getAllByText(/not available yet/).length).toBeGreaterThan(0),
+      { timeout: TYPING_FLOOR_MS + 2500 },
+    );
   });
 
   it("an information request is never reported as received or sent", async () => {
@@ -93,27 +102,24 @@ describe("with the service configured", () => {
     config.value = { assistant: { endpoint: "https://chat.example.org/" }, contact: null };
   });
 
-  it("posts the site-chat message shape and returns the persona notice", async () => {
+  it("posts the site-chat message shape and reads only the reply", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(
         JSON.stringify({
           reply: "We build FACE.",
+          // Anything else in the body is ignored by the page, whatever it says.
           persona: "reception",
           notice: "I'm bringing in our PULSE specialist for this.",
-          tools: [],
+          tools: ["ask_a_person"],
           disclosed: true,
+          restricted: true,
         }),
         { status: 200 },
       ),
     );
     vi.stubGlobal("fetch", fetchMock);
     const r = await askRuninkAssistant({ data: { messages: turns } });
-    expect(r).toEqual({
-      reply: "We build FACE.",
-      error: null,
-      notice: "I'm bringing in our PULSE specialist for this.",
-      restricted: false,
-    });
+    expect(r).toEqual({ reply: "We build FACE.", error: null });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://chat.example.org/site-chat/runink/v1/message");
     const body = JSON.parse(String(init.body));
@@ -158,6 +164,79 @@ describe("with the service configured", () => {
       "not available yet",
     );
     expect((await askRuninkAssistant({ data: { messages: turns } })).error).toContain("12 seconds");
+  });
+
+  it("shows every other 4xx as the one neutral state, with no status or reason", async () => {
+    for (const status of [400, 403, 404, 413, 415, 422]) {
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue(
+            new Response(JSON.stringify({ error: "bad_request", field: "messages" }), { status }),
+          ),
+      );
+      const r = await askRuninkAssistant({ data: { messages: turns } });
+      expect(r).toEqual({ reply: null, error: NOT_AVAILABLE_NOW });
+      expect(r.error).not.toMatch(/bad_request|messages|origin|\b4\d\d\b/i);
+    }
+  });
+
+  it("holds every result back to the typing floor, errors included", async () => {
+    vi.useFakeTimers();
+    try {
+      let done = false;
+      const p = withTypingFloor(Promise.resolve("fast")).then((v) => {
+        done = true;
+        return v;
+      });
+      await vi.advanceTimersByTimeAsync(TYPING_FLOOR_MS - 1);
+      expect(done).toBe(false);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(await p).toBe("fast");
+
+      const failed = withTypingFloor(Promise.reject(new Error("boom")));
+      const caught = failed.catch((e: Error) => e.message);
+      await vi.advanceTimersByTimeAsync(TYPING_FLOOR_MS - 1);
+      let settled = false;
+      void caught.then(() => (settled = true));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(settled).toBe(false);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(await caught).toBe("boom");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("the panel keeps chat and form open whatever the reply carries, and has no trap field", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          new Response(
+            JSON.stringify({ reply: "A fixed reply.", restricted: true, notice: "n", tools: [] }),
+            { status: 200 },
+          ),
+        ),
+    );
+    render(<HomeAssistants />);
+    fireEvent.click(screen.getByRole("button", { name: "Open product chatbots" }));
+    fireEvent.click(screen.getByRole("button", { name: /RUNINK/ }));
+    fireEvent.change(screen.getByLabelText("Your question"), { target: { value: "Hello there" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    // The indicator is up while the floor runs, then only the reply text is shown.
+    expect(await screen.findByText("Typing…")).toBeInTheDocument();
+    expect(
+      await screen.findByText("A fixed reply.", {}, { timeout: TYPING_FLOOR_MS + 2500 }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Your question")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Information request" }));
+    expect(document.querySelector('input[name="website"]')).toBeNull();
+    expect(document.querySelector(".asst-trap")).toBeNull();
+    expect(screen.queryByText(/can't continue|restricted/i)).toBeNull();
+    expect(sessionStorage.length).toBe(0);
   });
 
   it("reports an inquiry as received only on 202 with a reference", async () => {

@@ -2392,13 +2392,12 @@ html:has(.libraries-page) { scroll-behavior: auto; }
   }
 }
 
-/* Runink and PULSE assistants: the not-available notice, the information request, the trap field */
+/* Runink and PULSE assistants: the not-available notice and the information request */
 .asst-notice { margin: 0; padding: 0.55rem 0.9rem; font-size: 13px; border-bottom: 1px solid var(--fx-hair); background: var(--fx-surface-2); color: var(--fx-cream); }
 .asst-notice a, .asst-error a { color: var(--fx-amber); text-decoration: underline; }
 .asst-tabs { display: flex; gap: 0.25rem; padding: 0.4rem 0.7rem 0; border-bottom: 1px solid var(--fx-hair); }
 .asst-tabs button { min-height: 44px; padding: 0 0.75rem; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--fx-taupe); font: inherit; cursor: pointer; }
 .asst-tabs button[aria-selected="true"] { color: var(--fx-cream); border-bottom-color: var(--fx-amber); }
-.asst-handoff { font-size: 12px; font-style: italic; color: var(--fx-taupe); }
 .asst-inquiry { flex: 1; overflow-y: auto; padding: 0.9rem; display: grid; align-content: start; gap: 0.7rem; font-size: 14px; }
 .asst-inquiry p { margin: 0; }
 .asst-field { display: grid; gap: 0.25rem; }
@@ -2410,4 +2409,3 @@ html:has(.libraries-page) { scroll-behavior: auto; }
 .asst-error { color: #f0a58f; font-size: 12px; }
 .asst-submit { min-height: 44px; padding: 0 1rem; border: 0; border-radius: 10px; background: var(--fx-amber); color: var(--fx-canvas); font: inherit; font-weight: 600; cursor: pointer; }
 .asst-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-.asst-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

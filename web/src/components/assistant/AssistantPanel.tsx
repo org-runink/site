@@ -7,13 +7,13 @@ import {
   NOT_AVAILABLE,
   NOT_AVAILABLE_NOW,
   sendInquiry,
+  withTypingFloor,
   type ChatKind,
   type ChatResult,
 } from "@/lib/assistant-client";
-import { isChatRestricted, markChatRestricted } from "@/lib/chat-restriction";
 import { checkInquiry } from "@/lib/inquiry";
 
-type Turn = { role: "user" | "assistant"; content: string; notice?: string };
+type Turn = { role: "user" | "assistant"; content: string };
 type Ask = (args: { data: { messages: VisitorTurn[] } }) => Promise<ChatResult>;
 type Sent = {
   state: "idle" | "sending" | "received" | "failed" | "unavailable";
@@ -50,12 +50,7 @@ export function AssistantPanel({
 }: AssistantPanelProps) {
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [down, setDown] = useState<null | "yet" | "now">(null);
-  const [restricted, setRestricted] = useState(isChatRestricted);
-  // The service's own neutral reply, shown above the form. After a reload the page has only this line.
-  const [restrictedNote, setRestrictedNote] = useState<string | null>(null);
-  const [chosenMode, setMode] = useState<"chat" | "inquiry">("chat");
-  // A restricted tab gets the request form only, in every assistant.
-  const mode = restricted ? "inquiry" : chosenMode;
+  const [mode, setMode] = useState<"chat" | "inquiry">("chat");
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<Turn[]>([{ role: "assistant", content: intro }]);
@@ -93,21 +88,13 @@ export function AssistantPanel({
     setInput("");
     setLoading(true);
     try {
-      const res = await ask({ data: { messages: visitorQuestions(next) } });
+      // The indicator stays up at least TYPING_FLOOR_MS on every send, refusals and errors included.
+      const res = await withTypingFloor(ask({ data: { messages: visitorQuestions(next) } }));
       if (res.error === NOT_AVAILABLE) setDown("yet");
       else if (res.error === NOT_AVAILABLE_NOW) setDown("now");
-      if (res.restricted) {
-        markChatRestricted();
-        setRestricted(true);
-        setRestrictedNote(res.reply);
-      }
       setMessages([
         ...next,
-        {
-          role: "assistant",
-          content: res.reply ?? res.error ?? "Please try again.",
-          ...(res.notice ? { notice: res.notice } : {}),
-        },
+        { role: "assistant", content: res.reply ?? res.error ?? "Please try again." },
       ]);
     } catch {
       setMessages([
@@ -130,10 +117,9 @@ export function AssistantPanel({
       email: fd.get("email") ?? "",
       message: fd.get("message") ?? "",
       consent: fd.get("consent") === "on",
-      website: fd.get("website") ?? "",
     });
     if (!check.ok) {
-      // A filled trap field is dropped without any message: nothing is claimed, nothing is sent.
+      // Checking here only saves the visitor a round trip; the service validates again.
       setErrors(check.errors);
       return;
     }
@@ -187,7 +173,7 @@ export function AssistantPanel({
             Please write to <MailLink />.
           </p>
         )}
-        {inquiryKind && !restricted && (
+        {inquiryKind && (
           <div className="asst-tabs" role="tablist" aria-label="Assistant mode">
             <button
               type="button"
@@ -212,11 +198,14 @@ export function AssistantPanel({
             <div className="fx-chat-list" ref={listRef} aria-live="polite">
               {messages.map((m, i) => (
                 <div key={i} className={`fx-chat-msg fx-chat-${m.role}`}>
-                  {m.notice && <p className="asst-handoff">{m.notice}</p>}
                   <ReactMarkdown>{m.content}</ReactMarkdown>
                 </div>
               ))}
-              {loading && <div className="fx-chat-msg fx-chat-assistant">Thinking…</div>}
+              {loading && (
+                <div className="fx-chat-msg fx-chat-assistant" role="status">
+                  Typing…
+                </div>
+              )}
             </div>
             <form className="fx-chat-form" onSubmit={send}>
               <label htmlFor="asst-chat-input" className="sr-only">
@@ -243,12 +232,6 @@ export function AssistantPanel({
           </>
         ) : (
           <form className="asst-inquiry" onSubmit={submitInquiry} noValidate aria-live="polite">
-            {restricted && (
-              <p role="status" className="asst-restricted">
-                {restrictedNote ??
-                  "I can't continue this chat. You can leave your details for a person."}
-              </p>
-            )}
             {sent.state === "received" ? (
               <p role="status">
                 Your request was received. Reference <strong>{sent.reference}</strong>. Keep it if
@@ -272,12 +255,6 @@ export function AssistantPanel({
                   />
                   {errors["message"] && <small className="asst-error">{errors["message"]}</small>}
                 </label>
-                <div className="asst-trap" aria-hidden="true">
-                  <label>
-                    Leave this empty
-                    <input name="website" tabIndex={-1} autoComplete="off" />
-                  </label>
-                </div>
                 <label className="asst-consent">
                   <input type="checkbox" name="consent" />
                   <span>

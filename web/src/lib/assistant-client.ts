@@ -6,10 +6,10 @@
 // Contract of the site-chat service (the endpoint in public/site-config.json is its base URL):
 //   POST <endpoint>/site-chat/runink/v1/message
 //     { kind: "pulse"|"face"|"tidde"|"river"|"reception", messages: [{role, content}], page, lang }
-//     last message is the visitor's, at most 2000 characters, at most 20 messages
-//     200 { reply, persona, notice, tools, disclosed }   refusals also come back 200 with fixed copy
-//     200 may also carry restricted: true (absent = false); unknown fields are ignored
-//     400 / 403 / 413 / 415 are shown as the neutral "not available right now" state
+//     kind, page and lang are untrusted hints. The service decides everything and enforces its own
+//     protections on its own side: nothing in this file is, or claims to be, a protection.
+//     200 { reply }            the page reads that one field and ignores every other field
+//     403 / any other 4xx      shown as the neutral "not available right now" state
 //     429 { error: "rate_limited", retry_after }         503 { error: "unavailable" }
 //   POST <endpoint>/site-chat/runink/v1/inquiry
 //     { name, email, message, kind, page, consent: true }
@@ -22,20 +22,30 @@ import type { VisitorTurn } from "./assistant-input";
 import type { Workflow } from "./workflow";
 
 export const NOT_AVAILABLE = `The assistant is not available yet. Please write to ${CONTACT_ADDRESS}.`;
-/** A request the service refused outright (bad shape, wrong origin, too large): neutral wording. */
+/** A request the service refused (wrong origin or a bad request): neutral wording, no reason. */
 export const NOT_AVAILABLE_NOW = `The assistant is not available right now. Please write to ${CONTACT_ADDRESS}.`;
 const FAILED = "The assistant could not answer right now. Please try again.";
 const MESSAGE_PATH = "/site-chat/runink/v1/message";
 const INQUIRY_PATH = "/site-chat/runink/v1/inquiry";
 
+/** The typing indicator stays up at least this long on every send, so timing never tells anything. */
+export const TYPING_FLOOR_MS = 1500;
+
+/** Resolve `work` no sooner than `ms` after the call, whatever the outcome (an error waits too). */
+export async function withTypingFloor<T>(
+  work: Promise<T>,
+  ms: number = TYPING_FLOOR_MS,
+): Promise<T> {
+  const floor = new Promise<void>((resolve) => setTimeout(resolve, ms));
+  const [outcome] = await Promise.allSettled([work, floor]);
+  if (outcome.status === "rejected") throw outcome.reason;
+  return outcome.value;
+}
+
 export type ChatKind = "pulse" | "face" | "tidde" | "river" | "reception";
 export type ChatResult = {
   reply: string | null;
   error: string | null;
-  /** Shown once above the reply when another specialist was brought in. */
-  notice?: string | null;
-  /** True only when the service said so. The page shows the neutral reply and the request form, nothing more. */
-  restricted?: boolean;
 };
 export type InquiryOutcome =
   { status: "received"; reference: string } | { status: "failed" } | { status: "unavailable" };
@@ -75,8 +85,6 @@ async function chat(kind: ChatKind, turns: VisitorTurn[]): Promise<ChatResult> {
       body: JSON.stringify({ kind, messages, page: pagePath(), lang: pageLang() }),
     });
     if (res.status === 503) return { reply: null, error: NOT_AVAILABLE };
-    if (res.status === 400 || res.status === 403 || res.status === 413 || res.status === 415)
-      return { reply: null, error: NOT_AVAILABLE_NOW };
     if (res.status === 429) {
       const body = (await res.json().catch(() => ({}))) as { retry_after?: unknown };
       const wait = typeof body.retry_after === "number" ? Math.ceil(body.retry_after) : 0;
@@ -88,15 +96,13 @@ async function chat(kind: ChatKind, turns: VisitorTurn[]): Promise<ChatResult> {
             : "That is a lot of questions at once. Please try again shortly.",
       };
     }
+    // Any other 4xx (403 origin, bad_request) is one neutral state: no status, field or reason shown.
+    if (res.status >= 400 && res.status < 500) return { reply: null, error: NOT_AVAILABLE_NOW };
     if (!res.ok) return { reply: null, error: FAILED };
-    const body = (await res.json()) as { reply?: unknown; notice?: unknown; restricted?: unknown };
+    // The reply is the only field read. Everything else in the body is ignored.
+    const body = (await res.json()) as { reply?: unknown };
     if (typeof body.reply !== "string" || !body.reply) return { reply: null, error: FAILED };
-    return {
-      reply: body.reply,
-      error: null,
-      notice: typeof body.notice === "string" && body.notice ? body.notice : null,
-      restricted: body.restricted === true,
-    };
+    return { reply: body.reply, error: null };
   } catch {
     return { reply: null, error: FAILED };
   }
