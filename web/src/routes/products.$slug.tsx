@@ -47,7 +47,6 @@ export const Route = createFileRoute("/products/$slug")({
       ],
       links: [
         { rel: "canonical", href: url },
-        ...(p.slug === "face" ? [{ rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" }] : []),
       ],
     };
   },
