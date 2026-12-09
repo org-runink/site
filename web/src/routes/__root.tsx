@@ -99,12 +99,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
-      },
+      // The two faces every page paints above the fold (headline and body), from our own files.
+      // crossOrigin is required for a font preload even when it is same-origin.
+      ...["space-grotesk-latin", "manrope-latin"].map((face) => ({
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+        href: `${import.meta.env.BASE_URL}fonts/${face}.woff2`,
+      })),
       {
         rel: "stylesheet",
         href: appCss,
