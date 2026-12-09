@@ -14,6 +14,14 @@ database, no third-party builder.
 Output is in `dist/client`. `SITE_BASE` is read by the build and by the router, so assets and
 links cannot disagree.
 
+The deploy workflow picks `SITE_BASE` itself: `/` plus a `CNAME` for runink.org when runink.org's
+A records are GitHub Pages', otherwise `/site/` and no `CNAME` (so
+https://org-runink.github.io/site/ works while DNS is still moving). The repository variable
+`SITE_SERVE_MODE` (`domain` or `project`) overrides the DNS check, and `gh workflow run` re-runs a
+deploy once DNS has changed. The home page is prerendered to `index.html`; the single-page shell
+(`404.html`) is rendered from the hidden route `/app-shell` and only serves addresses that have no
+file.
+
 ## Pictures
 
 The exported source held only descriptors (`src/assets/*.asset.json`). The files belong in

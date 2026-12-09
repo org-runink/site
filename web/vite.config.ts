@@ -72,7 +72,10 @@ export default defineConfig({
       server: { entry: "server" },
       // Static output: every page is rendered at build time and served as a file.
       prerender: { enabled: true, crawlLinks: true, failOnError: false },
-      spa: { enabled: true },
+      // The single-page shell (the 404.html fallback for a deep link) is rendered from its own path.
+      // Its default mask path is "/", which made the build write the home page to _shell.html and
+      // leave no index.html, so the home page was never prerendered (blank until JS ran).
+      spa: { enabled: true, maskPath: "/app-shell" },
     }),
     viteReact(),
   ],

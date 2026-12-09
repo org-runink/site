@@ -23,6 +23,9 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  # Re-run a deploy by hand (gh workflow run) once runink.org DNS points at GitHub Pages: the step
+  # "Choose how the site is served" reads DNS at run time.
+  workflow_dispatch:
 
 concurrency:
   group: "pages"
@@ -536,12 +539,49 @@ jobs:
           fi
           echo "${dir}/${asset}" >> "$GITHUB_PATH"
 
+      # WHERE THE SITE IS SERVED decides the base path the build bakes into every asset URL, so the
+      # two have to be chosen together, here, from one fact.
+      #   * runink.org points at GitHub Pages (its A records are GitHub's)  ->  custom domain:
+      #     SITE_BASE=/ and a CNAME file for runink.org.
+      #   * it does not (yet)  ->  the project address https://org-runink.github.io/site/:
+      #     SITE_BASE=/site/ and NO CNAME file. A CNAME on a domain that does not point here makes
+      #     the project address redirect to a domain that does not answer, which is the outage the
+      #     owner saw on 2026-12-09.
+      # The repository variable SITE_SERVE_MODE ('domain' or 'project') overrides the DNS check.
+      # After the DNS change, run this workflow once by hand (it has workflow_dispatch).
+      - name: Choose how the site is served (custom domain or project address)
+        id: serve
+        env:
+          OVERRIDE: ${{ vars.SITE_SERVE_MODE }}
+        run: |
+          set -euo pipefail
+          domain=runink.org
+          mode=project
+          case "${OVERRIDE:-}" in
+            domain|project) mode="$OVERRIDE"; echo "mode forced by SITE_SERVE_MODE=$mode" ;;
+            *)
+              for ip in $(getent ahostsv4 "$domain" 2>/dev/null | awk '{print $1}' | sort -u); do
+                case "$ip" in
+                  185.199.108.153|185.199.109.153|185.199.110.153|185.199.111.153) mode=domain ;;
+                esac
+              done
+              echo "DNS check for $domain: mode=$mode" ;;
+          esac
+          if [ "$mode" = domain ]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"
+            echo "cname=$domain" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/site/" >> "$GITHUB_OUTPUT"
+            echo "cname=" >> "$GITHUB_OUTPUT"
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
       # web/bun.lock is committed once someone has run `bun install` there. Until it is, the
       # install resolves the ranges in package.json as they are today, and says so.
       - name: Build the site (web/)
         working-directory: web
         env:
-          SITE_BASE: /
+          SITE_BASE: ${{ steps.serve.outputs.base }}
         run: |
           set -euo pipefail
           bun --version
@@ -561,6 +601,13 @@ jobs:
               exit 1
             fi
           done
+          # Every root-relative URL in the home page must start with the chosen base.
+          if [ "$SITE_BASE" != "/" ]; then
+            if grep -aoE '(src|href)="/[^"]*"' dist/client/index.html | grep -avF "=\"$SITE_BASE" | grep -aq .; then
+              echo "::error::dist/client/index.html has a root-relative URL outside $SITE_BASE"
+              exit 1
+            fi
+          fi
           touch dist/client/.nojekyll
 
       # Publish only from the default branch. Pull request runs still build
@@ -581,18 +628,19 @@ jobs:
       #     the same minute as switching Settings > Pages > Source to "GitHub
       #     Actions"; the custom domain (static/CNAME, runink.org) carries over.
       - name: Deploy to GitHub Pages (gh-pages branch)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SITE_PAGES_SOURCE != 'actions'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.SITE_PAGES_SOURCE != 'actions'
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./web/dist/client
           publish_branch: gh-pages
           force_orphan: true
-          # The custom domain. Pages reads it from this file at the root of gh-pages.
-          cname: runink.org
+          # The custom domain, only when runink.org points here (step "Choose how the site is served").
+          # Pages reads it from this file at the root of gh-pages. Empty = no CNAME file.
+          cname: ${{ steps.serve.outputs.cname }}
 
       - name: Upload the site as a Pages artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SITE_PAGES_SOURCE == 'actions'
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.SITE_PAGES_SOURCE == 'actions'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ./web/dist/client
@@ -603,7 +651,7 @@ jobs:
   pages:
     name: deploy to GitHub Pages (actions source)
     needs: deploy
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SITE_PAGES_SOURCE == 'actions'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.SITE_PAGES_SOURCE == 'actions'
     runs-on: [self-hosted, public-ci]
     timeout-minutes: 10
     permissions:
