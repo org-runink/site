@@ -8,13 +8,13 @@
 // a value is empty the page says plainly that the feature is not available yet. Nothing here
 // names a third-party backend.
 //
-// { "assistant": { "endpoint": "https://<host>/api/ask", "siteKey": "<public key>" },
+// { "assistant": { "endpoint": "https://<host>" },   (base URL of the site-chat service)
 //   "contact":   { "endpoint": "https://<host>/api/contact" } }
 
 export const CONTACT_ADDRESS = "contact@runink.org";
 
 export interface SiteConfig {
-  assistant: { endpoint: string; siteKey: string } | null;
+  assistant: { endpoint: string } | null;
   contact: { endpoint: string } | null;
 }
 
@@ -35,15 +35,15 @@ function httpsOrLocal(url: unknown): url is string {
 
 export function parseSiteConfig(raw: unknown): SiteConfig {
   const r = (raw ?? {}) as {
-    assistant?: { endpoint?: unknown; siteKey?: unknown };
+    assistant?: { endpoint?: unknown };
     contact?: { endpoint?: unknown };
   };
   const a = r.assistant;
   const c = r.contact;
   return {
     assistant:
-      a && httpsOrLocal(a.endpoint) && typeof a.siteKey === "string" && a.siteKey
-        ? { endpoint: a.endpoint, siteKey: a.siteKey }
+      a && httpsOrLocal(a.endpoint)
+        ? { endpoint: a.endpoint }
         : null,
     contact: c && httpsOrLocal(c.endpoint) ? { endpoint: c.endpoint } : null,
   };

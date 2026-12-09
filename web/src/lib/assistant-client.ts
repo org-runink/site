@@ -1,14 +1,19 @@
 // SPDX-License-Identifier: LicenseRef-Runink-Proprietary
 // SPDX-FileCopyrightText: 2026 Runink
 //
-// The browser side of the page assistants and the contact form.
+// The browser side of the page assistants, the information request and the contact form.
 //
-// Contract the endpoint must meet (owner decision: which service answers it):
-//   POST <endpoint>   header X-Runink-Site-Key   JSON body { kind, ...payload }
-//   kind "face" | "tidde" | "libraries"  payload { messages: [{role:"user", content}] }  -> { reply }
-//   kind "face-workflow"                 payload { needs }                                -> { workflow }
-//   kind "contact"                       payload the contact fields                       -> { ok: true }
-// A failure is any non-2xx answer or a body without the field above.
+// Contract of the site-chat service (the endpoint in public/site-config.json is its base URL):
+//   POST <endpoint>/site-chat/runink/v1/message
+//     { kind: "pulse"|"face"|"tidde"|"river"|"reception", messages: [{role, content}], page, lang }
+//     last message is the visitor's, at most 2000 characters, at most 20 messages
+//     200 { reply, persona, notice, tools, disclosed }   refusals also come back 200 with fixed copy
+//     429 { error: "rate_limited", retry_after }         503 { error: "unavailable" }
+//   POST <endpoint>/site-chat/runink/v1/inquiry
+//     { name, email, message, kind, page, consent: true }
+//     202 { reference } only after the request is stored
+// The contact form keeps its own endpoint (contact.endpoint) and its own shape.
+// Origin is checked by the service, so the browser sends no key.
 
 import { CONTACT_ADDRESS, loadSiteConfig } from "./site-config";
 import type { VisitorTurn } from "./assistant-input";
@@ -16,65 +21,135 @@ import type { Workflow } from "./workflow";
 
 export const NOT_AVAILABLE = `The assistant is not available yet. Please write to ${CONTACT_ADDRESS}.`;
 const FAILED = "The assistant could not answer right now. Please try again.";
+const MESSAGE_PATH = "/site-chat/runink/v1/message";
+const INQUIRY_PATH = "/site-chat/runink/v1/inquiry";
 
-type Reply = Record<string, unknown>;
+export type ChatKind = "pulse" | "face" | "tidde" | "river" | "reception";
+export type ChatResult = {
+  reply: string | null;
+  error: string | null;
+  /** Shown once above the reply when another specialist was brought in. */
+  notice?: string | null;
+};
+export type InquiryOutcome =
+  { status: "received"; reference: string } | { status: "failed" } | { status: "unavailable" };
 
-/** undefined: no endpoint configured. null: the call failed. Otherwise the JSON body. */
-async function post(
-  kind: string,
-  payload: Record<string, unknown>,
-  which: "assistant" | "contact",
-): Promise<Reply | null | undefined> {
+const LANGS = ["en", "fr", "es", "pt"];
+function pageLang(): string {
+  const raw =
+    (typeof document !== "undefined" && document.documentElement.lang) ||
+    (typeof navigator !== "undefined" && navigator.language) ||
+    "en";
+  const code = raw.slice(0, 2).toLowerCase();
+  return LANGS.includes(code) ? code : "en";
+}
+function pagePath(): string {
+  if (typeof location === "undefined") return "/";
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const p = location.pathname.startsWith(base)
+    ? location.pathname.slice(base.length)
+    : location.pathname;
+  return (p || "/").slice(0, 200);
+}
+
+async function endpointFor(path: string): Promise<string | null> {
   const cfg = await loadSiteConfig();
-  const target = cfg[which];
-  if (!target) return undefined;
-  const headers: Record<string, string> = { "content-type": "application/json" };
-  if (which === "assistant" && cfg.assistant) headers["x-runink-site-key"] = cfg.assistant.siteKey;
+  if (!cfg.assistant) return null;
+  return cfg.assistant.endpoint.replace(/\/+$/, "") + path;
+}
+
+async function chat(kind: ChatKind, turns: VisitorTurn[]): Promise<ChatResult> {
+  const url = await endpointFor(MESSAGE_PATH);
+  if (!url) return { reply: null, error: NOT_AVAILABLE };
+  const messages = turns.slice(-20);
   try {
-    const res = await fetch(target.endpoint, {
+    const res = await fetch(url, {
       method: "POST",
-      headers,
-      body: JSON.stringify({ kind, ...payload }),
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind, messages, page: pagePath(), lang: pageLang() }),
     });
-    if (!res.ok) return null;
-    return (await res.json()) as Reply;
+    if (res.status === 503) return { reply: null, error: NOT_AVAILABLE };
+    if (res.status === 429) {
+      const body = (await res.json().catch(() => ({}))) as { retry_after?: unknown };
+      const wait = typeof body.retry_after === "number" ? Math.ceil(body.retry_after) : 0;
+      return {
+        reply: null,
+        error:
+          wait > 0
+            ? `That is a lot of questions at once. Please try again in ${wait} seconds.`
+            : "That is a lot of questions at once. Please try again shortly.",
+      };
+    }
+    if (!res.ok) return { reply: null, error: FAILED };
+    const body = (await res.json()) as { reply?: unknown; notice?: unknown };
+    if (typeof body.reply !== "string" || !body.reply) return { reply: null, error: FAILED };
+    return {
+      reply: body.reply,
+      error: null,
+      notice: typeof body.notice === "string" && body.notice ? body.notice : null,
+    };
   } catch {
-    return null;
+    return { reply: null, error: FAILED };
   }
 }
 
-async function chat(kind: "face" | "tidde" | "libraries", messages: VisitorTurn[]) {
-  const body = await post(kind, { messages }, "assistant");
-  if (body === undefined) return { reply: null, error: NOT_AVAILABLE };
-  if (body === null || typeof body["reply"] !== "string" || !body["reply"])
-    return { reply: null, error: FAILED };
-  return { reply: body["reply"], error: null };
+type AskArgs = { data: { messages: VisitorTurn[] } };
+export const askFaceAssistant = ({ data }: AskArgs) => chat("face", data.messages);
+export const askTiddeAssistant = ({ data }: AskArgs) => chat("tidde", data.messages);
+export const askLibrariesAssistant = ({ data }: AskArgs) => chat("river", data.messages);
+export const askPulseAssistant = ({ data }: AskArgs) => chat("pulse", data.messages);
+export const askRuninkAssistant = ({ data }: AskArgs) => chat("reception", data.messages);
+
+/**
+ * An information request typed into the Runink assistant. "received" only when the service
+ * stored it (202 with a reference). It is never reported as emailed: there is no mail step yet.
+ */
+export async function sendInquiry(
+  fields: { name: string; email: string; message: string; consent: true },
+  kind: ChatKind = "reception",
+): Promise<InquiryOutcome> {
+  const url = await endpointFor(INQUIRY_PATH);
+  if (!url) return { status: "unavailable" };
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...fields, kind, page: pagePath() }),
+    });
+    if (res.status === 503) return { status: "unavailable" };
+    if (res.status !== 202) return { status: "failed" };
+    const body = (await res.json().catch(() => null)) as { reference?: unknown } | null;
+    return typeof body?.reference === "string" && body.reference
+      ? { status: "received", reference: body.reference }
+      : { status: "failed" };
+  } catch {
+    return { status: "failed" };
+  }
 }
 
-export const askFaceAssistant = ({ data }: { data: { messages: VisitorTurn[] } }) =>
-  chat("face", data.messages);
-export const askTiddeAssistant = ({ data }: { data: { messages: VisitorTurn[] } }) =>
-  chat("tidde", data.messages);
-export const askLibrariesAssistant = ({ data }: { data: { messages: VisitorTurn[] } }) =>
-  chat("libraries", data.messages);
-
-export async function recommendFaceWorkflow({
-  data,
-}: {
+/** The workflow advisor has no contract on the site-chat service yet, so it says so. */
+export async function recommendFaceWorkflow(_args: {
   data: { needs: string };
 }): Promise<{ workflow: Workflow | null; error: string | null }> {
-  const body = await post("face-workflow", { needs: data.needs }, "assistant");
-  if (body === undefined) return { workflow: null, error: NOT_AVAILABLE };
-  if (body === null || typeof body["workflow"] !== "object" || body["workflow"] === null)
-    return { workflow: null, error: FAILED };
-  return { workflow: body["workflow"] as Workflow, error: null };
+  return { workflow: null, error: NOT_AVAILABLE };
 }
 
 /** "unavailable" means no endpoint is configured, so the page can name the address instead. */
 export async function sendContactRequest(
   fields: Record<string, unknown>,
 ): Promise<"sent" | "failed" | "unavailable"> {
-  const body = await post("contact", fields, "contact");
-  if (body === undefined) return "unavailable";
-  return body && body["ok"] === true ? "sent" : "failed";
+  const cfg = await loadSiteConfig();
+  if (!cfg.contact) return "unavailable";
+  try {
+    const res = await fetch(cfg.contact.endpoint, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind: "contact", ...fields }),
+    });
+    if (!res.ok) return "failed";
+    const body = (await res.json()) as { ok?: unknown };
+    return body.ok === true ? "sent" : "failed";
+  } catch {
+    return "failed";
+  }
 }
