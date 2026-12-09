@@ -3,7 +3,14 @@ import ReactMarkdown from "react-markdown";
 import { Send, X } from "lucide-react";
 import { visitorQuestions, type VisitorTurn } from "@/lib/assistant-input";
 import { CONTACT_ADDRESS, loadSiteConfig } from "@/lib/site-config";
-import { NOT_AVAILABLE, sendInquiry, type ChatKind, type ChatResult } from "@/lib/assistant-client";
+import {
+  NOT_AVAILABLE,
+  NOT_AVAILABLE_NOW,
+  sendInquiry,
+  type ChatKind,
+  type ChatResult,
+} from "@/lib/assistant-client";
+import { isChatRestricted, markChatRestricted } from "@/lib/chat-restriction";
 import { checkInquiry } from "@/lib/inquiry";
 
 type Turn = { role: "user" | "assistant"; content: string; notice?: string };
@@ -42,8 +49,13 @@ export function AssistantPanel({
   onDismiss,
 }: AssistantPanelProps) {
   const [configured, setConfigured] = useState<boolean | null>(null);
-  const [down, setDown] = useState(false);
-  const [mode, setMode] = useState<"chat" | "inquiry">("chat");
+  const [down, setDown] = useState<null | "yet" | "now">(null);
+  const [restricted, setRestricted] = useState(isChatRestricted);
+  // The service's own neutral reply, shown above the form. After a reload the page has only this line.
+  const [restrictedNote, setRestrictedNote] = useState<string | null>(null);
+  const [chosenMode, setMode] = useState<"chat" | "inquiry">("chat");
+  // A restricted tab gets the request form only, in every assistant.
+  const mode = restricted ? "inquiry" : chosenMode;
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<Turn[]>([{ role: "assistant", content: intro }]);
@@ -70,7 +82,7 @@ export function AssistantPanel({
     return () => window.removeEventListener("keydown", onKey);
   }, [onDismiss]);
 
-  const unavailable = configured === false || down;
+  const unavailable = configured === false || down !== null;
 
   async function send(e: FormEvent) {
     e.preventDefault();
@@ -82,7 +94,13 @@ export function AssistantPanel({
     setLoading(true);
     try {
       const res = await ask({ data: { messages: visitorQuestions(next) } });
-      if (res.error === NOT_AVAILABLE) setDown(true);
+      if (res.error === NOT_AVAILABLE) setDown("yet");
+      else if (res.error === NOT_AVAILABLE_NOW) setDown("now");
+      if (res.restricted) {
+        markChatRestricted();
+        setRestricted(true);
+        setRestrictedNote(res.reply);
+      }
       setMessages([
         ...next,
         {
@@ -124,7 +142,7 @@ export function AssistantPanel({
     const outcome = await sendInquiry(check.data, inquiryKind ?? "reception");
     if (outcome.status === "received") setSent({ state: "received", reference: outcome.reference });
     else setSent({ state: outcome.status });
-    if (outcome.status === "unavailable") setDown(true);
+    if (outcome.status === "unavailable") setDown("yet");
   }
 
   const field = (id: string, label: string, type = "text") => (
@@ -163,10 +181,13 @@ export function AssistantPanel({
         </div>
         {unavailable && (
           <p className="asst-notice" role="status">
-            The assistant is not available yet. Please write to <MailLink />.
+            {down === "now"
+              ? "The assistant is not available right now."
+              : "The assistant is not available yet."}{" "}
+            Please write to <MailLink />.
           </p>
         )}
-        {inquiryKind && (
+        {inquiryKind && !restricted && (
           <div className="asst-tabs" role="tablist" aria-label="Assistant mode">
             <button
               type="button"
@@ -222,6 +243,12 @@ export function AssistantPanel({
           </>
         ) : (
           <form className="asst-inquiry" onSubmit={submitInquiry} noValidate aria-live="polite">
+            {restricted && (
+              <p role="status" className="asst-restricted">
+                {restrictedNote ??
+                  "I can't continue this chat. You can leave your details for a person."}
+              </p>
+            )}
             {sent.state === "received" ? (
               <p role="status">
                 Your request was received. Reference <strong>{sent.reference}</strong>. Keep it if

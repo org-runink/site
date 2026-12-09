@@ -112,6 +112,7 @@ describe("with the service configured", () => {
       reply: "We build FACE.",
       error: null,
       notice: "I'm bringing in our PULSE specialist for this.",
+      restricted: false,
     });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://chat.example.org/site-chat/runink/v1/message");

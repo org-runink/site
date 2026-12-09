@@ -8,6 +8,8 @@
 //     { kind: "pulse"|"face"|"tidde"|"river"|"reception", messages: [{role, content}], page, lang }
 //     last message is the visitor's, at most 2000 characters, at most 20 messages
 //     200 { reply, persona, notice, tools, disclosed }   refusals also come back 200 with fixed copy
+//     200 may also carry restricted: true (absent = false); unknown fields are ignored
+//     400 / 403 / 413 / 415 are shown as the neutral "not available right now" state
 //     429 { error: "rate_limited", retry_after }         503 { error: "unavailable" }
 //   POST <endpoint>/site-chat/runink/v1/inquiry
 //     { name, email, message, kind, page, consent: true }
@@ -20,6 +22,8 @@ import type { VisitorTurn } from "./assistant-input";
 import type { Workflow } from "./workflow";
 
 export const NOT_AVAILABLE = `The assistant is not available yet. Please write to ${CONTACT_ADDRESS}.`;
+/** A request the service refused outright (bad shape, wrong origin, too large): neutral wording. */
+export const NOT_AVAILABLE_NOW = `The assistant is not available right now. Please write to ${CONTACT_ADDRESS}.`;
 const FAILED = "The assistant could not answer right now. Please try again.";
 const MESSAGE_PATH = "/site-chat/runink/v1/message";
 const INQUIRY_PATH = "/site-chat/runink/v1/inquiry";
@@ -30,6 +34,8 @@ export type ChatResult = {
   error: string | null;
   /** Shown once above the reply when another specialist was brought in. */
   notice?: string | null;
+  /** True only when the service said so. The page shows the neutral reply and the request form, nothing more. */
+  restricted?: boolean;
 };
 export type InquiryOutcome =
   { status: "received"; reference: string } | { status: "failed" } | { status: "unavailable" };
@@ -69,6 +75,8 @@ async function chat(kind: ChatKind, turns: VisitorTurn[]): Promise<ChatResult> {
       body: JSON.stringify({ kind, messages, page: pagePath(), lang: pageLang() }),
     });
     if (res.status === 503) return { reply: null, error: NOT_AVAILABLE };
+    if (res.status === 400 || res.status === 403 || res.status === 413 || res.status === 415)
+      return { reply: null, error: NOT_AVAILABLE_NOW };
     if (res.status === 429) {
       const body = (await res.json().catch(() => ({}))) as { retry_after?: unknown };
       const wait = typeof body.retry_after === "number" ? Math.ceil(body.retry_after) : 0;
@@ -81,12 +89,13 @@ async function chat(kind: ChatKind, turns: VisitorTurn[]): Promise<ChatResult> {
       };
     }
     if (!res.ok) return { reply: null, error: FAILED };
-    const body = (await res.json()) as { reply?: unknown; notice?: unknown };
+    const body = (await res.json()) as { reply?: unknown; notice?: unknown; restricted?: unknown };
     if (typeof body.reply !== "string" || !body.reply) return { reply: null, error: FAILED };
     return {
       reply: body.reply,
       error: null,
       notice: typeof body.notice === "string" && body.notice ? body.notice : null,
+      restricted: body.restricted === true,
     };
   } catch {
     return { reply: null, error: FAILED };
