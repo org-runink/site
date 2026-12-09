@@ -502,6 +502,67 @@ jobs:
 
           exit "$fail"
 
+      # THE SITE THAT IS PUBLISHED IS web/, NOT THE HUGO OUTPUT.
+      #
+      # runink.org is served from web/ (a static, prerendered React app). The Hugo build and every
+      # gate above stay as they were: they still check the Hugo sources that remain in this
+      # repository, and they can be removed together with those sources once the owner retires
+      # Hugo. Nothing below changes what they check.
+      #
+      # bun is the package manager for web/. The runner does not have it, so it is installed from
+      # a pinned release and its SHA-256 is checked before it is unpacked; a mismatch stops the
+      # job. The sums are from the release's own SHASUMS256.txt (bun-v1.4.5, 2026-11-19).
+      - name: Install bun (pinned, checksum verified)
+        run: |
+          set -euo pipefail
+          version=1.4.5
+          case "$(uname -m)" in
+            x86_64)  asset=bun-linux-x64;     sum=94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb ;;
+            aarch64) asset=bun-linux-aarch64; sum=18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84 ;;
+            *) echo "::error::no pinned bun for $(uname -m)"; exit 1 ;;
+          esac
+          dir="${RUNNER_TEMP}/bun"
+          rm -rf "$dir"
+          mkdir -p "$dir"
+          curl -fsSL -o "$dir/bun.zip" "https://github.com/oven-sh/bun/releases/download/bun-v${version}/${asset}.zip"
+          echo "${sum}  ${dir}/bun.zip" | sha256sum -c -
+          if command -v unzip >/dev/null 2>&1; then
+            unzip -q "$dir/bun.zip" -d "$dir"
+          elif command -v bsdtar >/dev/null 2>&1; then
+            bsdtar -xf "$dir/bun.zip" -C "$dir"
+          else
+            echo "::error::neither unzip nor bsdtar is on this runner; one is needed to unpack bun"
+            exit 1
+          fi
+          echo "${dir}/${asset}" >> "$GITHUB_PATH"
+
+      # web/bun.lock is committed once someone has run `bun install` there. Until it is, the
+      # install resolves the ranges in package.json as they are today, and says so.
+      - name: Build the site (web/)
+        working-directory: web
+        env:
+          SITE_BASE: /
+        run: |
+          set -euo pipefail
+          bun --version
+          if [ -f bun.lock ]; then
+            bun install --frozen-lockfile
+          else
+            echo "::warning::web/bun.lock is not committed; installing without a lockfile"
+            bun install
+          fi
+          bun run build
+          test -s dist/client/index.html
+          test -s dist/client/404.html
+          # The two held-out pictures must never be published from here.
+          for f in pulse-screen-leads.png face-screen-briefs.png; do
+            if [ -e "dist/client/img/$f" ]; then
+              echo "::error::dist/client/img/$f is in the build; it is held out until the owner has reviewed it"
+              exit 1
+            fi
+          done
+          touch dist/client/.nojekyll
+
       # Publish only from the default branch. Pull request runs still build
       # above -- a site that does not build should fail its PR -- but must
       # never touch gh-pages: that branch is what runink.org serves, and the
@@ -510,11 +571,11 @@ jobs:
       #
       # Two publishing paths, chosen by the repository variable
       # SITE_PAGES_SOURCE, so the owner can switch without a code change:
-      #   * unset (today): force-push docs/ to gh-pages, which Pages serves as
+      #   * unset (today): force-push web/dist/client to gh-pages, which Pages serves as
       #     a branch source. GitHub then runs its own "pages build and
       #     deployment" workflow for the branch, and that one always runs on a
       #     GitHub-hosted runner.
-      #   * 'actions': upload docs/ as a Pages artifact and deploy it with
+      #   * 'actions': upload web/dist/client as a Pages artifact and deploy it with
       #     actions/deploy-pages in the `pages` job below (OIDC, works from a
       #     self-hosted runner), which removes the GitHub-hosted run. Set it in
       #     the same minute as switching Settings > Pages > Source to "GitHub
@@ -524,15 +585,17 @@ jobs:
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./docs
+          publish_dir: ./web/dist/client
           publish_branch: gh-pages
           force_orphan: true
+          # The custom domain. Pages reads it from this file at the root of gh-pages.
+          cname: runink.org
 
       - name: Upload the site as a Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SITE_PAGES_SOURCE == 'actions'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: ./docs
+          path: ./web/dist/client
 
   # Native Pages deployment, only when SITE_PAGES_SOURCE is 'actions' (see the
   # deploy steps above). deploy-pages authenticates with the job's OIDC token,
