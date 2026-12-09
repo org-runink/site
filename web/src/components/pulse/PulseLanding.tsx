@@ -9,6 +9,7 @@ import home from "@/assets/pulse-screen-landing.png.asset.json";
 import studio from "@/assets/pulse-screen-studio.png.asset.json";
 import campaign from "@/assets/pulse-screen-campaign.png.asset.json";
 import leads from "@/assets/pulse-screen-leads.png.asset.json";
+import { imageMissing } from "@/images";
 import automation from "@/assets/pulse-screen-automation.png.asset.json";
 import twin from "@/assets/pulse-screen-twin.png.asset.json";
 
@@ -22,15 +23,18 @@ function Trial({ ghost = false }: { ghost?: boolean }) {
   return <Link to="/contact" search={{ product: "pulse" }} className={ghost ? "td-btn td-btn-ghost" : "td-btn"}>{trialLabel} <ArrowUpRight size={15} aria-hidden="true" /></Link>;
 }
 
-type Screen = { label: string; promise: string; caption: string; src: string; alt: string };
-const screens: Screen[] = [
+type Screen = { label: string; promise: string; caption: string; src: string; alt: string; missing?: boolean };
+const allScreens: Screen[] = [
   { label: "Home", promise: "Monday starts on one screen.", caption: "Brand analysis, the 90-day plan, leads, campaigns and Studio, with the assistant one tap away.", src: home.url, alt: "PULSE home screen with the assistant button and tiles for Brand Analysis, 90-day plan, Leads, Campaigns and Studio" },
   { label: "Studio", promise: "A week of content, made, waiting for you.", caption: "Pick a format, get a draft, review it. Nothing is posted until you approve.", src: studio.url, alt: "PULSE Studio screen: Make something new, with post, carousel, reel script, stories and plan for the week" },
   { label: "Approvals", promise: "One tap, with the reasons in front of you.", caption: "Read why PULSE wrote it, change it, approve it.", src: campaign.url, alt: "PULSE Campaigns board: a draft to approve with its steps, planned, drafted, approved, scheduled and sent" },
-  { label: "Leads", promise: "The enquiry from Friday, with the next step ready.", caption: "People and public tenders on one board, each with its history and what to do next.", src: leads.url, alt: "PULSE Leads board: a lead with its next step, source, history and Draft, Outreach sequence and Call actions" },
+  { label: "Leads", promise: "The enquiry from Friday, with the next step ready.", caption: "People and public tenders on one board, each with its history and what to do next.", src: leads.url, missing: imageMissing(leads), alt: "PULSE Leads board: a lead with its next step, source, history and Draft, Outreach sequence and Call actions" },
   { label: "Automations", promise: "Follow-ups that go out on your say-so, inside your limits.", caption: "Sequences you arm yourself. Nothing runs until you switch it on and press Run.", src: automation.url, alt: "PULSE automation for one piece: disarmed, with steps When you press Run, Create follow-up task and Schedule post" },
   { label: "Voice-over and presenter video", promise: "Your script, with a voice, on your slides.", caption: "The voice-over is made first and stays. A lip-synced video, of your own face only, is labelled AI-generated.", src: twin.url, alt: "PULSE Digital twins screen: an illustrated presenter, a text-to-speak box and the presenter video panel" },
 ];
+// A screen whose picture is not in this build is left out, not shown as a broken image.
+const screens = allScreens.filter((s) => !s.missing);
+
 const demoLabel = "Running on a demonstration estate. Companies, places and records are illustrative, not a customer.";
 
 const losses = [

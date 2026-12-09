@@ -8,7 +8,7 @@
 // is below, in the open. Plugin order matters: tsConfigPaths first so the `@` alias resolves for
 // every plugin after it, tanstackStart before viteReact.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import tailwindcss from "@tailwindcss/vite";
 import viteReact from "@vitejs/plugin-react";
@@ -40,13 +40,27 @@ function assetDescriptors(): Plugin {
       if (!id.endsWith(".asset.json.runink-asset.js")) return null;
       const file = id.slice(0, -".runink-asset.js".length);
       const d = JSON.parse(readFileSync(file, "utf8")) as { original_filename: string };
-      return `export default ${JSON.stringify({ url: `${BASE}img/${d.original_filename}`, name: d.original_filename })};`;
+      return `export default ${JSON.stringify({ url: `${BASE}img/${d.original_filename}`, name: d.original_filename, original_filename: d.original_filename })};`;
     },
   };
 }
 
+// Pictures a page references that are not files in public/img/ for this build. src/images.ts reads
+// the list so a page can leave a figure out instead of showing a broken image (two screenshots are
+// held out of git until the owner has reviewed them).
+function missingImages(): string[] {
+  const missing: string[] = [];
+  for (const f of readdirSync("src/assets")) {
+    if (!f.endsWith(".asset.json")) continue;
+    const d = JSON.parse(readFileSync(`src/assets/${f}`, "utf8")) as { original_filename?: string };
+    if (d.original_filename && !existsSync(`public/img/${d.original_filename}`)) missing.push(d.original_filename);
+  }
+  return missing;
+}
+
 export default defineConfig({
   base: BASE,
+  define: { __MISSING_IMAGES__: JSON.stringify(missingImages()) },
   // The repository root has a PostCSS config for the Hugo site. An empty inline config stops Vite
   // from searching upward and loading it (Tailwind here runs through its own Vite plugin).
   css: { postcss: {} },
