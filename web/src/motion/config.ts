@@ -28,6 +28,17 @@ export const MOTION = {
     reveal: 80,
   },
 
+  /**
+   * How distances follow the screen. Distances below are written for a screen
+   * `reference` pixels wide and shrink in proportion on narrower ones, never past
+   * `floor` of their written size. `debounceMs` is the quiet period after a resize.
+   */
+  fit: {
+    reference: 1280,
+    floor: 0.5,
+    debounceMs: 150,
+  },
+
   /** How far an element travels while it arrives, in pixels. */
   distance: {
     hero: 18,
@@ -70,7 +81,10 @@ export const MOTION = {
 
   /** A soft light that follows a mouse over the hero. Mouse and pen only. */
   glow: {
+    /** Widest the light gets, in pixels; on a narrow screen it is a share of the width. */
     size: 360,
+    min: 160,
+    share: 0.3,
     opacity: 0.4,
     followMs: 420,
     fadeMs: 360,
@@ -79,9 +93,13 @@ export const MOTION = {
   /** Sparks thrown when the sign powers on: a handful of nodes, then gone. */
   glint: {
     count: 9,
-    /** How far a spark travels from the sign's edge, in pixels. */
+    /** How far a spark travels from the sign's edge, in pixels, at most. */
     spread: 56,
     size: 6,
+    /** Reach as a share of the sign's own width, with a floor, so a small sign is not buried. */
+    signShare: 0.4,
+    minSpread: 12,
+    minSize: 3,
     duration: 900,
     stagger: 70,
     /** Wait after the power-on starts: the first full-brightness step. */

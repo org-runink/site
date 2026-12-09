@@ -2409,3 +2409,43 @@ html:has(.libraries-page) { scroll-behavior: auto; }
 .asst-error { color: #f0a58f; font-size: 12px; }
 .asst-submit { min-height: 44px; padding: 0 1rem; border: 0; border-radius: 10px; background: var(--fx-amber); color: var(--fx-canvas); font: inherit; font-weight: 600; cursor: pointer; }
 .asst-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ------------------------------------------------------- fit the screen
+   Added after the rules above so it wins on equal weight. Nothing here changes
+   a desktop layout: every rule is for a narrow screen or a touch screen. */
+
+/* Touch targets are at least 44 px tall on a phone and on any touch screen. */
+@media (max-width: 767px), (pointer: coarse) {
+  [data-motion="magnetic"],
+  .hero-bottom a,
+  .site-footer a,
+  .sub-footer-links a,
+  .wordmark {
+    min-height: 44px;
+  }
+  .hero-bottom a,
+  .site-footer a,
+  .sub-footer-links a {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  /* The headline follows the width between the two written sizes instead of jumping. */
+  .home-page .hero h1 {
+    font-size: clamp(30px, calc(9vw + 2px), 38px);
+  }
+  /* The floating chat and cookie buttons sit over the bottom strip: leave them room. */
+  .hero-bottom {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  /* The sweep box and sparks are laid over the page: they never add width to it. */
+  .motion-sheen,
+  .motion-glint {
+    max-width: 100vw;
+  }
+}
