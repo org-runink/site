@@ -1,8 +1,8 @@
 /**
  * Runink TIDDE and Runink PULSE pricing pages (price book 2026-11-06): the cards in
  * four languages agree with data/pricing.json, the services answer follows the
- * same rule as FACE's, and the voice-agent section quotes only vendor prices that
- * were read on the vendor's own page, each with its link and the date it was read.
+ * same rule as FACE's, and the voice-agent section quotes only published prices that
+ * were read on the provider's own page, with the date they were read.
  */
 const fs = require('fs');
 const path = require('path');
@@ -106,17 +106,11 @@ describe('the services FAQ', () => {
   });
 });
 
-// Every vendor price on these pages was read on the vendor's own pricing page on
-// 2026-11-06. A vendor or a figure not in this table may not appear; a vendor
-// that is named must be linked to its own page; the read date must be stated.
-const VENDORS = {
-  'Retell AI': { url: 'https://www.retellai.com/pricing', figures: ['0.07', '0.31', '0.015'] },
-  'Bland AI': { url: 'https://www.bland.ai/pricing', figures: ['0.14', '0.12', '299'] },
-  Vapi: { url: 'https://vapi.ai/pricing', figures: ['0.05', '82', '129'] },
-  ElevenLabs: { url: 'https://elevenlabs.io/pricing/api', figures: ['0.08'] },
-  Twilio: { url: 'https://www.twilio.com/en-us/voice/pricing/us', figures: ['0.014', '1.15'] },
-};
-const UNCONFIRMED = /Synthflow|Air AI|Amazon Connect|Amazon Lex|Dialogflow|Conversational Agents|Realtime API|gpt-live/i;
+// Every price on these pages was read on the provider's own pricing page on
+// 2026-11-06. A figure not in this list may not appear, no rival is named (the
+// no-rival-names test checks the whole site), and the read date must be stated.
+const FIGURES = ['0.07', '0.31', '0.014', '1.15'];
+const PHONE_LINK = 'https://www.twilio.com/en-us/voice/pricing/us';
 const READ_ON = { en: /6 November 2026/, fr: /6 novembre 2026/, es: /6 de noviembre de 2026/, pt: /6 de novembro de 2026/ };
 const voiceSection = (src) => {
   const m = src.match(/\n## [^\n]*(voice|vocaux|voz)[^\n]*\n([\s\S]*?)\{\{< faq >\}\}/i);
@@ -127,22 +121,15 @@ describe.each(['tide-pricing', 'pulse-pricing'].flatMap((b) => LANGS.map((l) => 
   const v = voiceSection(read(file(base, l)));
   test('exists', () => expect(v).not.toBeNull());
   test('states the date the prices were read', () => expect(v).toMatch(READ_ON[l]));
-  test('every vendor named is linked to its own pricing page, with its figures', () => {
-    let named = 0;
-    for (const [name, { url, figures }] of Object.entries(VENDORS)) {
-      if (!v.includes(name)) continue;
-      named++;
-      expect([name, v.includes(`[${name}](${url})`)]).toEqual([name, true]);
-    }
-    expect(named).toBeGreaterThanOrEqual(3);
+  test('a phone line that is named is linked to its own pricing page', () => {
+    if (v.includes('Twilio')) expect(v.includes(`[Twilio](${PHONE_LINK})`)).toBe(true);
   });
-  test('every per-minute or per-month decimal figure is a confirmed vendor price, or the phone-line sum', () => {
-    const allowed = new Set(Object.values(VENDORS).flatMap((x) => x.figures).concat(['13.75']));
+  test('every per-minute or per-month decimal figure is a confirmed published price, or the phone-line sum', () => {
+    const allowed = new Set(FIGURES.concat(['13.75']));
     const found = [...v.matchAll(/\b(0[.,]\d{2,3}|\d+[.,]\d{2})\b/g)].map((m) => m[1].replace(',', '.'));
     expect(found.length).toBeGreaterThan(0);
     expect(found.filter((x) => !allowed.has(x))).toEqual([]);
   });
-  test('no vendor whose price was not confirmed', () => expect(v).not.toMatch(UNCONFIRMED));
   test('no margin language', () => expect(v).not.toMatch(/margin|marge|margen|75\s*%|90\s*%/i));
 });
 
@@ -159,9 +146,8 @@ describe('the checks above can fail', () => {
   test('a stale price is caught', () => {
     expect('"price_monthly": "89"').toMatch(/\$\s?(75|89|249|149)\b|"89"/);
   });
-  test('an unlinked vendor is caught', () => {
-    const v = 'Retell AI lists $0.07, read on 6 November 2026.';
-    expect(v.includes(`[Retell AI](${VENDORS['Retell AI'].url})`)).toBe(false);
+  test('an unlinked phone line is caught', () => {
+    const v = 'The phone line lists $0.014, read on 6 November 2026.';
+    expect(v.includes(`[Twilio](${PHONE_LINK})`)).toBe(false);
   });
-  test('an unconfirmed vendor is caught', () => expect('Synthflow').toMatch(UNCONFIRMED));
 });

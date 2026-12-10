@@ -116,14 +116,12 @@ Voici le prix de Runink PULSE (Prescriptive Unified Lead & Social Engine). Vous 
 
 ## Ce que coûtent les agents vocaux automatisés
 
-Beaucoup d'équipes relancent leurs prospects avec un agent vocal IA, facturé à la minute. Voici les prix publiés sur la page tarifaire de chaque fournisseur, en dollars américains, lus le 6 novembre 2026 :
+Beaucoup d'équipes relancent leurs prospects avec un agent vocal IA, facturé à la minute. Les services d'agents vocaux hébergés publient leurs prix sur leur propre page tarifaire. En dollars américains, lus le 6 novembre 2026 :
 
-- [Retell AI](https://www.retellai.com/pricing) affiche de 0,07 $ à 0,31 $ la minute pour ses agents vocaux, et 0,015 $ la minute pour les appels américains sur ses numéros.
-- [Bland AI](https://www.bland.ai/pricing) affiche 0,14 $ la minute sur son offre Start, et 0,12 $ la minute plus 299 $ par mois sur son offre Build. La téléphonie est facturée en plus.
-- [ElevenLabs](https://elevenlabs.io/pricing/api) affiche 0,08 $ la minute pour ses agents. La page ne dit pas si le modèle de langage est compris.
+- Les prix publiés à la minute pour les agents vocaux hébergés vont de 0,07 $ à 0,31 $, la téléphonie étant généralement facturée en plus.
 - [Twilio](https://www.twilio.com/en-us/voice/pricing/us) affiche la ligne téléphonique seule : 0,014 $ la minute pour un appel sortant aux États-Unis, et 1,15 $ par mois pour un numéro local.
 
-Trois cents appels de trois minutes font 900 minutes par mois. À ces tarifs, un agent vocal IA coûte de 63 $ à 279 $ sur la fourchette publiée par Retell, ou 126 $ sur l'offre Start de Bland avant la téléphonie, ou 72 $ chez ElevenLabs. La ligne téléphonique seule, chez Twilio, coûte 13,75 $ : 900 minutes à 0,014 $, plus un numéro local. Une agence qui appelle pour cinq clients paie cinq fois plus.
+Trois cents appels de trois minutes font 900 minutes par mois. À 0,07 $ à 0,31 $ la minute, un agent vocal IA coûte de 63 $ à 279 $, avant la téléphonie. La ligne téléphonique seule, chez Twilio, coûte 13,75 $ : 900 minutes à 0,014 $, plus un numéro local. Une agence qui appelle pour cinq clients paie cinq fois plus.
 
 Runink PULSE est facturé au poste, jamais à la minute. Il rédige un script d'appel pour chaque prospect, et une personne de votre équipe peut passer l'appel avec.
 

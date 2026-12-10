@@ -1,7 +1,7 @@
 /**
  * Tailwind config for the @runink/ui component stylesheet.
  *
- * The emitted stylesheet is what claude.ai/design ships to every rendered design, and
+ * The emitted stylesheet is what the design tool ships to every rendered design, and
  * the design agent writes its own layout glue on top of our components — so the CSS
  * has to carry more than the classes our own components happen to use. Compiling
  * against the real site's markup gives the genuine utility surface the brand relies

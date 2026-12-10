@@ -59,7 +59,7 @@ function Libraries() {
               <p className="eyebrow">{l.id === "river" ? "Arch Linux operating system" : "Open-source Go packages"}</p>
               <h2 id={`${l.id}-h2`} tabIndex={-1}>{l.name}</h2>
               <p className="sub-statement">{l.role}</p>
-              {l.id === "river" ? <p className="sub-copy">Your computer, your choice: nothing is installed until you say so.</p> : <p className="sub-copy">Statistics, BM25 ranking, forecasting and LLM output repair — beside any local inference server, on every Kubernetes pod and Linux edge node. Standard library only. Apache-2.0.</p>}
+              {l.id === "river" ? <p className="sub-copy">Your computer, your choice: nothing is installed until you say so.</p> : <p className="sub-copy">Statistics, BM25 ranking, forecasting and LLM output repair — beside the local inference server you run, on every Kubernetes pod and Linux edge node. Standard library only. Apache-2.0.</p>}
               <div className="sub-actions">
                 {l.installer ? <Button asChild><a href={l.installer} target="_blank" rel="noreferrer">Install RIVER <ArrowUpRight size={14} /></a></Button> : <a href={l.github} className="sub-btn" target="_blank" rel="noreferrer">View on GitHub <ArrowUpRight size={14} /></a>}
                 {l.id !== "river" && l.docs && <a href={l.docs} className="sub-btn sub-btn-ghost" target="_blank" rel="noreferrer">Choose a package <ArrowUpRight size={14} /></a>}

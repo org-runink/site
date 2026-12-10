@@ -39,7 +39,7 @@ author: "Runink"
 # characters of it rendered as visible body copy and shipped to production —
 # breaking rule 10 (never publish the mechanics) and rule 2 (never state what the
 # product lacks) in one paragraph, on a page robots.txt explicitly opens to
-# GPTBot, ClaudeBot, PerplexityBot and CCBot. In content/, notes go here.
+# the AI crawlers. In content/, notes go here.
 ---
 
 {{< section-container class="pt-4 pb-20" >}}

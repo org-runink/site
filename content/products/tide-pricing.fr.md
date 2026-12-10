@@ -171,13 +171,11 @@ product_subcategory: "Exploitation informatique, gouvernance de l'IA et platefor
 
 ## Ce que coûtent les agents vocaux automatisés, et ce que TIDDE fait à la place
 
-Les agents vocaux dans le cloud sont facturés à la minute. Voici les prix publiés sur la page tarifaire de chaque fournisseur, en dollars américains, lus le 6 novembre 2026 :
+Les agents vocaux dans le cloud sont facturés à la minute. Les services d'agents vocaux hébergés publient leurs prix sur leur propre page tarifaire. En dollars américains, lus le 6 novembre 2026 :
 
-- [Retell AI](https://www.retellai.com/pricing) affiche de 0,07 $ à 0,31 $ la minute pour ses agents vocaux.
-- [Bland AI](https://www.bland.ai/pricing) affiche 0,14 $ la minute sur son offre Start, et 0,12 $ la minute plus 299 $ par mois sur son offre Build. La téléphonie est facturée en plus.
-- [Vapi](https://vapi.ai/pricing) affiche 0,05 $ la minute pour l'hébergement, les modèles de parole et de langage étant facturés en plus. Sa propre estimation pour 1 000 minutes par mois est de 82 $ à 129 $.
+- Les prix publiés à la minute pour les agents vocaux hébergés vont de 0,07 $ à 0,31 $, la téléphonie étant généralement facturée en plus.
 
-À 10 000 minutes par mois, la fourchette publiée par Retell représente de 700 $ à 3 100 $, avant la téléphonie.
+À 10 000 minutes par mois, 0,07 $ à 0,31 $ la minute représente de 700 $ à 3 100 $, avant la téléphonie.
 
 Runink TIDDE est facturé au poste ou au nœud, jamais à la minute. Ce qu'il apporte à une IA qui parle à vos clients, c'est le registre qu'un auditeur demande. Le règlement européen sur l'IA demande que les personnes soient informées qu'elles interagissent avec un système d'IA, au plus tard lors de leur première interaction ([règlement (UE) 2024/1689, article 50](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=OJ:L_202401689)). Aux États-Unis, la FCC a jugé qu'un appel passé avec une voix générée par IA exige le consentement exprès et préalable de la personne appelée ([FCC 24-17](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf), adoptée le 2 février 2024). Un auditeur demandera donc quel modèle a parlé, dans quelle version, et qui a approuvé le changement. Pour chaque modèle que TIDDE sert, sa fiche de modèle liste la source, la version, la licence et les preuves de test, comparées à ce qui tourne. Chaque action qu'une personne approuve dans le Harness est écrite dans la chaîne d'audit avant d'avoir lieu.
 

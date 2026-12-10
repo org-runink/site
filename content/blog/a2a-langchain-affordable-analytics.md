@@ -90,7 +90,7 @@ Here is a short worked example: pull customer reviews, score the sentiment, writ
 Ensure Python (>=3.9) is installed. Install essential libraries:
 
 ```bash
-pip install python-a2a langchain openai
+pip install python-a2a requests
 ```
 
 #### Step 2: Create A2A Service Modules
@@ -136,16 +136,14 @@ class SentimentAnalyzer(A2AServer):
 SentimentAnalyzer().run(port=8001)
 ```
 
-#### Step 4: Integrate Processing Libraries for Summarization
+#### Step 4: Join the Services and Summarize
 
-Use workflow libraries to integrate these modules and summarize insights.
+Call the two services in turn, then hand the scores to a language model you run yourself for the write-up.
 
 ```python
-from langchain.chains import SimpleChain
-from langchain.llms import OpenAI
 import requests
 
-llm = OpenAI(api_key="YOUR_OPENAI_KEY")
+MODEL_URL = "http://localhost:8002/v1/chat/completions"  # a chat-completions endpoint you host
 
 def fetch_reviews():
     response = requests.post("http://localhost:8000/", json={"method": "fetch_reviews", "params": {"url": "http://example.com/api/reviews"}})
@@ -155,17 +153,17 @@ def analyze_sentiment(reviews):
     response = requests.post("http://localhost:8001/", json={"method": "analyze_sentiment", "params": {"reviews": reviews}})
     return response.json()['result']
 
-chain = SimpleChain(llm=llm)
 reviews = fetch_reviews()
 sentiments = analyze_sentiment(reviews)
-summary = chain.run("Summarize customer sentiment based on the following data: {}".format(sentiments))
+prompt = "Summarize customer sentiment based on the following data: {}".format(sentiments)
+summary = requests.post(MODEL_URL, json={"messages": [{"role": "user", "content": prompt}]}).json()["choices"][0]["message"]["content"]
 
 print(summary)
 ```
 
 ### Why pair the two at all?
 
-The services move the data. The processing libraries do the reading and the writing up. Keeping them apart means you can swap either side without touching the other. If the summary step turns out to be wrong for the job, you replace that one program and the rest stands.
+The services move the data. The language model does the reading and the writing up. Keeping them apart means you can swap either side without touching the other. If the summary step turns out to be wrong for the job, you replace that one program and the rest stands.
 
 Two honest notes on this example. A model call made over the public internet sends your text to whoever runs that model, which may not be acceptable for your data. And the summary is only as good as the scoring step feeding it, so read the middle output, not just the last one.
 

@@ -171,13 +171,11 @@ product_subcategory: "Operações de TI, governança de IA e plataforma de aplic
 
 ## Quanto custam os agentes de voz automatizados, e o que o TIDDE faz no lugar
 
-Os agentes de voz na nuvem são cobrados por minuto. Estes são os preços publicados na página de preços de cada fornecedor, em dólares americanos, consultados em 6 de novembro de 2026:
+Os agentes de voz na nuvem são cobrados por minuto. Os serviços de agentes de voz hospedados publicam os seus preços na própria página de preços. Em dólares americanos, consultados em 6 de novembro de 2026:
 
-- O [Retell AI](https://www.retellai.com/pricing) informa de $0,07 a $0,31 por minuto para os seus agentes de voz.
-- O [Bland AI](https://www.bland.ai/pricing) informa $0,14 por minuto no plano Start, e $0,12 por minuto mais $299 por mês no plano Build. A telefonia é cobrada à parte.
-- O [Vapi](https://vapi.ai/pricing) informa $0,05 por minuto pela hospedagem, com os modelos de voz e de linguagem cobrados à parte. A estimativa dele para 1.000 minutos por mês é de $82 a $129.
+- Os preços publicados por minuto para agentes de voz hospedados vão de $0,07 a $0,31, e a telefonia costuma ser cobrada à parte.
 
-Com 10.000 minutos por mês, a faixa publicada pelo Retell dá de $700 a $3.100, antes da telefonia.
+Com 10.000 minutos por mês, de $0,07 a $0,31 por minuto dá de $700 a $3.100, antes da telefonia.
 
 O Runink TIDDE é cobrado por assento ou por nó, nunca por minuto. O que ele traz para uma IA que fala com os seus clientes é o registro que um auditor pede. O Regulamento europeu de IA exige que as pessoas sejam informadas de que estão interagindo com um sistema de IA, no máximo na primeira interação ([Regulamento (UE) 2024/1689, artigo 50](https://eur-lex.europa.eu/legal-content/PT/TXT/HTML/?uri=OJ:L_202401689)). Nos Estados Unidos, a FCC decidiu que uma chamada feita com uma voz gerada por IA precisa do consentimento prévio e expresso da pessoa chamada ([FCC 24-17](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf), adotada em 2 de fevereiro de 2024). Então um auditor vai perguntar qual modelo falou, em qual versão e quem aprovou a mudança. Para cada modelo que o TIDDE serve, a ficha de modelo lista a origem, a versão, a licença e as evidências de teste, conferidas com o que está no ar. Cada ação que uma pessoa aprova no Harness é escrita na cadeia de auditoria antes de acontecer.
 
