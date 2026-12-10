@@ -123,6 +123,9 @@ function Libraries() {
             <p>{c.description}</p>
           </article>)}
         </div>
+        <div className="sub-actions">
+          <a href={barn.docsUrl} className="sub-btn sub-btn-ghost" target="_blank" rel="noreferrer">Read the BARN documentation <ArrowUpRight size={14} /></a>
+        </div>
       </section>
     </SubPage><LibrariesChatbot /></div>
   );

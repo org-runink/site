@@ -59,6 +59,11 @@ describe("Runink BARN crates", () => {
     expect(barn.license).toBe("Apache-2.0");
   });
 
+  it("links the BARN documentation home", async () => {
+    const { barn } = await import("@/data/site");
+    expect(barn.docsUrl).toBe("https://docs.runink.org/barn/");
+  });
+
   it("names nothing unpublished or closed", async () => {
     const { barn } = await import("@/data/site");
     const text = JSON.stringify(barn);

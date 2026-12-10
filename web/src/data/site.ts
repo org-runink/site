@@ -389,6 +389,7 @@ export const barn = {
   acronym: "Branchable Append-only Record Node-store",
   description:
     "Open Rust foundations for Runink BARN — append-only, versioned, sealed-at-rest storage, published on crates.io under Apache-2.0.",
+  docsUrl: "https://docs.runink.org/barn/",
   license: "Apache-2.0",
   crates: [
     { name: "runi-barn", version: "0.2.0", description: "Append-only versioned key/value tables on an object store: Avro data files, a JSON commit log, time travel, every object sealed at rest." },
