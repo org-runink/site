@@ -1,4 +1,5 @@
 import { AssistantPanel } from "@/components/assistant/AssistantPanel";
+import { ChatLauncher } from "@/components/assistant/ChatLauncher";
 import { askPulseAssistant } from "@/lib/assistant-client";
 import logo from "@/assets/runink-logo-pulse.png.asset.json";
 
@@ -13,4 +14,9 @@ export function PulseChatbot({ onDismiss }: { onDismiss: () => void }) {
       placeholder="Ask about PULSE…"
     />
   );
+}
+
+/** The PULSE assistant behind a corner launcher, for the PULSE page. */
+export function PulseLauncher() {
+  return <ChatLauncher label="PULSE assistant" logo={logo.url} Panel={PulseChatbot} />;
 }

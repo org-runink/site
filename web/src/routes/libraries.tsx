@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Fragment, useEffect } from "react";
 import { SubPage } from "@/components/SiteChrome";
-import { libraries, GITHUB_ORG } from "@/data/site";
+import { libraries, GITHUB_ORG, barn, crateUrl } from "@/data/site";
 import { LibraryAtelier } from "@/components/libraries/LibraryAtelier";
 import { LibrariesChatbot } from "@/components/libraries/LibrariesChatbot";
 import riverLogo from "@/assets/runink-logo-river_runi.png.asset.json";
@@ -59,7 +59,7 @@ function Libraries() {
               <p className="eyebrow">{l.id === "river" ? "Arch Linux operating system" : "Open-source Go packages"}</p>
               <h2 id={`${l.id}-h2`} tabIndex={-1}>{l.name}</h2>
               <p className="sub-statement">{l.role}</p>
-              {l.id === "river" ? <p className="sub-copy">Your computer, your choice: nothing is installed until you say so.</p> : <p className="sub-copy">Statistics, BM25 ranking, forecasting and LLM output repair — beside Ollama, vLLM and llama.cpp, on every Kubernetes pod and Linux edge node. Standard library only. Apache-2.0.</p>}
+              {l.id === "river" ? <p className="sub-copy">Your computer, your choice: nothing is installed until you say so.</p> : <p className="sub-copy">Statistics, BM25 ranking, forecasting and LLM output repair — beside any local inference server, on every Kubernetes pod and Linux edge node. Standard library only. Apache-2.0.</p>}
               <div className="sub-actions">
                 {l.installer ? <Button asChild><a href={l.installer} target="_blank" rel="noreferrer">Install RIVER <ArrowUpRight size={14} /></a></Button> : <a href={l.github} className="sub-btn" target="_blank" rel="noreferrer">View on GitHub <ArrowUpRight size={14} /></a>}
                 {l.id !== "river" && l.docs && <a href={l.docs} className="sub-btn sub-btn-ghost" target="_blank" rel="noreferrer">Choose a package <ArrowUpRight size={14} /></a>}
@@ -112,6 +112,21 @@ function Libraries() {
           </section>}
         </Fragment>
       ))}
+      <section className="sub-section library-enhances" id="barn" aria-labelledby="barn-h">
+        <p className="eyebrow">Open Rust crates</p>
+        <h3 id="barn-h" tabIndex={-1}>{barn.name}</h3>
+        <p className="sub-lead">{barn.name} is the {barn.acronym}. {barn.description}</p>
+        <div className="library-enhance-grid">
+          {barn.crates.map((c) => <article className="library-enhance" key={c.name}>
+            <span className="library-enhance-tag">{c.version} · {barn.license}</span>
+            <h4><a href={crateUrl(c.name)} target="_blank" rel="noreferrer">{c.name} <ArrowUpRight size={14} /></a></h4>
+            <p>{c.description}</p>
+          </article>)}
+        </div>
+        <div className="sub-actions">
+          <a href={barn.docsUrl} className="sub-btn sub-btn-ghost" target="_blank" rel="noreferrer">Read the BARN documentation <ArrowUpRight size={14} /></a>
+        </div>
+      </section>
     </SubPage><LibrariesChatbot /></div>
   );
 }

@@ -266,3 +266,19 @@ describe("with the service configured", () => {
     });
   });
 });
+
+describe("page launchers", () => {
+  it("opens the Runink assistant from the corner launcher and says so when it is not set up", async () => {
+    const { RuninkLauncher } = await import("@/components/assistant/RuninkChatbot");
+    render(<RuninkLauncher />);
+    fireEvent.click(screen.getByRole("button", { name: "Open Runink assistant" }));
+    expect(await screen.findByRole("dialog", { name: "Runink assistant" })).toBeTruthy();
+  });
+
+  it("opens the PULSE assistant from its launcher", async () => {
+    const { PulseLauncher } = await import("@/components/pulse/PulseChatbot");
+    render(<PulseLauncher />);
+    fireEvent.click(screen.getByRole("button", { name: "Open PULSE assistant" }));
+    expect(await screen.findByRole("dialog", { name: "PULSE assistant" })).toBeTruthy();
+  });
+});

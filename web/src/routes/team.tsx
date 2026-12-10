@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SubPage } from "@/components/SiteChrome";
+import { RuninkLauncher } from "@/components/assistant/RuninkChatbot";
 import { partners, team } from "@/data/site";
 import daniel from "@/assets/daniel-paes.png.asset.json";
 import wissam from "@/assets/wissam-farag.png.asset.json";
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/team")({
 
 function Team() {
   return (
+    <>
     <SubPage>
       <section className="sub-hero">
         <p className="eyebrow">Who you would be working with</p>
@@ -67,5 +69,7 @@ function Team() {
         <div className="sub-actions"><Link to="/contact" search={{ intent: "partnership" }} className="sub-btn">Become a partner</Link></div>
       </section>
     </SubPage>
+    <RuninkLauncher />
+    </>
   );
 }
