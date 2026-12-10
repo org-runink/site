@@ -1,0 +1,1 @@
+var e=`(prefers-reduced-motion: reduce)`;function t(){return typeof window>`u`||typeof window.matchMedia!=`function`||window.matchMedia(e).matches}function n(t){if(typeof window>`u`||typeof window.matchMedia!=`function`)return()=>{};let n=window.matchMedia(e),r=()=>{n.matches&&t()};return n.addEventListener(`change`,r),()=>n.removeEventListener(`change`,r)}export{t as n,n as t};

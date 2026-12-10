@@ -1,0 +1,1 @@
+import{n as e}from"./runink-logo-face.png.asset.json.runink-asset-AMIKnyIi.js";var t=e(`arrow-up-right`,[[`path`,{d:`M7 7h10v10`,key:`1tivn9`}],[`path`,{d:`M7 17 17 7`,key:`1vkiza`}]]),n={url:`/img/runink-logo.png`,name:`runink-logo.png`,original_filename:`runink-logo.png`};export{t as n,n as t};

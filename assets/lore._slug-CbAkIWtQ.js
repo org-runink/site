@@ -1,0 +1,1 @@
+import{a as e,d as t}from"./runink-logo-face.png.asset.json.runink-asset-AMIKnyIi.js";import{t as n}from"./SiteChrome-C7VsiL6S.js";var r=t(),i=()=>(0,r.jsx)(n,{children:(0,r.jsxs)(`section`,{className:`sub-hero`,children:[(0,r.jsx)(`h1`,{children:`Publication not found`}),(0,r.jsx)(e,{to:`/lore`,children:`Back to Lore`})]})});export{i as notFoundComponent};
