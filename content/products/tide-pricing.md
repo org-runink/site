@@ -227,13 +227,11 @@ product_subcategory: "IT operations, AI governance and application platform"
 
 ## What automated voice agents cost, and what TIDDE does instead
 
-Cloud voice agents are billed by the minute. These are the prices on each vendor's own pricing page, in US dollars, as published on 6 November 2026:
+Cloud voice agents are billed by the minute. Hosted voice-agent services publish their prices on their own pricing pages. In US dollars, as read on 6 November 2026:
 
-- [Retell AI](https://www.retellai.com/pricing) lists $0.07 to $0.31 a minute for its voice agents.
-- [Bland AI](https://www.bland.ai/pricing) lists $0.14 a minute on its Start plan, and $0.12 a minute plus $299 a month on its Build plan. Phone charges are billed on top.
-- [Vapi](https://vapi.ai/pricing) lists $0.05 a minute for hosting, with the speech and language models charged on top. Its own estimate for 1,000 minutes a month is $82 to $129.
+- Published per-minute prices for hosted voice agents run from $0.07 to $0.31, with phone charges usually billed on top.
 
-At 10,000 minutes a month, Retell's published range comes to $700 to $3,100, before phone charges.
+At 10,000 minutes a month, $0.07 to $0.31 a minute comes to $700 to $3,100, before phone charges.
 
 Runink TIDDE is priced by seat or by node, never by the minute. What it brings to AI that speaks to your customers is the record an auditor asks for. The EU AI Act asks that people be told they are talking to an AI system, at the latest when they first interact with it ([Regulation (EU) 2024/1689, Article 50](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689)). In the US, the FCC has ruled that a call made with an AI-generated voice needs the prior express consent of the person called ([FCC 24-17](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf), adopted 2 February 2024). So an auditor will ask which model spoke, which version, and who approved the change. For each model TIDDE serves, its model card lists the source, version, licence and test evidence, checked against what is live. Every action a person approves in the Harness is written to the Audit chain before it happens.
 

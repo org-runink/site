@@ -296,7 +296,7 @@ export const libraries: Library[] = [
           body: "Data processing and agent loops execute natively inside the pod or on the edge node, with nothing added to the image but the standard library.",
         },
         {
-          tag: "Ollama, vLLM, llama.cpp",
+          tag: "Local inference servers",
           title: "Your model talks. RUNI makes it make sense.",
           body: "Next to the local inference server you chose, RUNI repairs the JSON, ranks the context and checks the output — so agent harnesses keep moving instead of crashing on a stray bracket.",
         },

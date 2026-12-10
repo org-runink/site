@@ -8,8 +8,8 @@
 //
 // That happened on 11 September 2026. A 1,213-character reviewer note explaining
 // why a sovereignty claim had been softened shipped to production as visible
-// body copy on /company/ - a page robots.txt explicitly opens to GPTBot,
-// ClaudeBot, PerplexityBot and CCBot. It broke rule 10 (never publish the
+// body copy on /company/ - a page robots.txt explicitly opens to the AI
+// crawlers. It broke rule 10 (never publish the
 // mechanics of how the site treats the reader) and rule 2 (never state what the
 // product lacks) in one paragraph, and an external audit found it rather than
 // anything here.

@@ -116,14 +116,12 @@ Este é o preço do Runink PULSE (Prescriptive Unified Lead & Social Engine). Vo
 
 ## Quanto custam os agentes de voz automatizados
 
-Muitas equipes acompanham os seus leads com um agente de voz com IA, cobrado por minuto. Estes são os preços publicados na página de preços de cada fornecedor, em dólares americanos, consultados em 6 de novembro de 2026:
+Muitas equipes acompanham os seus leads com um agente de voz com IA, cobrado por minuto. Os serviços de agentes de voz hospedados publicam os seus preços na própria página de preços. Em dólares americanos, consultados em 6 de novembro de 2026:
 
-- O [Retell AI](https://www.retellai.com/pricing) informa de $0,07 a $0,31 por minuto para os seus agentes de voz, e $0,015 por minuto para chamadas nos Estados Unidos com os seus números.
-- O [Bland AI](https://www.bland.ai/pricing) informa $0,14 por minuto no plano Start, e $0,12 por minuto mais $299 por mês no plano Build. A telefonia é cobrada à parte.
-- A [ElevenLabs](https://elevenlabs.io/pricing/api) informa $0,08 por minuto para os seus agentes. A página não diz se o modelo de linguagem está incluído.
+- Os preços publicados por minuto para agentes de voz hospedados vão de $0,07 a $0,31, e a telefonia costuma ser cobrada à parte.
 - A [Twilio](https://www.twilio.com/en-us/voice/pricing/us) informa a linha telefônica sozinha: $0,014 por minuto para uma chamada de saída nos Estados Unidos, e $1,15 por mês por um número local.
 
-Trezentas chamadas de três minutos são 900 minutos por mês. Com esses preços, um agente de voz com IA custa de $63 a $279 na faixa publicada pelo Retell, ou $126 no plano Start do Bland antes da telefonia, ou $72 na ElevenLabs. A linha telefônica sozinha, na Twilio, custa $13,75: 900 minutos a $0,014, mais um número local. Uma agência que liga para cinco clientes paga cinco vezes mais.
+Trezentas chamadas de três minutos são 900 minutos por mês. A $0,07 a $0,31 por minuto, um agente de voz com IA custa de $63 a $279, antes da telefonia. A linha telefônica sozinha, na Twilio, custa $13,75: 900 minutos a $0,014, mais um número local. Uma agência que liga para cinco clientes paga cinco vezes mais.
 
 O Runink PULSE é cobrado por assento, nunca por minuto. Ele redige um roteiro de chamada para cada lead, e uma pessoa da sua equipe pode fazer a chamada com ele.
 

@@ -43,7 +43,7 @@ describe("Libraries product content", () => {
     ].join(" ");
     expect(text).not.toMatch(/spark|python/i);
     expect(text).toContain("Kubernetes pods and Linux edge nodes");
-    expect(text).toContain("Ollama, vLLM, llama.cpp");
+    expect(text).toContain("Local inference servers");
     expect(enhances?.href).toBe("https://pkg.go.dev/github.com/org-runink/runi#readme-benchmarks");
   });
 });
