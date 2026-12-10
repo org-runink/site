@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Fragment, useEffect } from "react";
 import { SubPage } from "@/components/SiteChrome";
-import { libraries, GITHUB_ORG } from "@/data/site";
+import { libraries, GITHUB_ORG, barn, crateUrl } from "@/data/site";
 import { LibraryAtelier } from "@/components/libraries/LibraryAtelier";
 import { LibrariesChatbot } from "@/components/libraries/LibrariesChatbot";
 import riverLogo from "@/assets/runink-logo-river_runi.png.asset.json";
@@ -112,6 +112,18 @@ function Libraries() {
           </section>}
         </Fragment>
       ))}
+      <section className="sub-section library-enhances" id="barn" aria-labelledby="barn-h">
+        <p className="eyebrow">Open Rust crates</p>
+        <h3 id="barn-h" tabIndex={-1}>{barn.name}</h3>
+        <p className="sub-lead">{barn.name} is the {barn.acronym}. {barn.description}</p>
+        <div className="library-enhance-grid">
+          {barn.crates.map((c) => <article className="library-enhance" key={c.name}>
+            <span className="library-enhance-tag">{c.version} · {barn.license}</span>
+            <h4><a href={crateUrl(c.name)} target="_blank" rel="noreferrer">{c.name} <ArrowUpRight size={14} /></a></h4>
+            <p>{c.description}</p>
+          </article>)}
+        </div>
+      </section>
     </SubPage><LibrariesChatbot /></div>
   );
 }

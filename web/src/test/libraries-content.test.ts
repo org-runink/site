@@ -47,3 +47,22 @@ describe("Libraries product content", () => {
     expect(enhances?.href).toBe("https://pkg.go.dev/github.com/org-runink/runi#readme-benchmarks");
   });
 });
+
+describe("Runink BARN crates", () => {
+  const published = ["runi-barn", "runi-seal", "runi-avro", "runi-delta", "runi-context"];
+
+  it("lists exactly the five published crates, each linking only to crates.io", async () => {
+    const { barn, crateUrl } = await import("@/data/site");
+    expect(barn.crates.map((c) => c.name)).toEqual(published);
+    for (const c of barn.crates) expect(crateUrl(c.name)).toBe(`https://crates.io/crates/${c.name}`);
+    expect(barn.license).toBe("Apache-2.0");
+  });
+
+  it("names nothing unpublished or closed", async () => {
+    const { barn } = await import("@/data/site");
+    const text = JSON.stringify(barn);
+    expect(text).not.toMatch(
+      /opensearch|otel|raft|objectd|gateway|console|tenant|sealing key|vector|agent|github\.com/i,
+    );
+  });
+});
