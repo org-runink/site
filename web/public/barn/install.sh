@@ -17,7 +17,7 @@
 barn_install_main() {
 	set -eu
 	BASE="${BARN_INSTALL_BASE_URL:-https://runink.org/barn/releases}"
-	KEY_FPR="${BARN_KEY_FPR:-}"   # the owner pins the release-signing key fingerprint here when signing starts
+	KEY_FPR="${BARN_KEY_FPR:-95C0A7B97D547413E42660DDB06FE75626F15BF3}"   # the owner's release-signing key (same key as the River package repo); BARN_KEY_FPR overrides
 	KEY_URL="${BARN_KEY_URL:-https://runink.org/.well-known/gpg-key.txt}"
 	DRY=0; VER=latest; REST=""
 	while [ $# -gt 0 ]; do
