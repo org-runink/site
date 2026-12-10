@@ -27,8 +27,10 @@ on:
   # "Choose how the site is served" reads DNS at run time.
   workflow_dispatch:
 
+# A pull_request run must never hold the production deploy lock: a slow PR check starved every
+# merge to main (the pending main deploys were cancelled one by one). PRs get their own group.
 concurrency:
-  group: "pages"
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.number) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
