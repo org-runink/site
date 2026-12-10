@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft } from "lucide-react";
 import { SubPage } from "@/components/SiteChrome";
+import { RuninkLauncher } from "@/components/assistant/RuninkChatbot";
 import { loreEntryQuery, formatLoreDate } from "@/lib/lore";
 
 export const Route = createFileRoute("/lore/$slug")({
@@ -69,6 +70,7 @@ function LoreArticle() {
   const { data } = useSuspenseQuery(loreEntryQuery(slug));
   if (!data) return null;
   return (
+    <>
     <SubPage>
       <article className="lore-article">
         <Link to="/lore" className="lore-back"><ArrowLeft size={14} /> All of Lore</Link>
@@ -84,5 +86,7 @@ function LoreArticle() {
         </div>
       </article>
     </SubPage>
+    <RuninkLauncher />
+    </>
   );
 }

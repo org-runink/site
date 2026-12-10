@@ -872,7 +872,7 @@
 }
 @media (max-width: 900px) {
   .home-page .site-header { grid-template-columns: minmax(0, 1fr) auto; }
-  .scene-backdrop:has(+ .home-page) .scene-hud { visibility: hidden; }
+  .scene-backdrop:has(~ .home-page) .scene-hud { visibility: hidden; }
 }
 @media (max-width: 767px) {
   .home-page .hero { min-height: calc(94svh - 76px); }
@@ -905,6 +905,42 @@
 }
 @media (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
   .home-page .hero-copy { margin-top: max(0px, calc(64svh + 2rem - 96px)); padding-top: 0; }
+}
+
+/* Small screens (900px and below): the city is a still map band at the top of the
+   page and the story sits BELOW it, in normal flow, on the page background. Nothing
+   covers the product icons and nothing pans sideways: the band is cropped so FACE,
+   TIDDE, PULSE and the libraries mark all fit inside the viewport width. RIVER and
+   RUNI keep their own labels on wide screens; here the shared libraries mark (a link
+   to /libraries) stands for both, because the two labels cannot be 44px apart. */
+@media (max-width: 900px) {
+  :root { --hdr: 76px; --map-h: clamp(260px, 78vw, 460px); }
+  .scene-backdrop:has(~ .home-page) {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: calc(var(--hdr) + var(--map-h));
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .scene-backdrop:has(~ .home-page) .scene-stage {
+    --sw: max(100cqw, calc(var(--map-h) * 1.7647));
+    /* The plate is sized from the map height (not the band, which includes the header)
+       and right-aligned so the tower side (TIDDE, PULSE) stays in view. The stage keeps
+       its centring translate, hence the half-width and half-height offsets. */
+    width: var(--sw);
+    height: calc(var(--sw) / 1.7647);
+    left: calc(100cqw - var(--sw) / 2);
+    top: calc(var(--hdr) + var(--map-h) / 2);
+    transform: none;
+  }
+  .scene-backdrop:has(~ .home-page) .building-river,
+  .scene-backdrop:has(~ .home-page) .building-runi { display: none; }
+  .home-page .hero { min-height: 0; margin-top: var(--map-h); padding-top: 24px; }
+  .home-page .hero-copy { margin-top: 0; padding-top: 0; max-width: min(100%, 520px); }
+  .home-page .hero-copy p { max-width: 46ch; }
+}
+@media (max-width: 400px) {
+  :root { --hdr: 132px; }
 }
 
 /* --------------------------------------------------------- contact dialog */
@@ -1089,26 +1125,8 @@
   }
 }
 
-/* Mobile: the city becomes a full-height panorama the visitor drags. */
+/* Mobile: the map band is still (see the 900px block above); no dragging. */
 @media (max-width: 767px) {
-  .scene-backdrop {
-    pointer-events: auto;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    background: var(--asphalt);
-  }
-  .scene-backdrop::-webkit-scrollbar {
-    display: none;
-  }
-  .scene-stage,
-  .scene-hud {
-    /* start at the left edge so the whole panorama is reachable by dragging */
-    left: 0;
-    translate: 0 -50%;
-    transform: scale(1.02);
-  }
   .hero-bottom {
     font-size: 10px;
   }

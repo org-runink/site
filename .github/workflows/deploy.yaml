@@ -35,7 +35,7 @@ jobs:
   deploy:
     name: build, gate and deploy
     runs-on: [self-hosted, public-ci]
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     # The repo and org default_workflow_permissions is "read", which makes the
     # gh-pages push below fail with 403 (github-actions[bot] denied). Request

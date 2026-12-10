@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, X } from "lucide-react";
 import { SubPage } from "@/components/SiteChrome";
 import { PulseControlRoom, pulseLogoUrl } from "./PulseControlRoom";
 import { CONTACT_EMAIL } from "@/data/site";
+import { PulseLauncher } from "./PulseChatbot";
 import { GooglePlayBadge } from "@/components/store/GooglePlayBadge";
 import home from "@/assets/pulse-screen-landing.png.asset.json";
 import studio from "@/assets/pulse-screen-studio.png.asset.json";
@@ -221,6 +222,7 @@ export function PulseLanding() {
           </section>
         </div>
       </SubPage>
+      <PulseLauncher />
     </div>
   );
 }

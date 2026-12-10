@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SubPage } from "@/components/SiteChrome";
+import { RuninkLauncher } from "@/components/assistant/RuninkChatbot";
 import { offers, comparison, faq, included, extras, pricingNote } from "@/data/pricing";
 
 export const Route = createFileRoute("/pricing")({
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/pricing")({
 
 function Pricing() {
   return (
+    <>
     <SubPage>
       <section className="sub-hero">
         <p className="eyebrow">Runink FACE pricing</p>
@@ -76,5 +78,7 @@ function Pricing() {
         ))}
       </section>
     </SubPage>
+    <RuninkLauncher />
+    </>
   );
 }

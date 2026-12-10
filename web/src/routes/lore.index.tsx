@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { BookOpen, FileText, Youtube, ArrowUpRight } from "lucide-react";
 import { SubPage } from "@/components/SiteChrome";
+import { RuninkLauncher } from "@/components/assistant/RuninkChatbot";
 import { loreListQuery, formatLoreDate } from "@/lib/lore";
 
 export const Route = createFileRoute("/lore/")({
@@ -35,6 +36,7 @@ function Lore() {
   const shown = cat ? posts.filter((p) => p.categories.includes(cat)) : posts;
 
   return (
+    <>
     <SubPage>
       <section className="sub-hero">
         <p className="eyebrow">RUNINK knowledge</p>
@@ -84,5 +86,7 @@ function Lore() {
         <p className="sub-copy">RUNINK videos will appear here once published.</p>
       </section>
     </SubPage>
+    <RuninkLauncher />
+    </>
   );
 }

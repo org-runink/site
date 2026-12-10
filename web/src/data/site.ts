@@ -298,7 +298,7 @@ export const libraries: Library[] = [
         {
           tag: "Local inference servers",
           title: "Your model talks. RUNI makes it make sense.",
-          body: "Next to the local inference server you chose, RUNI repairs the JSON, ranks the context and checks the output — so agent harnesses keep moving instead of crashing on a stray bracket.",
+          body: "Next to whichever local inference server you run, RUNI repairs the JSON, ranks the context and checks the output — so agent harnesses keep moving instead of crashing on a stray bracket.",
         },
       ],
       href: "https://pkg.go.dev/github.com/org-runink/runi#readme-benchmarks",
@@ -378,3 +378,26 @@ export const team = [
 
 /** Only currently approved public partners appear here. */
 export const partners: { name: string; logo: string }[] = [];
+
+/**
+ * Runink BARN, as shown in the libraries section. Only the published Rust foundation crates are
+ * listed: the names, versions, licence and descriptions are the ones crates.io serves for them
+ * (checked 2026-12-10). They have no repository link there, so each links to its crates.io page.
+ */
+export const barn = {
+  name: "Runink BARN",
+  acronym: "Branchable Append-only Record Node-store",
+  description:
+    "Open Rust foundations for Runink BARN — append-only, versioned, sealed-at-rest storage, published on crates.io under Apache-2.0.",
+  docsUrl: "https://docs.runink.org/barn/",
+  license: "Apache-2.0",
+  crates: [
+    { name: "runi-barn", version: "0.2.0", description: "Append-only versioned key/value tables on an object store: Avro data files, a JSON commit log, time travel, every object sealed at rest." },
+    { name: "runi-seal", version: "0.1.0", description: "AES-256-GCM envelope encryption for data at rest: a random DEK per object, wrapped by a rotating KEK." },
+    { name: "runi-avro", version: "0.1.0", description: "Apache Avro binary encoding and Object Container Files (null and deflate codecs), std only." },
+    { name: "runi-delta", version: "0.1.0", description: "Embedded Delta Lake tables (Parquet data + _delta_log JSON), every file sealed at rest." },
+    { name: "runi-context", version: "0.1.0", description: "Cancellation and deadlines for blocking waits, the std-only analogue of Go's context.Context." },
+  ],
+} as const;
+
+export const crateUrl = (name: string) => `https://crates.io/crates/${name}`;

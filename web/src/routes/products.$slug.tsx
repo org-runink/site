@@ -8,6 +8,7 @@ import { TideTerminal } from "@/components/tide/TideTerminal";
 import { PulseControlRoom } from "@/components/pulse/PulseControlRoom";
 import { PulseLanding } from "@/components/pulse/PulseLanding";
 import { SubPage } from "@/components/SiteChrome";
+import { RuninkLauncher } from "@/components/assistant/RuninkChatbot";
 import { productPages } from "@/data/site";
 
 const TIDDE_TITLE = "Runink TIDDE · The pager goes off at 2 a.m.";
@@ -141,6 +142,6 @@ function ProductPage() {
         </div>
       </section>
       </div>
-    </SubPage></div>
+    </SubPage><RuninkLauncher /></div>
   );
 }
