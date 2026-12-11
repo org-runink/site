@@ -252,7 +252,7 @@ export const libraries: Library[] = [
       items: [
         { tag: "s6 init", title: "Small enough to read.", body: "s6 starts the machine and looks after its services — nothing else. A service is a folder with a short script. A reproducible build of the whole image is planned: the ISO is not reproducible yet." },
         { tag: "ZFS & encryption", title: "Your key never stays on the machine.", body: "The whole disk is encrypted ZFS. You unlock it at boot with your passphrase or the recovery key the installer gave you. There is no back door." },
-        { tag: "Boot environments", title: "An update went wrong? Step back.", body: "Save a boot environment before you update and roll back to it if anything breaks." },
+        { tag: "Boot environments", title: "An update went wrong? Roll back.", body: "Take a snapshot of the boot environment before you update and roll back to it by hand from the live USB stick. Installing each update into a new boot environment is not built yet." },
         { tag: "Zero telemetry · firewall", title: "Closed by default. Quiet by design.", body: "No usage reports, no hosted calls. The firewall keeps ports shut — even SSH stays closed until you open it yourself." },
       ],
       href: "https://docs.runink.org/river/",
