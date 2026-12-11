@@ -250,7 +250,7 @@ export const libraries: Library[] = [
         { label: "Runink River", highlight: true, steps: [{ text: "Power on" }, { text: "s6: start + supervise, nothing else", kind: "hero" }, { text: "linux-runink" }, { text: "Encrypted ZFS" }, { text: "KDE Plasma" }], note: "Small init, signed packages, your key. Nothing phones home." },
       ],
       items: [
-        { tag: "s6 init", title: "Small enough to read.", body: "s6 starts the machine and looks after its services — nothing else. A service is a folder with a short script, and the base builds bit-for-bit the same every time." },
+        { tag: "s6 init", title: "Small enough to read.", body: "s6 starts the machine and looks after its services — nothing else. A service is a folder with a short script. A reproducible build of the whole image is planned: the ISO is not reproducible yet." },
         { tag: "ZFS & encryption", title: "Your key never stays on the machine.", body: "The whole disk is encrypted ZFS. You unlock it at boot with your passphrase or the recovery key the installer gave you. There is no back door." },
         { tag: "Boot environments", title: "An update went wrong? Step back.", body: "Save a boot environment before you update and roll back to it if anything breaks." },
         { tag: "Zero telemetry · firewall", title: "Closed by default. Quiet by design.", body: "No usage reports, no hosted calls. The firewall keeps ports shut — even SSH stays closed until you open it yourself." },
