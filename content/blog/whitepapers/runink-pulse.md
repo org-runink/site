@@ -55,7 +55,7 @@ lists and pipeline detail into text generators owned by somebody else.
 Runink PULSE: Prescriptive Unified Lead & Social Engine replaces that patchwork with one application that a marketing team operates
 directly. It runs a check-up of your website and scores it against nine measures.
 It researches your market, finds competitors and partners worth knowing, and finds leads on
-the public web and in public tenders. It writes the posts, carousels, short videos, articles,
+the public web and in public tenders. It writes the posts, carousels, articles,
 guides, newsletters, podcasts, infographics, reports and courses that carry somebody from
 first hearing of you to buying from you — what marketers call the funnel. It keeps a 30-day
 plan running, and reads the numbers back to you.
@@ -180,8 +180,7 @@ competitors worth watching, and the partners worth approaching. Lead prospecting
 the public web for companies matching a niche you describe, and drafts the first contact for
 each one. Public tenders that need what you sell join the same board.
 
-**Create.** Studio turns the same reading into channel-specific posts, carousels, short
-videos, a guide, a podcast episode, an infographic, a report or a full course. All of it
+**Create.** Studio turns the same reading into channel-specific posts, carousels, a guide, a podcast episode, an infographic, a report or a full course. All of it
 carries the same understanding of your positioning, because all of it draws on the same
 diagnosis.
 
@@ -317,8 +316,8 @@ at every stage, from a first glance to a signed deal.
 **Studio.** Studio is where content is made and kept. Each piece is written for the channel
 it is going to, in the shape and the tone that channel expects:
 
-- **Social networks** — posts, carousels, short videos and stories, and a plan for the week.
-- **Short video** — scripts.
+- **Social networks** — posts, carousels and stories, and a plan for the week.
+- **Short video** — scripts. Making the video itself is planned; it is not available yet.
 - **Professional network** — posts, carousels and company page updates.
 - **Blog and email** — articles, question-and-answer pages, newsletters and follow-up emails.
 - **Long reads and audio** — guides, customer stories, reports and podcast episodes.
@@ -332,12 +331,10 @@ line, the caption, the slides, the hashtags. If a check fails, PULSE rewrites th
 A check that could not run is shown as not checked, never as a pass.
 
 **Your brand, drawn.** PULSE reads your brand palette and logo from your own site, and you can
-change them in Settings. Carousel slides, post images and video frames are drawn in those
+change them in Settings. Carousel slides and post images are drawn in those
 colours. Text that does not fit a slide fails its check rather than being cut.
 
-**Short videos and stories.** Attach your own video, or approve the script and PULSE makes
-the short video from it: the script's lines drawn on upright frames in your colours, read
-aloud by your PULSE's speech service.
+**Short videos and stories.** Attach your own video, or approve the script PULSE drafts for it. Short video is planned; it is not available yet.
 
 **Mentions that are real.** A social-network piece mentions only accounts PULSE has on record —
 your partners, your leads, or a name you gave it — and looks each one up on that network before
@@ -351,7 +348,7 @@ missed its time, and why. Those columns are not decoration. They are how you can
 any moment, what is waiting on you and what actually went out.
 
 **Download, or Autopilot.** Any approved piece can be downloaded as files to post yourself:
-the pictures, the video and the caption. With a social network or your website
+the pictures and the caption (and your own video, if you attached one). With a social network or your website
 connected and Autopilot on, an approved post goes out at the account's best time, measured
 from your own posts' results.
 
@@ -697,7 +694,7 @@ conversation.
 | | What you bring | The step | What it settles |
 | --- | --- | --- | --- |
 | 1 | Your own website address | Run one audit on a workstation. Nothing moves anywhere | A concrete document about your own business, worth having either way |
-| 2 | The largest gap the audit names | Brief one anchor piece end to end, and fan it out into the posts, videos and emails | Whether the output is good enough for your name to go on it — the only test that decides this |
+| 2 | The largest gap the audit names | Brief one anchor piece end to end, and fan it out into the posts and emails | Whether the output is good enough for your name to go on it — the only test that decides this |
 | 3 | The licence that fits, and a sign-in arrangement | Put it where that licence runs it, and connect the accounts you already run | Nothing new. Same application, more people |
 | 4 | A working rhythm | Run one full 30-day cycle | Whether the team wants the working day this creates |
 
@@ -931,8 +928,7 @@ document about your own business, produced in a session, and it is worth having 
 what you decide next.
 
 **Then run one anchor piece end to end.** Take the largest gap the check-up names, make a
-guide on it in Studio, read its checks, edit it, approve it, and make the posts, the short
-videos and the follow-up emails from the same reading. That exercise tells you the two things
+guide on it in Studio, read its checks, edit it, approve it, and make the posts and the follow-up emails from the same reading. That exercise tells you the two things
 you actually need to know: whether the output is good enough for your name to go on it, and
 whether the working rhythm suits your team.
 

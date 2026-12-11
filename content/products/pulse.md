@@ -236,7 +236,7 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         <h3 class="text-4xl font-bold text-white mb-6">Campaign copy, written at night, after the real work.</h3>
         <div class="text-lg text-slate-200 space-y-6 leading-relaxed">
             <p>
-                Or paid for every month, through an agency retainer for posts that are mostly routine. PULSE drafts that work for you, in Studio. It writes social-network posts, carousels, short videos and stories, short-video scripts, professional-network posts and carousels, blog articles, newsletters and follow-up emails, guides, customer stories, reports, podcast episodes, online courses and infographics. Every piece starts from the same reading of your business, so the message holds across channels.
+                Or paid for every month, through an agency retainer for posts that are mostly routine. PULSE drafts that work for you, in Studio. It writes social-network posts, carousels and stories, short-video scripts, professional-network posts and carousels, blog articles, newsletters and follow-up emails, guides, customer stories, reports, podcast episodes, online courses and infographics. Every piece starts from the same reading of your business, so the message holds across channels.
             </p>
             <p>
                 PULSE checks each draft before you see it: the opening line, the caption, the slides, the hashtags. If a check fails, PULSE rewrites the draft once, and a check it could not run is shown as not checked, never as a pass.
@@ -244,7 +244,7 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         </div>
         <ul class="space-y-6 mt-8">
             <li><span class="text-signal font-bold block mb-1">Campaigns, each with its own page</span> <span class="text-slate-300">A campaign is a goal with dates, channels and a plan of phases and posts, laid out from the time your team actually has. Every post sits in one column of the Campaigns board: planned, drafts to approve, scheduled, sent. Its step trail says whether it went out, was held back, failed or missed its time, and why.</span></li>
-            <li><span class="text-signal font-bold block mb-1">Your brand on every picture</span> <span class="text-slate-300">PULSE reads your brand palette and logo from your own site, and you can change them in Settings. Carousel slides, post images and video frames are drawn in those colours, with text colours checked for contrast.</span></li>
+            <li><span class="text-signal font-bold block mb-1">Your brand on every picture</span> <span class="text-slate-300">PULSE reads your brand palette and logo from your own site, and you can change them in Settings. Carousel slides and post images are drawn in those colours, with text colours checked for contrast.</span></li>
             <li><span class="text-signal font-bold block mb-1">Short videos and stories</span> <span class="text-slate-300">Attach your own video, or approve the script PULSE drafts for it. Making the short video from the script is planned and is not available yet.</span></li>
             <li><span class="text-signal font-bold block mb-1">@mentions that are real</span> <span class="text-slate-300">A social-network piece mentions only accounts PULSE has on record — your partners, your leads, or a name you gave it — and looks each one up on that network before tagging it.</span></li>
             <li><span class="text-signal font-bold block mb-1">Download, or let it post</span> <span class="text-slate-300">Download any approved piece as files you can post yourself, with the caption. Posting from PULSE is switched off by default, and the connections to social accounts are still being set up, so some connect flows cannot finish yet.</span></li>
@@ -360,7 +360,7 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         },
         {
             "question": "How do I spend less on an agency for routine posts?",
-            "answer": "Draft the routine work yourselves, in Studio. PULSE writes social-network posts, carousels, short videos and stories, short-video scripts, professional-network posts, blog articles, newsletters, guides, podcast episodes, courses and reports, in your brand's colours. Each campaign gets a dated plan of which post goes out on which channel and when. Every draft waits on the Campaigns board for your approval, and nothing goes out on a channel until someone switches that channel on. The seat price stays the same however many pieces you write."
+            "answer": "Draft the routine work yourselves, in Studio. PULSE writes social-network posts, carousels and stories, short-video scripts, professional-network posts, blog articles, newsletters, guides, podcast episodes, courses and reports, in your brand's colours. Each campaign gets a dated plan of which post goes out on which channel and when. Every draft waits on the Campaigns board for your approval, and nothing goes out on a channel until someone switches that channel on. The seat price stays the same however many pieces you write."
         },
         {
             "question": "Can we run PULSE on our own servers?",
