@@ -2070,6 +2070,8 @@ html:has(.libraries-page) { scroll-behavior: auto; }
 .fx-chat-list { flex: 1; overflow-y: auto; padding: 0.9rem; display: grid; align-content: start; gap: 0.6rem; }
 .fx-chat-msg { max-width: 88%; padding: 0.55rem 0.8rem; border-radius: 12px; font-size: 14px; }
 .fx-chat-msg p { margin: 0 0 0.4rem; } .fx-chat-msg p:last-child { margin: 0; }
+.asst-stop { display: block; margin-top: 0.35rem; padding: 0; border: 0; background: none; color: inherit; opacity: 0.7; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.asst-stop:hover, .asst-stop:focus-visible { opacity: 1; }
 .fx-chat-assistant { background: var(--fx-surface-2); justify-self: start; }
 .fx-chat-user { background: var(--fx-amber); color: var(--fx-canvas); justify-self: end; }
 .fx-chat-form { display: flex; gap: 0.5rem; padding: 0.7rem; border-top: 1px solid var(--fx-hair); }
