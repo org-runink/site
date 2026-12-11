@@ -157,7 +157,7 @@ author: "Runink"
         {"label": "TAXA DE ATIVAÇÃO AUTOMÁTICA", "value": "De 1% a 3% de um pedido aprovado e confirmado, nunca mais de $150 por pedido."}
       ],
       "features": [
-        "EXECUTORES NO SEU PRÓPRIO PROJETO NO GOOGLE CLOUD, OU NA SUA CONTA DATABRICKS OU SNOWFLAKE",
+        "EXECUTORES NA SUA PRÓPRIA CONTA DE NUVEM OU DE DATA WAREHOUSE",
         "UNIDADES DE COMPUTAÇÃO ILIMITADAS",
         "A SUA NUVEM COBRA A COMPUTAÇÃO DIRETAMENTE DE VOCÊ",
         "O SEU PRÓPRIO ENDEREÇO NA WEB"

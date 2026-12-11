@@ -65,7 +65,8 @@ date: "2026-08-11T00:00:00Z"
         Brand Analysis, Leads, Campaigns and Studio for your own marketing team,
         with your team approving what goes out. A different product from FACE, with
         its own <a href="/blog/whitepapers/runink-pulse/" class="underline">paper</a>.
-        Sign in at your organisation's PULSE address in a web browser; the
+        Sign in at your organisation's PULSE address in a web browser. The web console is live at
+        <a href="https://pulse.runink.org/console/" class="underline">pulse.runink.org/console</a>, with Google or username and password sign-in, and the Android app is the same app (its signed build is not out yet, and it is not on Google Play). The
         <a href="https://docs.runink.org/pulse/docs/getting-started/" class="underline">getting-started guide</a>
         shows the first steps.
       </p>

@@ -127,7 +127,7 @@ product_subcategory: "Operaciones de TI, gobierno de la IA y plataforma de aplic
         {"label": "TARIFA DE PUESTA EN MARCHA", "value": "Ninguna."}
       ],
       "features": [
-        "EJECUTORES EN SU PROPIO PROYECTO DE GOOGLE CLOUD, O EN SU CUENTA DE DATABRICKS O SNOWFLAKE",
+        "EJECUTORES EN SU PROPIA CUENTA DE NUBE O DE ALMACÉN DE DATOS",
         "LAS CUATRO PARTES DE LA CONSOLA: OVERVIEW, DEVEX, DATAEX, FORGE",
         "UNIDADES DE CÓMPUTO ILIMITADAS; SU NUBE LE FACTURA EL CÓMPUTO DIRECTAMENTE",
         "SU PROPIA DIRECCIÓN WEB"

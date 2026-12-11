@@ -228,7 +228,7 @@ author: "Runink"
         {"label": "AUTOMATIC SET-UP FEE", "value": "1% to 3% of an approved and confirmed order, never more than $150 per order."}
       ],
       "features": [
-        "RUNNERS IN YOUR OWN GOOGLE CLOUD PROJECT, DATABRICKS OR SNOWFLAKE ACCOUNT",
+        "RUNNERS IN YOUR OWN CLOUD OR DATA-WAREHOUSE ACCOUNT",
         "UNLIMITED COMPUTE UNITS",
         "YOUR CLOUD BILLS YOU FOR THE COMPUTE DIRECTLY",
         "YOUR OWN WEB ADDRESS"

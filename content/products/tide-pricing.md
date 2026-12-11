@@ -183,7 +183,7 @@ product_subcategory: "IT operations, AI governance and application platform"
         {"label": "AUTOMATIC SET-UP FEE", "value": "None."}
       ],
       "features": [
-        "RUNNERS IN YOUR OWN GOOGLE CLOUD PROJECT, DATABRICKS OR SNOWFLAKE ACCOUNT",
+        "RUNNERS IN YOUR OWN CLOUD OR DATA-WAREHOUSE ACCOUNT",
         "ALL FOUR CONSOLE PARTS: OVERVIEW, DEVEX, DATAEX, FORGE",
         "UNLIMITED COMPUTE UNITS; YOUR CLOUD BILLS YOU FOR THE COMPUTE DIRECTLY",
         "YOUR OWN WEB ADDRESS"

@@ -142,13 +142,13 @@ This is the price of Runink PULSE (Prescriptive Unified Lead & Social Engine). Y
 Many teams follow up leads with an AI voice agent, billed by the minute. Hosted voice-agent services publish their prices on their own pricing pages. In US dollars, as read on 6 November 2026:
 
 - Published per-minute prices for hosted voice agents run from $0.07 to $0.31, with phone charges usually billed on top.
-- [Twilio](https://www.twilio.com/en-us/voice/pricing/us) lists the phone line on its own: $0.014 a minute for an outbound US call, and $1.15 a month for a local number.
+- A phone provider's published pricing lists the phone line on its own: $0.014 a minute for an outbound US call, and $1.15 a month for a local number.
 
-Three hundred calls of three minutes each is 900 minutes a month. At $0.07 to $0.31 a minute, an AI voice agent costs $63 to $279, before phone charges. The phone line alone, on Twilio, costs $13.75: 900 minutes at $0.014, plus one local number. An agency calling for five clients pays five times as much.
+Three hundred calls of three minutes each is 900 minutes a month. At $0.07 to $0.31 a minute, an AI voice agent costs $63 to $279, before phone charges. The phone line alone, with a phone provider, costs $13.75: 900 minutes at $0.014, plus one local number. An agency calling for five clients pays five times as much.
 
 Runink PULSE is priced by the seat, never by the minute. It drafts a call script for each lead, and a person on your team can make the call with it.
 
-There is also a rule to know. In the US, the FCC has ruled that a call made with an AI-generated voice needs the prior express consent of the person called, and written consent for a marketing call ([FCC 24-17](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf), adopted 2 February 2024). A call where a person speaks is not an artificial-voice call under that ruling.
+There is also a rule to know. In the US, the federal telecommunications regulator has ruled that a call made with an AI-generated voice needs the prior express consent of the person called, and written consent for a marketing call (ruling adopted 2 February 2024). A call where a person speaks is not an artificial-voice call under that ruling.
 
 {{< faq >}}
 {

@@ -119,13 +119,13 @@ Este é o preço do Runink PULSE (Prescriptive Unified Lead & Social Engine). Vo
 Muitas equipes acompanham os seus leads com um agente de voz com IA, cobrado por minuto. Os serviços de agentes de voz hospedados publicam os seus preços na própria página de preços. Em dólares americanos, consultados em 6 de novembro de 2026:
 
 - Os preços publicados por minuto para agentes de voz hospedados vão de $0,07 a $0,31, e a telefonia costuma ser cobrada à parte.
-- A [Twilio](https://www.twilio.com/en-us/voice/pricing/us) informa a linha telefônica sozinha: $0,014 por minuto para uma chamada de saída nos Estados Unidos, e $1,15 por mês por um número local.
+- O preço publicado de um provedor de telefonia informa a linha telefônica sozinha: $0,014 por minuto para uma chamada de saída nos Estados Unidos, e $1,15 por mês por um número local.
 
-Trezentas chamadas de três minutos são 900 minutos por mês. A $0,07 a $0,31 por minuto, um agente de voz com IA custa de $63 a $279, antes da telefonia. A linha telefônica sozinha, na Twilio, custa $13,75: 900 minutos a $0,014, mais um número local. Uma agência que liga para cinco clientes paga cinco vezes mais.
+Trezentas chamadas de três minutos são 900 minutos por mês. A $0,07 a $0,31 por minuto, um agente de voz com IA custa de $63 a $279, antes da telefonia. A linha telefônica sozinha, com um provedor de telefonia, custa $13,75: 900 minutos a $0,014, mais um número local. Uma agência que liga para cinco clientes paga cinco vezes mais.
 
 O Runink PULSE é cobrado por assento, nunca por minuto. Ele redige um roteiro de chamada para cada lead, e uma pessoa da sua equipe pode fazer a chamada com ele.
 
-Há também uma regra a conhecer. Nos Estados Unidos, a FCC decidiu que uma chamada feita com uma voz gerada por IA precisa do consentimento prévio e expresso da pessoa chamada, e de consentimento por escrito para uma chamada de marketing ([FCC 24-17](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf), adotada em 2 de fevereiro de 2024). Uma chamada em que uma pessoa fala não é uma chamada com voz artificial segundo essa decisão.
+Há também uma regra a conhecer. Nos Estados Unidos, o regulador federal de telecomunicações decidiu que uma chamada feita com uma voz gerada por IA precisa do consentimento prévio e expresso da pessoa chamada, e de consentimento por escrito para uma chamada de marketing (decisão adotada em 2 de fevereiro de 2024). Uma chamada em que uma pessoa fala não é uma chamada com voz artificial segundo essa decisão.
 
 {{< faq >}}
 {
