@@ -1,33 +1,24 @@
 # Release notes
 
-## 20261209-205449 (17c5659)
+## 20261210-223926 (ead5259)
 
 ## Release Notes
 
-This update introduces the PULSE and Runink assistants, implements a self-hosted static website with responsive motion design, and updates privacy documentation and CI/CD pipelines.
+This update introduces the BARN installer and documentation, adds new assistants and chat functionality to the site, and resolves mobile layout and CI timeout issues.
 
 ### Added
-*   **Assistants & Features**: Added PULSE and Runink assistants and an information request feature to the web client.
-*   **Website Infrastructure**: Imported the product site into `web/` as a static, self-hosted application.
-*   **Motion & Layout**: Implemented an Anime.js motion layer for the home page and adjusted motion/layout to fit screen width.
-*   **CI/CD**: Added a single build-and-gate job for all PRs (including forks) and configured builds to deploy on the `public-ci` runner.
-*   **Privacy Documentation**: Added records for stored body data, named all Health Connect types and camera access for Luna, and updated privacy content to identify the product as Runink TIDDE.
+*   **BARN Installer:** Published the single-node BARN installer under `/barn` and linked BARN documentation from the BARN section.
+*   **Assistants & Chat:** Added PULSE and Runink assistants along with an information request feature. Configured the visitor chat to point to the site-chat service (currently in DRAFT status) and added chat launchers to PULSE, pricing, team, lore, and product pages.
+*   **Libraries:** Added Runink BARN crates to the Libraries section.
 
 ### Changed
-*   **Web Client Security**: Updated the web client to trust no external inputs, sending and reading only minimum necessary data.
-*   **State Rendering**: Modified the web client to neutrally render the service's restricted state and error bodies.
-*   **Asset Hosting**: Configured the site to serve four typefaces locally, eliminating requests to Google at page load.
-*   **Deployment**: Updated deployment to publish `web/` directly to `runink.org` instead of Hugo output.
-*   **Content & UI**:
-    *   Prerendered the home page to serve under `/site/` or `/` based on a single choice.
-    *   Restricted team display to the company page only.
-    *   Updated product naming to include expansions at first mention.
-    *   Revised wording on the "hardware-you-own" card for clarity.
-    *   Added website chat widget and privacy notice.
-
-### Fixed
-*   **Home Page**: Resolved issue causing a blank home page.
-*   **Responsive Design**: Fixed motion and layout fitting issues on varying screen widths.
+*   **Mobile Layout:** Fixed the mobile home view to display the story below the map, eliminating sideways panning.
+*   **Responsive Design:** Adjusted motion and layout to fit screen width.
+*   **CI/CD:** Increased the build job timeout from 30 to 60 minutes to prevent failures on shared public CI runners.
+*   **Security & Signing:** Pinned the release-signing key fingerprint and published the public key for BARN.
+*   **Web Client:** Updated the client to send and read only minimum necessary data, and to render restricted states and error bodies neutrally.
+*   **Content:** Removed competitor and vendor names from copy, pricing comparisons, and tests. Updated descriptions to reference RUNI beside local inference servers without naming other products.
+*   **Infrastructure:** Removed the Pages deploy workflow, as publishing is now owned by PULSE.
 
 ## 20260923-124414 (0682936)
 
