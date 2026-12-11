@@ -10,7 +10,7 @@ export function PulseChatbot({ onDismiss }: { onDismiss: () => void }) {
       logo={logo.url}
       ask={askPulseAssistant}
       onDismiss={onDismiss}
-      intro="Hi, I'm the PULSE assistant. Ask me about campaigns, leads, the digital twin or automation."
+      intro="Hi, I'm the PULSE assistant. Ask me about campaigns, leads or automation."
       placeholder="Ask about PULSE…"
     />
   );
