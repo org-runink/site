@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import ReactMarkdown from "react-markdown";
+import { AssistantMessage } from "./AssistantMessage";
+import { FOLLOW_THRESHOLD_PX } from "./reveal";
 import { Send, X } from "lucide-react";
 import { visitorQuestions, type VisitorTurn } from "@/lib/assistant-input";
 import { CONTACT_ADDRESS, loadSiteConfig } from "@/lib/site-config";
@@ -58,6 +60,12 @@ export function AssistantPanel({
   const [sent, setSent] = useState<Sent>({ state: "idle" });
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  // The one assistant message (by index) still being revealed; null when none is.
+  const [revealIdx, setRevealIdx] = useState<number | null>(null);
+  // The full text of the last answer, set once it is complete, for assistive technology.
+  const [announce, setAnnounce] = useState("");
+  // Whether the reader is at (or near) the bottom, and so wants to be carried along.
+  const followRef = useRef(true);
 
   useEffect(() => {
     void loadSiteConfig().then((c) => setConfigured(Boolean(c.assistant)));
@@ -69,6 +77,15 @@ export function AssistantPanel({
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, loading]);
+  function onListScroll() {
+    const el = listRef.current;
+    if (el)
+      followRef.current = el.scrollHeight - el.scrollTop - el.clientHeight <= FOLLOW_THRESHOLD_PX;
+  }
+  function followReveal() {
+    const el = listRef.current;
+    if (el && followRef.current) el.scrollTop = el.scrollHeight;
+  }
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onDismiss();
@@ -83,6 +100,9 @@ export function AssistantPanel({
     e.preventDefault();
     const text = input.trim();
     if (!text || loading) return;
+    if (revealIdx !== null) setAnnounce(messages[revealIdx]?.content ?? "");
+    setRevealIdx(null);
+    followRef.current = true;
     const next: Turn[] = [...messages, { role: "user", content: text }];
     setMessages(next);
     setInput("");
@@ -96,6 +116,9 @@ export function AssistantPanel({
         ...next,
         { role: "assistant", content: res.reply ?? res.error ?? "Please try again." },
       ]);
+      // Only a real answer is revealed slowly. Errors, refusals and limits appear at once.
+      if (res.reply) setRevealIdx(next.length);
+      else setAnnounce(res.error ?? "Please try again.");
     } catch {
       setMessages([
         ...next,
@@ -104,6 +127,7 @@ export function AssistantPanel({
           content: "The assistant could not answer right now. Please try again.",
         },
       ]);
+      setAnnounce("The assistant could not answer right now. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -195,10 +219,22 @@ export function AssistantPanel({
         )}
         {mode === "chat" ? (
           <>
-            <div className="fx-chat-list" ref={listRef} aria-live="polite">
+            <div className="fx-chat-list" ref={listRef} onScroll={onListScroll}>
               {messages.map((m, i) => (
                 <div key={i} className={`fx-chat-msg fx-chat-${m.role}`}>
-                  <ReactMarkdown>{m.content}</ReactMarkdown>
+                  {m.role === "assistant" ? (
+                    <AssistantMessage
+                      text={m.content}
+                      animate={i === revealIdx}
+                      onTick={followReveal}
+                      onDone={() => {
+                        setRevealIdx(null);
+                        setAnnounce(m.content);
+                      }}
+                    />
+                  ) : (
+                    <ReactMarkdown>{m.content}</ReactMarkdown>
+                  )}
                 </div>
               ))}
               {loading && (
@@ -206,6 +242,9 @@ export function AssistantPanel({
                   Typing…
                 </div>
               )}
+            </div>
+            <div className="sr-only" aria-live="polite">
+              {announce}
             </div>
             <form className="fx-chat-form" onSubmit={send}>
               <label htmlFor="asst-chat-input" className="sr-only">
