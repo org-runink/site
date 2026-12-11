@@ -119,13 +119,13 @@ Voici le prix de Runink PULSE (Prescriptive Unified Lead & Social Engine). Vous 
 Beaucoup d'équipes relancent leurs prospects avec un agent vocal IA, facturé à la minute. Les services d'agents vocaux hébergés publient leurs prix sur leur propre page tarifaire. En dollars américains, lus le 6 novembre 2026 :
 
 - Les prix publiés à la minute pour les agents vocaux hébergés vont de 0,07 $ à 0,31 $, la téléphonie étant généralement facturée en plus.
-- [Twilio](https://www.twilio.com/en-us/voice/pricing/us) affiche la ligne téléphonique seule : 0,014 $ la minute pour un appel sortant aux États-Unis, et 1,15 $ par mois pour un numéro local.
+- Le tarif publié d'un opérateur téléphonique affiche la ligne téléphonique seule : 0,014 $ la minute pour un appel sortant aux États-Unis, et 1,15 $ par mois pour un numéro local.
 
-Trois cents appels de trois minutes font 900 minutes par mois. À 0,07 $ à 0,31 $ la minute, un agent vocal IA coûte de 63 $ à 279 $, avant la téléphonie. La ligne téléphonique seule, chez Twilio, coûte 13,75 $ : 900 minutes à 0,014 $, plus un numéro local. Une agence qui appelle pour cinq clients paie cinq fois plus.
+Trois cents appels de trois minutes font 900 minutes par mois. À 0,07 $ à 0,31 $ la minute, un agent vocal IA coûte de 63 $ à 279 $, avant la téléphonie. La ligne téléphonique seule, chez un opérateur téléphonique, coûte 13,75 $ : 900 minutes à 0,014 $, plus un numéro local. Une agence qui appelle pour cinq clients paie cinq fois plus.
 
 Runink PULSE est facturé au poste, jamais à la minute. Il rédige un script d'appel pour chaque prospect, et une personne de votre équipe peut passer l'appel avec.
 
-Il y a aussi une règle à connaître. Aux États-Unis, la FCC a jugé qu'un appel passé avec une voix générée par IA exige le consentement exprès et préalable de la personne appelée, et un consentement écrit pour un appel commercial ([FCC 24-17](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf), adoptée le 2 février 2024). Un appel où une personne parle n'est pas un appel à voix artificielle au sens de cette décision.
+Il y a aussi une règle à connaître. Aux États-Unis, le régulateur fédéral des télécommunications a jugé qu'un appel passé avec une voix générée par IA exige le consentement exprès et préalable de la personne appelée, et un consentement écrit pour un appel commercial (décision adoptée le 2 février 2024). Un appel où une personne parle n'est pas un appel à voix artificielle au sens de cette décision.
 
 {{< faq >}}
 {

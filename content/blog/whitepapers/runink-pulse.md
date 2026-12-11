@@ -191,7 +191,7 @@ results your accounts report show what is working.
 
 Around all four stages sit two constants.
 
-**A review queue, and a channel switch that is off by default.** Every draft — a LinkedIn
+**A review queue, and a channel switch that is off by default.** Every draft — a social-network
 post, a cold email, a call script, a guide — waits in **Drafts to approve** with an approve
 and a discard against it, so at any moment you can see what is waiting on you. The
 control that actually decides whether anything leaves is separate and blunter: **every
@@ -267,7 +267,7 @@ posts it found and where it found them. It names your competitors — the ones y
 the sites search engines show instead of yours — and runs the same checks on their home
 pages as on yours, so you can see where you win and where you lose. It finds partners:
 businesses, associations, newsletters, podcasts and shows where your subject belongs, each
-with the email, phone or LinkedIn its own page publishes. And it drafts a partnership message
+with the email, phone or social-network profile its own page publishes. And it drafts a partnership message
 for each one, for you to send yourself.
 
 Research reads the live public web through a browser that extracts the readable substance of
@@ -278,13 +278,13 @@ PULSE searches the public web for organisations matching it that publish a way t
 them, and returns them as leads.
 
 For each one, it drafts three pieces: a personalised cold email, a cold-call script, and a
-LinkedIn direct message. Each is written from what is known about that specific company and
+social-network direct message. Each is written from what is known about that specific company and
 from the diagnosis of their business, not from a template with the company name dropped in.
-An email draft can be sent from your own mailbox, and with Gmail or Microsoft 365 PULSE sees
+An email draft can be sent from your own mailbox, and when it is sent from a connected mailbox PULSE sees
 who replied.
 
 Leads move across one board: new, talking, proposal, then won or lost. Each day, **To do
-today** gives one next step for every lead that is due. Leads synchronise with HubSpot, so the
+today** gives one next step for every lead that is due. Leads synchronise with your CRM, so the
 sales team continues to work where they already work.
 
 **Public tenders.** PULSE reads official open tender data every day, and the public tenders
@@ -303,8 +303,8 @@ the next step to the lead. Calls start switched off. An administrator turns them
 refuses a call without the lead's recorded consent, outside 08:00 to 21:00 in the lead's own
 time, or to a number on your do-not-call list.
 
-**WhatsApp.** People already in your HubSpot contacts can also reach you on WhatsApp, through
-your own Twilio connection. Automatic replies start switched off, and your administrator turns
+**A messaging app.** People already in your CRM contacts can also reach you on a messaging app, through
+your own phone-provider connection. Automatic replies start switched off, and your administrator turns
 them on.
 
 ## Create: one brief, every channel
@@ -317,9 +317,9 @@ at every stage, from a first glance to a signed deal.
 **Studio.** Studio is where content is made and kept. Each piece is written for the channel
 it is going to, in the shape and the tone that channel expects:
 
-- **Instagram** — posts, carousels, Reels and Stories, and a plan for the week.
-- **YouTube** — Shorts scripts.
-- **LinkedIn** — posts, carousels and company page updates.
+- **Social networks** — posts, carousels, short videos and stories, and a plan for the week.
+- **Short video** — scripts.
+- **Professional network** — posts, carousels and company page updates.
 - **Blog and email** — articles, question-and-answer pages, newsletters and follow-up emails.
 - **Long reads and audio** — guides, customer stories, reports and podcast episodes.
 - **Learning** — online courses, and study guides with a quiz. These are the pieces that turn
@@ -335,12 +335,12 @@ A check that could not run is shown as not checked, never as a pass.
 change them in Settings. Carousel slides, post images and video frames are drawn in those
 colours. Text that does not fit a slide fails its check rather than being cut.
 
-**Reels, Stories and Shorts.** Attach your own video, or approve the script and PULSE makes
+**Short videos and stories.** Attach your own video, or approve the script and PULSE makes
 the short video from it: the script's lines drawn on upright frames in your colours, read
 aloud by your PULSE's speech service.
 
-**Mentions that are real.** An Instagram piece mentions only accounts PULSE has on record —
-your partners, your leads, or a name you gave it — and looks each one up on Instagram before
+**Mentions that are real.** A social-network piece mentions only accounts PULSE has on record —
+your partners, your leads, or a name you gave it — and looks each one up on that network before
 tagging it.
 
 **Campaigns** hold the work together. A campaign is a goal with dates, channels and a plan of
@@ -351,7 +351,7 @@ missed its time, and why. Those columns are not decoration. They are how you can
 any moment, what is waiting on you and what actually went out.
 
 **Download, or Autopilot.** Any approved piece can be downloaded as files to post yourself:
-the pictures, the video and the caption. With Instagram, YouTube, LinkedIn or your website
+the pictures, the video and the caption. With a social network or your website
 connected and Autopilot on, an approved post goes out at the account's best time, measured
 from your own posts' results.
 
@@ -370,10 +370,10 @@ rest of the cycle can be re-planned from them. A trend you can see beats a surpr
 on **To do today**, beside the leads who replied to your email and the next step for each lead
 that is due.
 
-**Results.** Each post's reach, views, reactions and comments come from Instagram, LinkedIn
-and YouTube as those platforms report them. Visits, page views, ad clicks and spend come from
-Google Analytics and Google Ads; search clicks, positions and the pages losing clicks come from
-Google Search Console. A figure nothing measured says "Not measured", never zero. A report
+**Results.** Each post's reach, views, reactions and comments come from the social networks
+as those platforms report them. Visits, page views, ad clicks and spend come from
+your web-analytics and ad accounts; search clicks, positions and the pages losing clicks come from
+your search-console account. A figure nothing measured says "Not measured", never zero. A report
 over any period you name comes out as a PDF in your language, built from those measured
 figures only.
 
@@ -400,12 +400,11 @@ each piece can be edited, approved, scheduled, downloaded or made again.
 **Clients** for agencies that run several clients apart, and **Subscription**. An
 administrator also reaches **Admin** from Account.
 
-**Integrations** connects PULSE to the accounts you already run. Instagram, YouTube and
-LinkedIn connect through the platform's own sign-in, and each card says what PULSE may do
-there: publish, read results, read comments. Google Search Console connects the same way,
-read-only. Google Analytics, Google Ads and HubSpot take a key or token you create on that
+**Integrations** connects PULSE to the accounts you already run. Social-network accounts connect through the platform's own sign-in, and each card says what PULSE may do
+there: publish, read results, read comments. Your search-console account connects the same way,
+read-only. Your web-analytics, ad and CRM accounts take a key or token you create on that
 platform. Your website takes a GitHub token, to publish blog articles and to propose fixes as
-pull requests. Your own Gmail, Microsoft 365 or mail server sends your emails. Each card says
+pull requests. Your own mailbox or mail server sends your emails. Each card says
 whether it is ready, or what is missing, and you disconnect from the same card.
 
 **Assistant and voice.** The assistant sits in the corner of every page, and the voice commands
@@ -643,8 +642,7 @@ stays with you.
 
 ### How does it work with the systems we already run?
 
-PULSE connects to the accounts you already have — Instagram, YouTube and LinkedIn, Google
-Analytics, Google Ads and Search Console, HubSpot, your website repository and your own
+PULSE connects to the accounts you already have — your social networks, web-analytics, ad and search-console accounts, your CRM, your website repository and your own
 mailbox — each on its own card in Settings → Integrations, which says whether it is ready or
 what is missing, and disconnected from the same card.
 
@@ -764,8 +762,8 @@ the installing. Working data is kept on those machines and copied into file stor
 over an encrypted connection at a web address you choose. The reasoning runs on ordinary
 processors, so this does not mean buying specialist graphics hardware.
 
-Then connect the accounts you already run: Instagram, YouTube and LinkedIn, Google Analytics,
-Google Ads and Search Console, HubSpot, your website and your mailbox. Each card in Settings →
+Then connect the accounts you already run: your social networks, web-analytics, ad and search-console accounts,
+your CRM, your website and your mailbox. Each card in Settings →
 Integrations says whether its connection is ready before you rely on it.
 
 **Phase three: working practice.** This is the part that determines whether adoption
@@ -800,7 +798,7 @@ own time zone, when the count starts again. It is available on monthly or annual
 option means an evaluation does not require an annual contract.
 
 **Dedicated licence** — for ten seats and above, on annual commitment, running on runners in
-your own cloud account (a Google Cloud project, or a Databricks or Snowflake account). Your
+your own cloud or data-warehouse account. Your
 cloud bills you for that compute directly.
 
 **Enterprise** — quoted with you. It includes deployments you host yourself on your own

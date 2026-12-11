@@ -9,7 +9,7 @@ export const FACE_SEATS = [
     name: "In your cloud",
     annual: 75,
     monthly: 86,
-    description: "Runs in your own Google Cloud, Databricks or Snowflake account. Your data never arrives on our machines.",
+    description: "Runs in your own cloud or data-warehouse account. Your data never arrives on our machines.",
   },
   {
     name: "Managed by Runink",

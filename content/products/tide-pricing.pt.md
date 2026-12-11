@@ -127,7 +127,7 @@ product_subcategory: "Operações de TI, governança de IA e plataforma de aplic
         {"label": "TAXA DE CONFIGURAÇÃO", "value": "Nenhuma."}
       ],
       "features": [
-        "EXECUTORES NO SEU PRÓPRIO PROJETO DO GOOGLE CLOUD, OU NA SUA CONTA DATABRICKS OU SNOWFLAKE",
+        "EXECUTORES NA SUA PRÓPRIA CONTA DE NUVEM OU DE DATA WAREHOUSE",
         "AS QUATRO PARTES DO CONSOLE: OVERVIEW, DEVEX, DATAEX, FORGE",
         "UNIDADES DE COMPUTAÇÃO ILIMITADAS; A SUA NUVEM COBRA A COMPUTAÇÃO DIRETAMENTE DE VOCÊ",
         "O SEU PRÓPRIO ENDEREÇO WEB"

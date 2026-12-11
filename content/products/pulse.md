@@ -70,7 +70,7 @@ next_about: "Runink PULSE"
 # Analysis, Leads (with public tenders and Partners), Campaigns with each
 # campaign's page, Studio with Download, and Settings → Integrations. Gone with
 # the pages the app retired: the per-customer profile, the follow-up screen, the
-# market view, the influencer list, TikTok, and the Android download. WhatsApp
+# market view, the influencer list, a social channel, and the Android download. Messaging-app
 # replies are described as the product ships them: off until an administrator
 # turns them on.
 #
@@ -215,15 +215,15 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         <h3 class="text-4xl font-bold text-white mb-6">Leads go cold while you are busy.</h3>
         <div class="text-lg text-slate-200 space-y-6 leading-relaxed">
             <p>
-                A message lands on WhatsApp during a customer visit. A list of prospects waits for someone to write the first email. By the time anyone gets to it, the lead has talked to somebody else. PULSE does the first part of that work, so your people spend their time on the conversations.
+                A message lands on a messaging app during a customer visit. A list of prospects waits for someone to write the first email. By the time anyone gets to it, the lead has talked to somebody else. PULSE does the first part of that work, so your people spend their time on the conversations.
             </p>
         </div>
         <ul class="space-y-6 mt-8">
-            <li><span class="text-signal font-bold block mb-1">Finding the companies</span> <span class="text-slate-300">Describe the kind of customer you want. PULSE searches the public web for companies that publish a way to reach them. For each one it drafts a cold email, a call script and a LinkedIn message, written from what it read about that company. Leads move across one board: new, talking, proposal, won or lost. Sync with HubSpot, so sales keeps working where it already works, and send an email draft from your own Gmail or Microsoft 365 mailbox, which also shows you who replied.</span></li>
+            <li><span class="text-signal font-bold block mb-1">Finding the companies</span> <span class="text-slate-300">Describe the kind of customer you want. PULSE searches the public web for companies that publish a way to reach them. For each one it drafts a cold email, a call script and a social-network message, written from what it read about that company. Leads move across one board: new, talking, proposal, won or lost. Sync with your CRM, so sales keeps working where it already works, and send an email draft from your own mailbox, which also shows you who replied.</span></li>
             <li><span class="text-signal font-bold block mb-1">Public tenders</span> <span class="text-slate-300">PULSE reads official open tender data every day and puts the public tenders that need what you sell on the same Leads board, each marked as a public tender. It drafts a response for you to read. You decide, and you submit.</span></li>
-            <li><span class="text-signal font-bold block mb-1">Partners and the market</span> <span class="text-slate-300">The businesses, associations, newsletters and shows worth working with, each with the email, phone or LinkedIn its own page publishes, on Leads → Partners. On Brand Analysis: what people in your market are talking about, and who you compete with. Each item names the site it was found on. An audience size appears only where the source actually stated one.</span></li>
+            <li><span class="text-signal font-bold block mb-1">Partners and the market</span> <span class="text-slate-300">The businesses, associations, newsletters and shows worth working with, each with the email, phone or social-network profile its own page publishes, on Leads → Partners. On Brand Analysis: what people in your market are talking about, and who you compete with. Each item names the site it was found on. An audience size appears only where the source actually stated one.</span></li>
             <li><span class="text-signal font-bold block mb-1">To do today</span> <span class="text-slate-300">One next step per lead that is due, in plain words, with Do it and Skip. Leads who replied to your email, and leads that may go quiet, are listed there too.</span></li>
-            <li><span class="text-signal font-bold block mb-1">Answering on WhatsApp</span> <span class="text-slate-300">Connect WhatsApp through your own Twilio account, and PULSE can answer messages from people already in your HubSpot contacts, at any hour. Each incoming message is treated as information, never as an instruction, and each reply is checked before it is sent. Automatic replies start switched off; your administrator turns them on.</span></li>
+            <li><span class="text-signal font-bold block mb-1">Answering on a messaging app</span> <span class="text-slate-300">Connect a messaging app through your own phone-provider account, and PULSE can answer messages from people already in your CRM contacts, at any hour. Each incoming message is treated as information, never as an instruction, and each reply is checked before it is sent. Automatic replies start switched off; your administrator turns them on.</span></li>
             <li><span class="text-signal font-bold block mb-1">Phone calls</span> <span class="text-slate-300">PULSE can call a lead with an AI assistant. It says it is an AI calling for your company, says the call is recorded, follows the lead's call script, and writes the outcome and the next step to the lead. Calls start switched off: an administrator turns them on, and only people with editing rights place them. PULSE refuses a call without the lead's recorded consent, outside 08:00 to 21:00 in the lead's own time, or to a number on your do-not-call list.</span></li>
             <li><span class="text-signal font-bold block mb-1">What it is worth</span> <span class="text-slate-300">Opex. Fewer sales hours spent building lists, reading tender sites and writing first drafts. And revenue that leaks today, every time a lead waits too long for an answer.</span></li>
         </ul>
@@ -236,7 +236,7 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         <h3 class="text-4xl font-bold text-white mb-6">Campaign copy, written at night, after the real work.</h3>
         <div class="text-lg text-slate-200 space-y-6 leading-relaxed">
             <p>
-                Or paid for every month, through an agency retainer for posts that are mostly routine. PULSE drafts that work for you, in Studio. It writes Instagram posts, carousels, Reels and Stories, YouTube Shorts scripts, LinkedIn posts and carousels, blog articles, newsletters and follow-up emails, guides, customer stories, reports, podcast episodes, online courses and infographics. Every piece starts from the same reading of your business, so the message holds across channels.
+                Or paid for every month, through an agency retainer for posts that are mostly routine. PULSE drafts that work for you, in Studio. It writes social-network posts, carousels, short videos and stories, short-video scripts, professional-network posts and carousels, blog articles, newsletters and follow-up emails, guides, customer stories, reports, podcast episodes, online courses and infographics. Every piece starts from the same reading of your business, so the message holds across channels.
             </p>
             <p>
                 PULSE checks each draft before you see it: the opening line, the caption, the slides, the hashtags. If a check fails, PULSE rewrites the draft once, and a check it could not run is shown as not checked, never as a pass.
@@ -245,8 +245,8 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         <ul class="space-y-6 mt-8">
             <li><span class="text-signal font-bold block mb-1">Campaigns, each with its own page</span> <span class="text-slate-300">A campaign is a goal with dates, channels and a plan of phases and posts, laid out from the time your team actually has. Every post sits in one column of the Campaigns board: planned, drafts to approve, scheduled, sent. Its step trail says whether it went out, was held back, failed or missed its time, and why.</span></li>
             <li><span class="text-signal font-bold block mb-1">Your brand on every picture</span> <span class="text-slate-300">PULSE reads your brand palette and logo from your own site, and you can change them in Settings. Carousel slides, post images and video frames are drawn in those colours, with text colours checked for contrast.</span></li>
-            <li><span class="text-signal font-bold block mb-1">Reels, Stories and Shorts</span> <span class="text-slate-300">Attach your own video, or approve the script PULSE drafts for it. Making the short video from the script is planned and is not available yet.</span></li>
-            <li><span class="text-signal font-bold block mb-1">@mentions that are real</span> <span class="text-slate-300">An Instagram piece mentions only accounts PULSE has on record — your partners, your leads, or a name you gave it — and looks each one up on Instagram before tagging it.</span></li>
+            <li><span class="text-signal font-bold block mb-1">Short videos and stories</span> <span class="text-slate-300">Attach your own video, or approve the script PULSE drafts for it. Making the short video from the script is planned and is not available yet.</span></li>
+            <li><span class="text-signal font-bold block mb-1">@mentions that are real</span> <span class="text-slate-300">A social-network piece mentions only accounts PULSE has on record — your partners, your leads, or a name you gave it — and looks each one up on that network before tagging it.</span></li>
             <li><span class="text-signal font-bold block mb-1">Download, or let it post</span> <span class="text-slate-300">Download any approved piece as files you can post yourself, with the caption. Posting from PULSE is switched off by default, and the connections to social accounts are still being set up, so some connect flows cannot finish yet.</span></li>
             <li><span class="text-signal font-bold block mb-1">What it is worth</span> <span class="text-slate-300">Opex. Agency hours for routine copy. Evenings an owner spends writing. A separate scheduler and a separate writing tool, each with its own seat price.</span></li>
         </ul>
@@ -284,13 +284,13 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
 <div class="max-w-5xl mx-auto px-4">
     <div class="mb-16 max-w-3xl">
         <h2 class="text-4xl font-bold text-white mb-6 tracking-tight">Your team decides what goes out.</h2>
-        <p class="text-xl text-ink-2 leading-relaxed">PULSE drafts, and your team decides what goes out. Every draft, whether a post, a cold email, a call script or a guide, waits for an approve or a discard. The switch that decides whether anything leaves on a channel is separate, and it starts off. Automatic replies, on WhatsApp or to comments, also start off, and stay off until someone turns them on.</p>
+        <p class="text-xl text-ink-2 leading-relaxed">PULSE drafts, and your team decides what goes out. Every draft, whether a post, a cold email, a call script or a guide, waits for an approve or a discard. The switch that decides whether anything leaves on a channel is separate, and it starts off. Automatic replies, on a messaging app or to comments, also start off, and stay off until someone turns them on.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="bg-ink/5 p-8 rounded-xl border border-ink/10">
             <h3 class="text-2xl font-bold text-white mb-4">Channels start switched off</h3>
-            <p class="text-slate-300">One main switch, then one per channel, decides what may publish. A channel that is off sends nothing, even an approved draft. Approving a draft says the content is right. Switching a channel on says it may go out. On the channels that post as the company itself — its own LinkedIn, its blog, its podcast — only the people the owner names by name can publish at all. Material held back is marked as held back, with the reason, so you can tell it apart from material that published and material that failed.</p>
+            <p class="text-slate-300">One main switch, then one per channel, decides what may publish. A channel that is off sends nothing, even an approved draft. Approving a draft says the content is right. Switching a channel on says it may go out. On the channels that post as the company itself — its own social-network page, its blog, its podcast — only the people the owner names by name can publish at all. Material held back is marked as held back, with the reason, so you can tell it apart from material that published and material that failed.</p>
         </div>
         <div class="bg-ink/5 p-8 rounded-xl border border-ink/10">
             <h3 class="text-2xl font-bold text-white mb-4">A second pass before it reaches you</h3>
@@ -336,7 +336,7 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         <p class="text-sm font-bold uppercase tracking-[0.2em] text-signal">Your numbers, not ours</p>
         <h2 class="text-2xl font-bold text-white">Work out what this costs you today.</h2>
         <p class="text-lg text-slate-300 leading-relaxed">
-            This page names no return figure and no customer. The figure that matters is yours, and it sits in your own records. Add up last quarter's agency invoices for routine posts. Add every marketing tool you pay for per seat. Count the evenings someone spent writing copy. Check how long new WhatsApp and email leads waited for a first answer. Then run an audit of your own site and read your nine scores.
+            This page names no return figure and no customer. The figure that matters is yours, and it sits in your own records. Add up last quarter's agency invoices for routine posts. Add every marketing tool you pay for per seat. Count the evenings someone spent writing copy. Check how long new messaging-app and email leads waited for a first answer. Then run an audit of your own site and read your nine scores.
         </p>
         <p class="text-lg text-slate-300 leading-relaxed">
             The <a href="/blog/whitepapers/runink-pulse/" class="text-signal underline decoration-signal/40 hover:decoration-signal">PULSE paper</a> sets out the arithmetic, with every input read from your own invoices and systems.
@@ -356,11 +356,11 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         },
         {
             "question": "How do I answer new leads faster?",
-            "answer": "Take the first part of the work off your people. Describe the customer you want, and PULSE finds companies that match and drafts a cold email, a call script and a LinkedIn message for each. To do today lists one next step for each lead that is due, and the leads who replied to your email. Connect WhatsApp through your own Twilio account, and once your administrator turns automatic replies on, PULSE can answer people already in your HubSpot contacts at any hour, with each reply checked before it is sent."
+            "answer": "Take the first part of the work off your people. Describe the customer you want, and PULSE finds companies that match and drafts a cold email, a call script and a social-network message for each. To do today lists one next step for each lead that is due, and the leads who replied to your email. Connect a messaging app through your own phone-provider account, and once your administrator turns automatic replies on, PULSE can answer people already in your CRM contacts at any hour, with each reply checked before it is sent."
         },
         {
             "question": "How do I spend less on an agency for routine posts?",
-            "answer": "Draft the routine work yourselves, in Studio. PULSE writes Instagram posts, carousels, Reels and Stories, YouTube Shorts scripts, LinkedIn posts, blog articles, newsletters, guides, podcast episodes, courses and reports, in your brand's colours. Each campaign gets a dated plan of which post goes out on which channel and when. Every draft waits on the Campaigns board for your approval, and nothing goes out on a channel until someone switches that channel on. The seat price stays the same however many pieces you write."
+            "answer": "Draft the routine work yourselves, in Studio. PULSE writes social-network posts, carousels, short videos and stories, short-video scripts, professional-network posts, blog articles, newsletters, guides, podcast episodes, courses and reports, in your brand's colours. Each campaign gets a dated plan of which post goes out on which channel and when. Every draft waits on the Campaigns board for your approval, and nothing goes out on a channel until someone switches that channel on. The seat price stays the same however many pieces you write."
         },
         {
             "question": "Can we run PULSE on our own servers?",
@@ -368,7 +368,7 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         },
         {
             "question": "Does PULSE publish on its own, or do we?",
-            "answer": "You decide. Every draft — a post, a cold email, a call script, a guide — waits for an approve or a discard. The control that decides whether anything leaves is separate. Every publishing channel stays off until someone switches it on, with one main switch and one per channel. A channel that is off sends nothing, whatever status a draft carries, and switching a channel on is the decision that lets material go out on it. On the channels that post as the company itself — its own LinkedIn, its blog, its podcast — only the people the owner names by name can publish at all. With Autopilot on for an account, an approved post waits for that account's best time; nothing you have not approved is queued. Automatic replies on WhatsApp go only to people already in your HubSpot contacts, and they start switched off until your administrator turns them on."
+            "answer": "You decide. Every draft — a post, a cold email, a call script, a guide — waits for an approve or a discard. The control that decides whether anything leaves is separate. Every publishing channel stays off until someone switches it on, with one main switch and one per channel. A channel that is off sends nothing, whatever status a draft carries, and switching a channel on is the decision that lets material go out on it. On the channels that post as the company itself — its own social-network page, its blog, its podcast — only the people the owner names by name can publish at all. With Autopilot on for an account, an approved post waits for that account's best time; nothing you have not approved is queued. Automatic replies on a messaging app go only to people already in your CRM contacts, and they start switched off until your administrator turns them on."
         },
         {
             "question": "Does it need training on our business first?",
@@ -384,7 +384,7 @@ PULSE puts that work in one place. It is a separate product from FACE and from R
         },
         {
             "question": "How does it work with the systems we already run?",
-            "answer": "Through Settings → Integrations, one card per account. Social-account connections are not complete yet: their sign-in flows cannot finish until the apps are registered. Analytics and tag-management connectors exist as code and have no screens yet. Your website repository takes a token for that one repository. Your own Gmail, Microsoft 365 or mail server sends your emails. Each card says whether it is ready, or what is missing, and you disconnect from the same card. Tokens are stored encrypted and never shown again. Leads sync into HubSpot rather than PULSE trying to become your customer-record system, so sales keeps working where it already works."
+            "answer": "Through Settings → Integrations, one card per account. Social-account connections are not complete yet: their sign-in flows cannot finish until the apps are registered. Analytics and tag-management connectors exist as code and have no screens yet. Your website repository takes a token for that one repository. Your own mailbox or mail server sends your emails. Each card says whether it is ready, or what is missing, and you disconnect from the same card. Tokens are stored encrypted and never shown again. Leads sync into your CRM rather than PULSE trying to become your customer-record system, so sales keeps working where it already works."
         },
         {
             "question": "Where does our data go?",

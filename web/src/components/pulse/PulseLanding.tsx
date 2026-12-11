@@ -175,8 +175,8 @@ export function PulseLanding() {
           <section className="td-section td-reveal" aria-labelledby="pl-works-h">
             <p className="td-label">Works with what you have</p>
             <h2 id="pl-works-h">You do not replace your tools.</h2>
-            <p className="td-lead">Connections to your social accounts, to Google reporting and to your own mailbox are being set up one at a time, and some connect flows cannot finish yet. PULSE is an Android app today; an iOS app is planned. It runs on Runink&rsquo;s machines, and the same app opens in a web browser at <a className="td-mail" href="https://pulse.runink.org/console/">pulse.runink.org/console</a>, with Google or username and password sign-in.</p>
-            <p className="td-small">Social accounts · Google reporting · your mailbox</p>
+            <p className="td-lead">Connections to your social accounts, to your reporting accounts and to your own mailbox are being set up one at a time, and some connect flows cannot finish yet. PULSE is an Android app today; an iOS app is planned. It runs on Runink&rsquo;s machines, and the same app opens in a web browser at <a className="td-mail" href="https://pulse.runink.org/console/">pulse.runink.org/console</a>, with Google or username and password sign-in.</p>
+            <p className="td-small">Social accounts · reporting accounts · your mailbox</p>
           </section>
 
           <section className="td-section td-reveal td-trial" aria-labelledby="pl-try-h">
