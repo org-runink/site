@@ -6,7 +6,7 @@ title: "Runink River"
 seo_title: "Runink River: free open-source OS for data workstations"
 seo_description: "Runink River is a free, open-source OS for data and AI workstations you own: encrypted disk, one-reboot rollback after a bad update, no per-seat licence."
 layout: "product"
-description: "Runink River is a free, open-source workstation operating system for data, analytics and AI work on hardware you own. The disk is encrypted, a bad update rolls back with one reboot, nothing gets in unless you open it, and there is no per-seat licence."
+description: "Runink River is a free, open-source workstation operating system for data, analytics and AI work on hardware you own. The disk is encrypted, a snapshot lets you roll back a bad update by hand, nothing gets in unless you open it, and there is no per-seat licence."
 # Where this page comes from. It is the Runink River landing page the owner approved
 # for the river repository's documentation site (branch docs/hugo-site, river#128),
 # moved here so runink.org holds the product page and the river docs hold the detail.
@@ -110,7 +110,7 @@ rp:
   logo: "/images/brand/river-mark.svg"
   lockup: "RIVER · Raft-Integrated Validated Event Runtime"
   title: "Put the machines you already own to work on your data."
-  promise: "Runink River is a free, open-source operating system from Runink for the data, analytics and AI workstations you already own. The disk is locked from the first boot, a bad update rolls back with one reboot, and a long data job keeps its pace under load. There is no per-seat licence, and every line is public."
+  promise: "Runink River is a free, open-source operating system from Runink for the data, analytics and AI workstations you already own. The disk is locked from the first boot, and a snapshot lets you roll back a bad update by hand. There is no per-seat licence, and every line is public."
   cta:
     - { text: "Get the source", url: "https://github.com/org-runink/river", style: "primary" }
     - { text: "Read the documentation", url: "https://docs.runink.org/river/", style: "ghost" }
@@ -121,7 +121,7 @@ rp:
   facts:
     - { k: "No licence fee", v: "free to use on every machine you own" }
     - { k: "Locked disk", v: "your files and the system encrypted, from the first boot" }
-    - { k: "One reboot", v: "back to the system you had before the update" }
+    - { k: "Snapshots", v: "take one before an update and roll back to it by hand from the live USB stick" }
     - { k: "4 languages", v: "English, Spanish, French and Portuguese in the installer" }
   split:
     eyebrow: "A new machine"
@@ -140,9 +140,9 @@ rp:
     heading: "The bad days it is built to prevent"
     intro: "Each card starts with a day your team already knows. Then it says what River does about it. The technical name is on the label, and the docs page behind each card has the detail."
     items:
-      - { k: "storage · ZFS", title: "An update breaks, and the day is gone", body: "Take a snapshot of the system before an update. If the update goes wrong, one reboot takes you back to it, and your files are not touched. The fix is a restart, not a rebuild.", url: "https://docs.runink.org/river/docs/features/zfs-encryption/" }
+      - { k: "storage · ZFS", title: "An update breaks, and the day is gone", body: "Take a snapshot of the system before an update. If the update goes wrong, you roll back to it by hand from the live USB stick, and your files in `/home` are not touched. Installing each update into a new boot environment is not built yet.", url: "https://docs.runink.org/river/docs/features/zfs-encryption/" }
       - { k: "encryption", title: "Sensitive data on a laptop that can walk away", body: "The whole disk is encrypted from the first boot, and `/home` is encrypted separately from the rest of the system. The key is typed at start-up, so a lost machine that is switched off holds files nobody can read without the key. Swap lives in RAM, so nothing spills to disk unlocked.", url: "https://docs.runink.org/river/docs/features/zfs-encryption/" }
-      - { k: "kernel · linux-runink", title: "A long data job slows to a crawl", body: "The kernel keeps a long data job running instead of switching away from it, hands out memory in larger blocks for big data sets, and keeps network transfers fast under load.", url: "https://docs.runink.org/river/docs/features/kernel/" }
+      - { k: "kernel · linux-runink", title: "A long data job slows to a crawl", body: "The kernel keeps a long data job running instead of switching away from it, and hands out memory in larger blocks for big data sets.", url: "https://docs.runink.org/river/docs/features/kernel/" }
       - { k: "sandbox", title: "Running code you didn't write", body: "A build script from a pull request, a tool an AI assistant wrote, a dependency's install hook. `river-sandbox` runs it with no network unless you ask, and no way to reach your keys or secrets. A request for one of those folders is refused, not trimmed.", url: "https://docs.runink.org/river/docs/features/sandbox/" }
       - { k: "network · firewall", title: "Something on the network you never opened", body: "Nothing gets in unless you open it, and everything you start can go out. The firewall loads before the network does. Wi-Fi, DHCP and printers keep working, and SSH stays closed until you list it.", url: "https://docs.runink.org/river/docs/features/firewall/" }
       - { k: "init · s6 · security", title: "Nobody can say what is running", body: "One program, s6, starts the machine and watches every service. Services are plain directories IT can read, not unit files. Hardening stays on, modules are signed with a key made for each build, and secret files are checked again at every boot.", url: "https://docs.runink.org/river/docs/security/" }

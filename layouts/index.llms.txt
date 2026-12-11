@@ -38,7 +38,7 @@
 
 Each is sold on its own subscription, priced by the person or by the machine
 it runs on, never as a bundle. Every drafted action waits for a named person;
-approving it is what sends it, and who approved it is recorded. Each one can
+approving it is what sends it, and who approved it is recorded. In PULSE, outward actions such as posting and sending start switched off, so nothing leaves until an administrator switches that channel on. Each one can
 run on Runink's shared machines, in the customer's own cloud account, or on the
 customer's own premises.
 

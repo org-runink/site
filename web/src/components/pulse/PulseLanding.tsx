@@ -31,7 +31,7 @@ const allScreens: Screen[] = [
   { label: "Approvals", promise: "One tap, with the reasons in front of you.", caption: "Read why PULSE wrote it, change it, approve it.", src: campaign.url, alt: "PULSE Campaigns board: a draft to approve with its steps, planned, drafted, approved, scheduled and sent" },
   { label: "Leads", promise: "The enquiry from Friday, with the next step ready.", caption: "People and public tenders on one board, each with its history and what to do next.", src: leads.url, missing: imageMissing(leads), alt: "PULSE Leads board: a lead with its next step, source, history and Draft, Outreach sequence and Call actions" },
   { label: "Automations", promise: "Follow-ups that go out on your say-so, inside your limits.", caption: "Sequences you arm yourself. Nothing runs until you switch it on and press Run.", src: automation.url, alt: "PULSE automation for one piece: disarmed, with steps When you press Run, Create follow-up task and Schedule post" },
-  { label: "Voice-over and presenter video", promise: "Your script, with a voice, on your slides.", caption: "The voice-over is made first and stays. A lip-synced video, of your own face only, is labelled AI-generated.", src: twin.url, alt: "PULSE Digital twins screen: an illustrated presenter, a text-to-speak box and the presenter video panel" },
+  { label: "Voice-over and presenter video", promise: "Your script, with a voice, on your slides.", caption: "Planned, not available yet. The voice-over is meant to come first and stay. A lip-synced video, of your own face only, would be labelled AI-generated.", src: twin.url, alt: "PULSE Digital twins screen, a planned feature: an illustrated presenter, a text-to-speak box and the presenter video panel" },
 ];
 // A screen whose picture is not in this build is left out, not shown as a broken image.
 const screens = allScreens.filter((s) => !s.missing);
@@ -47,7 +47,7 @@ const goals = [
   ["Answer every enquiry and comment", "Drafts a reply to each lead, comment, mention and message, and tells you plainly when a reply is held back and why."],
   ["Know what to post this week", "Reads your website and the web, shows how your business looks online, and proposes campaigns and a week of content."],
   ["Have something to say", "Studio makes the post, the carousel, the reel script, the article, the newsletter, the podcast episode, the presentation and more, as drafts to approve."],
-  ["Show up with a voice", "Makes a voice-over, or a presenter video from your own script."],
+  ["Show up with a voice", "Planned, not available yet: a voice-over, or a presenter video from your own script."],
   ["Find the next customer", "Finds leads and public tenders and keeps them on one board, with the next step for each."],
   ["Never drop a follow-up", "Drafts follow-up emails and calls for you to approve, and keeps your \u201cTo do today\u201d honest."],
   ["Learn what works for you", "Tells you each week what it did and what came of it, and (if you switch it on) keeps notes on what it has learned about your market that you can correct or forget."],
@@ -109,7 +109,7 @@ export function PulseLanding() {
             <h1 id="pulse-h1" tabIndex={-1}>The lead wrote at 6 p.m. on Friday.<br /><span>The answer is still a draft in your head.</span></h1>
             <p className="td-lead">Marketing does not fail loudly. It fails in the replies nobody sent, the posts nobody had time to answer and the week nobody planned. Runink PULSE notices over the weekend, drafts the answers and the week ahead, and puts them in front of a person to approve.</p>
             <div className="td-actions"><Trial /><a href="#see-it" className="td-btn td-btn-ghost">See it on a real account</a><GooglePlayBadge href={PULSE_PLAY_URL} product="PULSE" /></div>
-            <p className="td-small">Runs on Runink&rsquo;s own models. No outside AI service. Nothing is posted or sent until a person approves it.</p>
+            <p className="td-small">Runs on Runink&rsquo;s own models. No outside AI service. Nothing is posted or sent until a person approves it, and outward actions start switched off.</p>
           </section>
           <Heartbeat />
 
@@ -175,8 +175,8 @@ export function PulseLanding() {
           <section className="td-section td-reveal" aria-labelledby="pl-works-h">
             <p className="td-label">Works with what you have</p>
             <h2 id="pl-works-h">You do not replace your tools.</h2>
-            <p className="td-lead">Connect your Instagram, YouTube, Facebook and X accounts, your Google Business Profile, Google Analytics or Google Ads for results, your own mailbox for outreach, and your own contacts. PULSE is an Android app today; an iOS app is planned. It runs on Runink&rsquo;s machines.</p>
-            <p className="td-small">Instagram · YouTube · Facebook · X · Google Business Profile · Google Analytics · Google Ads · your mailbox</p>
+            <p className="td-lead">Connections to your social accounts, to your reporting accounts and to your own mailbox are being set up one at a time, and some connect flows cannot finish yet. PULSE is an Android app today; an iOS app is planned. It runs on Runink&rsquo;s machines, and the same app opens in a web browser at <a className="td-mail" href="https://pulse.runink.org/console/">pulse.runink.org/console</a>, with Google or username and password sign-in.</p>
+            <p className="td-small">Social accounts · reporting accounts · your mailbox</p>
           </section>
 
           <section className="td-section td-reveal td-trial" aria-labelledby="pl-try-h">
@@ -185,7 +185,7 @@ export function PulseLanding() {
             <p className="td-lead">Runink approves each account: there is no open sign-up. Ask for access from <a className="td-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. For {TRIAL_DAYS} days you get the same workspace as everyone else; after {TRIAL_DAYS} days it becomes read-only until you choose a plan. Nothing is deleted.</p>
             <ol className="pl-steps"><li><span className="td-n">1</span>Ask</li><li><span className="td-n">2</span>Run your first check-up</li><li><span className="td-n">3</span>Decide in your own time</li></ol>
             <div className="td-actions"><Trial /><GooglePlayBadge href={PULSE_PLAY_URL} product="PULSE" /></div>
-            <p className="td-small">PULSE is an Android app and is coming to Google Play shortly. Until the listing is live, Runink installs it for approved organisations.</p>
+            <p className="td-small">PULSE is an Android app. The signed build is not out yet and it is not on Google Play yet. Until it is, the web console above runs the same app.</p>
           </section>
 
           <section className="td-section td-close td-reveal" aria-labelledby="pl-close-h">

@@ -157,7 +157,7 @@ author: "Runink"
         {"label": "TARIFA DE PUESTA EN MARCHA", "value": "Del 1% al 3% de un pedido aprobado y confirmado, nunca más de $150 por pedido."}
       ],
       "features": [
-        "EJECUTORES EN SU PROPIO PROYECTO DE GOOGLE CLOUD, O EN SU CUENTA DE DATABRICKS O SNOWFLAKE",
+        "EJECUTORES EN SU PROPIA CUENTA DE NUBE O DE ALMACÉN DE DATOS",
         "UNIDADES DE CÓMPUTO ILIMITADAS",
         "SU NUBE LE FACTURA EL CÓMPUTO DIRECTAMENTE",
         "SU PROPIA DIRECCIÓN WEB"

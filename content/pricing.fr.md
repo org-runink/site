@@ -157,7 +157,7 @@ author: "Runink"
         {"label": "FRAIS DE MISE EN SERVICE", "value": "De 1 % à 3 % d'une commande approuvée et confirmée, jamais plus de 150 $ par commande."}
       ],
       "features": [
-        "DES EXÉCUTEURS DANS VOTRE PROPRE PROJET GOOGLE CLOUD, OU VOTRE COMPTE DATABRICKS OU SNOWFLAKE",
+        "DES EXÉCUTEURS DANS VOTRE PROPRE COMPTE CLOUD OU ENTREPÔT DE DONNÉES",
         "UNITÉS DE CALCUL ILLIMITÉES",
         "VOTRE CLOUD VOUS FACTURE LE CALCUL DIRECTEMENT",
         "VOTRE PROPRE ADRESSE WEB"

@@ -4,7 +4,7 @@ export const pricingNote = "Prices in US dollars, per seat per month. One user i
 
 export const offers = [
   { name: "In your cloud", price: "$75", unit: "per seat / month, yearly", monthly: "$86 month to month",
-    summary: "Runs in your own Google Cloud, Databricks or Snowflake account. Compute stays on your cloud bill and your data never reaches Runink machines." },
+    summary: "Runs in your own cloud or data-warehouse account. Compute stays on your cloud bill and your data never reaches Runink machines." },
   { name: "Managed by Runink", price: "$90", unit: "per seat / month, yearly", monthly: "$104 month to month",
     summary: "Nothing to deploy: sign up and connect your sources. Your data is processed on Runink machines, and we tell you so at signing." },
   { name: "On your premises", price: "$110", unit: "per seat / month, yearly", monthly: "Yearly only",
@@ -23,7 +23,7 @@ export const included = [
 ];
 
 export const extras = [
-  { title: "Free trial", price: "Free for 14 days", body: "Up to 3 read-only data sources (Databricks, Snowflake, Google Cloud Storage, PostgreSQL or MySQL), with a bounded free audit. After day 14 it stays read-only, with no data loss." },
+  { title: "Free trial", price: "Free for 14 days", body: "Up to 3 read-only data sources (data warehouses, cloud storage, PostgreSQL or MySQL), with a bounded free audit. After day 14 it stays read-only, with no data loss." },
   { title: "Success fee", price: "20% of funds recovered", body: "On claims and short-pays FACE recovers for you. Billed only once the refund is secured. $10,000 recovered pays $2,000." },
   { title: "Leased server (air-gapped)", price: "$749 or $599 / month", body: "GX10 or EVO-X3 server, 36-month lease. Runink owns and replaces the machine; you provide power, space and network." },
   { title: "Help getting started", price: "Discussed on a call", body: "Help with the first set-up (mapping what you run today, deciding what to connect first, onboarding your team) is shaped around your business, so it is not priced on this page. Book a call and we talk it through." },
