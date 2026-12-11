@@ -2012,6 +2012,17 @@ html:has(.libraries-page) { scroll-behavior: auto; }
 .runi-flow li.is-far { border-style: dashed; color: var(--muted-foreground); }
 .runi-flow li.is-runi { border-color: var(--sun); color: var(--sun); box-shadow: 0 0 18px -4px color-mix(in oklab, var(--sun) 60%, transparent); }
 .runi-flow i { width: 1.4rem; height: 2px; background: linear-gradient(90deg, var(--border), var(--cyan)); }
+.barn-intro { display: flex; align-items: flex-start; gap: clamp(1.25rem, 4vw, 2.5rem); }
+.barn-intro > div { min-width: 0; }
+.barn-logo { flex: none; width: clamp(5rem, 14vw, 9rem); height: auto; filter: drop-shadow(0 .5rem 1.25rem color-mix(in oklab, var(--sun) 30%, transparent)); }
+.barn-acronym { max-width: 52rem; margin: 1rem 0 0; color: var(--muted-foreground); font-size: .95rem; }
+.barn-acronym strong { color: var(--ink); }
+.barn-crates { padding-top: 0; }
+@media (max-width: 559px) { .barn-intro { flex-direction: column; } .barn-logo { width: 5.5rem; } }
+.home-product-tabs small.home-expansion { font-size: .78rem; line-height: 1.3; }
+.home-product-expansion { margin: -.25rem 0 1rem; color: var(--muted-foreground); font-size: .95rem; }
+.home-product-expansion strong { color: var(--ink); }
+.popup-expansion { margin: -.1rem 0 .35rem; color: var(--muted-foreground); font-size: .78rem; line-height: 1.35; }
 .runi-path p { margin: .9rem 0 0; color: var(--muted-foreground); font-size: .92rem; }
 @media (min-width: 900px) { .runi-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .library-enhance { transition: none; } .library-enhance:hover { transform: none; } }
