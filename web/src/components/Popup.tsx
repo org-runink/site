@@ -99,6 +99,7 @@ export function Popup({
         {product.status}
       </p>
       <h3 className="popup-name">{product.name}</h3>
+      {product.expansion ? <p className="popup-expansion">{product.expansion}</p> : null}
       <p className="popup-role">{product.role}</p>
       <p className="popup-desc">{product.description}</p>
       {product.cta ? (

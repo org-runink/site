@@ -10,6 +10,8 @@ export type Product = {
   id: ProductId;
   name: string;
   role: string;
+  /** What the letters stand for, only where our own material spells it out. */
+  expansion?: string;
   status: ProductStatus;
   description: string;
   cta: string | null;
@@ -25,9 +27,10 @@ export const products: readonly Product[] = [
     id: "face",
     name: "FACE",
     role: "Logistics intelligence",
+    expansion: "Fulfilment Autonomous Claims Engine",
     status: "Available",
     description:
-      "Sovereign logistics intelligence. It analyses supply-chain and field flows, and proposes actions to management and users.",
+      "Finds what you are owed and what went wrong in your shipments, and drafts the next step for one named person to approve. It reads the invoices, orders, carrier records and claim files you already keep.",
     cta: "Explore Face",
     x: 38.85,
     y: 52.6,
@@ -37,9 +40,10 @@ export const products: readonly Product[] = [
     id: "tide",
     name: "TIDDE",
     role: "The brain of Runink",
+    expansion: "Trusted Intelligence for Developer & Data Experience",
     status: "Available",
     description:
-      "Runink's brain: governance, infrastructure and decision arbitration. Includes FORGE, the studio that turns an approved chat into web apps and pipelines.",
+      "Takes the repeat questions off your engineering, platform and data teams, and puts the evidence in front of a named approver. Covers governance, infrastructure and decision arbitration, and includes FORGE, the studio that turns an approved chat into web apps and pipelines.",
     cta: "Explore TIDDE",
     x: 88,
     y: 44.5,
@@ -49,9 +53,10 @@ export const products: readonly Product[] = [
     id: "pulse",
     name: "PULSE",
     role: "Marketing engine",
+    expansion: "Prescriptive Unified Lead & Social Engine",
     status: "Internal",
     description:
-      "A centralised management engine for marketing campaigns, on a sovereign model.",
+      "Helps your team answer leads first: it finds the companies worth calling and drafts the reply, the campaign and the follow-up. A centralised engine for marketing campaigns, on a sovereign model; your team decides what goes out.",
     cta: "Explore Pulse",
     x: 79.2,
     y: 66.7,
@@ -63,7 +68,7 @@ export const products: readonly Product[] = [
     role: "Arch Linux operating system",
     status: "Open source",
     description:
-      "Runink's Arch Linux distribution for data and AI workstations, available through its installer.",
+      "A desktop operating system you start from a USB stick, built for data and AI work. It is Runink's Arch Linux distribution, available through its installer.",
     cta: "Install RIVER",
     x: 54,
     y: 38,
@@ -74,7 +79,7 @@ export const products: readonly Product[] = [
     name: "RUNI",
     role: "Go packages for data and AI",
     status: "Open source",
-    description: "Small Go packages for data and AI work, with zero dependencies.",
+    description: "Small building blocks that put data and AI work inside your own software. They are Go packages with zero dependencies.",
     cta: "View the packages",
     x: 60,
     y: 34,

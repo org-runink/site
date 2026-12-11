@@ -7,6 +7,7 @@ import { LibraryAtelier } from "@/components/libraries/LibraryAtelier";
 import { LibrariesChatbot } from "@/components/libraries/LibrariesChatbot";
 import riverLogo from "@/assets/runink-logo-river_runi.png.asset.json";
 import runiLogo from "@/assets/runink-runi-logo.png.asset.json";
+import barnLogo from "@/assets/runink-barn-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/libraries")({
@@ -25,6 +26,19 @@ export const Route = createFileRoute("/libraries")({
   }),
   component: Libraries,
 });
+
+type FlowPath = { label: string; steps: readonly { text: string; kind?: "far" | "hero" }[]; note: string; highlight?: boolean };
+
+/** The Without / With pair shown under "Where it fits": small flow chips and one plain sentence each. */
+function FlowPaths({ paths }: { paths: readonly FlowPath[] }) {
+  return <div className="runi-paths">
+    {paths.map((path) => <div className={`runi-path${path.highlight ? " runi-path-after" : ""}`} key={path.label}>
+      <span className="runi-path-label">{path.label}</span>
+      <ol className="runi-flow" aria-label={path.steps.map((st) => st.text).join(", then ")}>{path.steps.map((st, i) => <Fragment key={st.text}>{i > 0 && <i aria-hidden="true" />}<li className={st.kind === "far" ? "is-far" : st.kind === "hero" ? "is-runi" : undefined}>{st.text}</li></Fragment>)}</ol>
+      <p>{path.note}</p>
+    </div>)}
+  </div>;
+}
 
 function Libraries() {
   // Direct access with #river / #runi: re-anchor once fonts settle so the section's decor starts at the top.
@@ -94,13 +108,7 @@ function Libraries() {
             <p className="eyebrow">Where it fits</p>
             <h3 id={`${l.id}-enhances`}>{l.enhances.heading}</h3>
             <p className="sub-lead">{l.enhances.lead}</p>
-            {l.enhances.paths && <div className="runi-paths">
-              {l.enhances.paths.map((path) => <div className={`runi-path${path.highlight ? " runi-path-after" : ""}`} key={path.label}>
-                <span className="runi-path-label">{path.label}</span>
-                <ol className="runi-flow" aria-label={path.steps.map((st) => st.text).join(", then ")}>{path.steps.map((st, i) => <Fragment key={st.text}>{i > 0 && <i aria-hidden="true" />}<li className={st.kind === "far" ? "is-far" : st.kind === "hero" ? "is-runi" : undefined}>{st.text}</li></Fragment>)}</ol>
-                <p>{path.note}</p>
-              </div>)}
-            </div>}
+            {l.enhances.paths && <FlowPaths paths={l.enhances.paths} />}
             <div className="library-enhance-grid">
               {l.enhances.items.map((item) => <article className="library-enhance" key={item.title}>
                 <span className="library-enhance-tag">{item.tag}</span>
@@ -113,9 +121,28 @@ function Libraries() {
         </Fragment>
       ))}
       <section className="sub-section library-enhances" id="barn" aria-labelledby="barn-h">
+        <div className="barn-intro">
+          <img className="barn-logo" src={barnLogo.url} alt="Runink BARN logo" width={305} height={512} />
+          <div>
+            <p className="eyebrow">Where it fits</p>
+            <h3 id="barn-h" tabIndex={-1}>{barn.fits.heading}</h3>
+            <p className="sub-lead">{barn.fits.lead}</p>
+            <p className="barn-acronym"><strong>{barn.name}</strong> stands for {barn.acronym}.</p>
+          </div>
+        </div>
+        <FlowPaths paths={barn.fits.paths} />
+        <div className="library-enhance-grid">
+          {barn.fits.items.map((item) => <article className="library-enhance" key={item.title}>
+            <span className="library-enhance-tag">{item.tag}</span>
+            <h4>{item.title}</h4>
+            <p>{item.body}</p>
+          </article>)}
+        </div>
+      </section>
+      <section className="sub-section library-enhances barn-crates" aria-labelledby="barn-crates-h">
         <p className="eyebrow">Open Rust crates</p>
-        <h3 id="barn-h" tabIndex={-1}>{barn.name}</h3>
-        <p className="sub-lead">{barn.name} is the {barn.acronym}. {barn.description}</p>
+        <h3 id="barn-crates-h">{barn.cratesHeading}</h3>
+        <p className="sub-lead">{barn.cratesLead}</p>
         <div className="library-enhance-grid">
           {barn.crates.map((c) => <article className="library-enhance" key={c.name}>
             <span className="library-enhance-tag">{c.version} · {barn.license}</span>

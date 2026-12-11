@@ -391,6 +391,23 @@ export const barn = {
     "Open Rust foundations for Runink BARN — append-only, versioned, sealed-at-rest storage, published on crates.io under Apache-2.0.",
   docsUrl: "https://docs.runink.org/barn/",
   license: "Apache-2.0",
+  /** The plain-language "where it fits" block shown above the crates. Facts: docs.runink.org/barn (what is BARN, FAQ and limits). */
+  fits: {
+    heading: "BARN remembers every change your applications make.",
+    lead: "BARN is the place where an application keeps its own data: its settings, its records, its state. Changes are added to the record instead of written over it, and every file is sealed with encryption before it is stored.",
+    paths: [
+      { label: "Without BARN", steps: [{ text: "Application" }, { text: "Its own database to run and secure", kind: "far" }, { text: "Latest value only" }], note: "Each application looks after its own database, and changing a record usually replaces the old one." },
+      { label: "With BARN", highlight: true, steps: [{ text: "Application" }, { text: "BARN tables", kind: "hero" }, { text: "Sealed files on an object server" }], note: "Changes are added, not written over. Older versions stay readable until you choose to clear them." },
+    ],
+    items: [
+      { tag: "History", title: "Go back to how it was.", body: "Every BARN table is versioned. Read it as it stood at an earlier version, until you choose to clear old history." },
+      { tag: "Sealed at rest", title: "Locked before it is stored.", body: "Each object is encrypted before it reaches storage. There is no plain-text mode: without its key, BARN refuses to open." },
+      { tag: "Safe changes", title: "Nothing silently overwritten.", body: "A writer can insist that the record is still the one it read, and the change is refused if someone got there first. Tables kept in one group are saved together or not at all." },
+      { tag: "One place", title: "One store, not a database per app.", body: "Applications keep their settings, catalogues and state in BARN, so there is one layer to back up and one set of keys to rotate. Look at it with a SQL client, read-only: changes go through the application that owns the data." },
+    ],
+  },
+  cratesHeading: "The open Rust building blocks",
+  cratesLead: "Developers can use the engine's parts directly. These five crates are published on crates.io under Apache-2.0.",
   crates: [
     { name: "runi-barn", version: "0.2.0", description: "Append-only versioned key/value tables on an object store: Avro data files, a JSON commit log, time travel, every object sealed at rest." },
     { name: "runi-seal", version: "0.1.0", description: "AES-256-GCM envelope encryption for data at rest: a random DEK per object, wrapped by a rotating KEK." },
