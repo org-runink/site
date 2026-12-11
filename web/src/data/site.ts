@@ -401,9 +401,9 @@ export const barn = {
     ],
     items: [
       { tag: "History", title: "Go back to how it was.", body: "Every BARN table is versioned. Read it as it stood at an earlier version, until you choose to clear old history." },
-      { tag: "Sealed at rest", title: "Locked before it is stored.", body: "Each object is encrypted before it reaches storage. There is no plain-text mode: without its key, BARN refuses to open." },
-      { tag: "Safe changes", title: "Nothing silently overwritten.", body: "A writer can insist that the record is still the one it read, and the change is refused if someone got there first. Tables kept in one group are saved together or not at all." },
-      { tag: "One place", title: "One store, not a database per app.", body: "Applications keep their settings, catalogues and state in BARN, so there is one layer to back up and one set of keys to rotate. Look at it with a SQL client, read-only: changes go through the application that owns the data." },
+      { tag: "Sealed at rest", title: "Locked before it is stored.", body: "The store only ever holds ciphertext. There is no plain-text mode: without its key, BARN refuses to open." },
+      { tag: "Safe changes", title: "Nothing silently overwritten.", body: "Concurrent writers do not overwrite each other: a writer that loses a race re-reads and retries, and a grouped transaction is refused outright if a table it read has moved on. Tables kept in one group are saved together or not at all." },
+      { tag: "One place", title: "One store, not a database per app.", body: "Applications keep their settings, catalogues and state in BARN, so there is one layer to back up and one set of keys to rotate. Keep the keys with the backup: a copy of the data without them restores nothing. Look at it with a SQL client, read-only: changes go through the application that owns the data." },
     ],
   },
   cratesHeading: "The open Rust building blocks",
