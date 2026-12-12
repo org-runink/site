@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SubPage } from "@/components/SiteChrome";
 import { RuninkLauncher } from "@/components/assistant/RuninkChatbot";
 import { partners, team } from "@/data/site";
+import { PartnerCarousel } from "@/components/PartnerCarousel";
 import daniel from "@/assets/daniel-paes.png.asset.json";
 import wissam from "@/assets/wissam-farag.png.asset.json";
 import meryem from "@/assets/meryem-tenhim.png.asset.json";
@@ -59,13 +60,8 @@ function Team() {
       </section>
       <section className="sub-section">
         <p className="eyebrow">Partners</p>
-        {partners.length > 0 && <div className="sub-grid sub-grid-3">
-          {partners.map((p) => (
-            <div className="cycle-card partner" key={p.name}>
-              <img src={p.logo} alt={`${p.name} logo`} width={167} height={112} loading="lazy" />
-            </div>
-          ))}
-        </div>}
+        <PartnerCarousel partners={partners} />
+        {partners.length > 0 && <p className="partner-note">Google Cloud, Amazon Web Services, Snowflake and Databricks are trademarks of their respective owners.</p>}
         <div className="sub-actions"><Link to="/contact" search={{ intent: "partnership" }} className="sub-btn">Become a partner</Link></div>
       </section>
     </SubPage>

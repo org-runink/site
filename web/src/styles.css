@@ -2480,3 +2480,25 @@ html:has(.libraries-page) { scroll-behavior: auto; }
     max-width: 100vw;
   }
 }
+
+/* Partner logo carousel (team page): a CSS-only marquee. The track holds two copies of the list and
+   moves by half its width, so the loop is seamless. Hover and keyboard focus pause it. */
+.partner-marquee { overflow: hidden; margin-top: 1rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.partner-track { display: flex; width: max-content; animation: partner-scroll 36s linear infinite; }
+.partner-marquee:hover .partner-track, .partner-marquee:focus-within .partner-track { animation-play-state: paused; }
+.partner-set { display: flex; align-items: center; gap: 3rem; margin: 0; padding: 1rem 3rem 1rem 0; list-style: none; flex: none; }
+.partner-logo { flex: none; display: grid; place-items: center; }
+.partner-logo img { height: 40px; width: auto; max-width: none; display: block; border-radius: 4px; }
+.partner-logo-chip { background: #fff; border-radius: 8px; padding: .4rem .75rem; }
+.partner-marquee-static { -webkit-mask-image: none; mask-image: none; }
+.partner-marquee-static .partner-track { animation: none; width: auto; justify-content: center; }
+.partner-marquee-static .partner-set { flex-wrap: wrap; justify-content: center; padding-right: 0; }
+@keyframes partner-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .partner-set { gap: 2rem; padding-right: 2rem; } .partner-logo img { height: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee { -webkit-mask-image: none; mask-image: none; }
+  .partner-track { animation: none; width: auto; justify-content: center; }
+  .partner-set { flex-wrap: wrap; justify-content: center; padding-right: 0; }
+  .partner-set-copy { display: none; }
+}
+.partner-note { margin-top: .75rem; font-size: .8rem; color: var(--muted-foreground); text-align: center; }

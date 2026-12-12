@@ -376,8 +376,18 @@ export const team = [
   },
 ] as const;
 
-/** Only currently approved public partners appear here. */
-export const partners: { name: string; logo: string }[] = [];
+/**
+ * Only owner-approved public partners appear here. These four were confirmed by the owner as
+ * approved partners on 2026-12-11; the list stays owner-approved only. Logos are the companies'
+ * official brand-kit files, unmodified (see public/img/partners). `onLight` places a logo on a
+ * white chip when only a dark-on-light version exists.
+ */
+export const partners: { name: string; logo: string; onLight?: boolean }[] = [
+  { name: "Google Cloud", logo: "/img/partners/gcp.svg" },
+  { name: "Amazon Web Services", logo: "/img/partners/aws.png", onLight: true },
+  { name: "Snowflake", logo: "/img/partners/snowflake.svg" },
+  { name: "Databricks", logo: "/img/partners/databricks.svg" },
+];
 
 /**
  * Runink BARN, as shown in the libraries section. Only the published Rust foundation crates are
