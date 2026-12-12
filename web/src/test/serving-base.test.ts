@@ -2,9 +2,9 @@
 // SPDX-FileCopyrightText: 2026 Runink
 //
 // The site is served either at the root of runink.org or under /site/ (the project address), and
-// the build bakes the base path into every URL. These tests pin the three things that once left the
-// project address blank: the home page being masked by the single-page shell, a favicon written as
-// a root path, and a deploy that chose the base and the CNAME separately.
+// the build bakes the base path into every URL. These tests pin the two things in the source that once left the
+// project address blank: the home page being masked by the single-page shell, and a favicon written as
+// a root path. (The GitHub Pages deploy workflow was removed on 2026-12-10; publishing is owned elsewhere, so nothing here reads it.)
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -23,13 +23,5 @@ describe("serving base", () => {
     const root = read("../routes/__root.tsx");
     expect(root).toContain("${import.meta.env.BASE_URL}favicon.png");
     expect(root).not.toMatch(/href:\s*"\/favicon\.png"/);
-  });
-
-  it("chooses the base path and the CNAME from one step in the deploy workflow", () => {
-    const wf = read("../../../.github/workflows/deploy.yaml");
-    expect(wf).toContain("SITE_BASE: ${{ steps.serve.outputs.base }}");
-    expect(wf).toContain("cname: ${{ steps.serve.outputs.cname }}");
-    expect(wf).not.toMatch(/cname:\s*runink\.org/);
-    expect(wf).toContain("workflow_dispatch:");
   });
 });
