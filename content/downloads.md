@@ -96,8 +96,14 @@ date: "2026-08-11T00:00:00Z"
       <h3 class="text-2xl font-bold text-white mb-3">The developer workstation, open source</h3>
       <p class="text-stone-400 mb-6 flex-1 max-w-3xl">
         Runink River is the free, open-source operating system for data, analytics and AI
-        workstations you own, and the base the server image is built on. Every line of it
-        is public.
+        workstations you own, and the base the server image is built on. No release
+        is published yet. When one is, it comes with a checksum file and a signature, and
+        the <a href="https://docs.runink.org/river/admin-guide/security-verify/" class="underline">admin guide</a>
+        shows how to check both against the release key. Start with the
+        <a href="https://docs.runink.org/river/user-guide/quickstart/" class="underline">quickstart</a>, or read the
+        <a href="https://docs.runink.org/river/user-guide/overview/" class="underline">user guide</a> and the
+        <a href="https://docs.runink.org/river/developer-guide/architecture/" class="underline">developer guide</a>.
+        Apache-2.0 for the open parts, copyright Daniel Paes; river-rs is private.
       </p>
       <a href="/river/"
          class="inline-block self-start text-center px-6 py-3 rounded-lg font-bold uppercase tracking-wide bg-signal-fill hover:bg-signal-fill-hover text-on-fill transition-colors">

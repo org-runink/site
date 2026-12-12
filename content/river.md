@@ -114,7 +114,7 @@ rp:
   cta:
     - { text: "Get the source", url: "https://github.com/org-runink/river", style: "primary" }
     - { text: "Read the documentation", url: "https://docs.runink.org/river/", style: "ghost" }
-  fine: "MIT userspace · GPL-2.0-only kernel · CDDL-1.0 ZFS · CC-BY-4.0 artwork"
+  fine: "Apache-2.0 for the open parts, copyright Daniel Paes; river-rs is private · GPL-2.0-only kernel · CDDL-1.0 ZFS · CC-BY-4.0 artwork"
   shots:
     - { src: "/images/products/river/installer-welcome.jpg", w: 1280, h: 800, bar: "Install Runink River", alt: "The graphical installer's welcome screen: choose English, Spanish, French or Portuguese and a keyboard layout, then Next." }
   mission: "You shouldn't have to trust an operating system you can't look inside. *So we opened ours.*"
@@ -156,6 +156,11 @@ rp:
   papers:
     heading: "See it for yourself"
     items:
+      - { url: "https://docs.runink.org/river/user-guide/releases/", title: "ISO download", note: "No release published yet. When one is, it comes with a checksum file and a signature; the docs show how to check both before you write it to a stick.", cta: "How releases work" }
+      - { url: "https://docs.runink.org/river/user-guide/quickstart/", title: "Quickstart", note: "From download to a first boot.", cta: "Open the quickstart" }
+      - { url: "https://docs.runink.org/river/user-guide/overview/", title: "User guide", note: "Installing and using Runink River day to day.", cta: "Open the user guide" }
+      - { url: "https://docs.runink.org/river/admin-guide/security-verify/", title: "Admin guide: verify a download", note: "Checksum, signature and the release key. The same guide covers configuration and troubleshooting.", cta: "Open the admin guide" }
+      - { url: "https://docs.runink.org/river/developer-guide/architecture/", title: "Developer guide", note: "Architecture, building and contributing.", cta: "Open the developer guide" }
       - { url: "https://docs.runink.org/river/", title: "Runink River documentation", note: "Install, features, the sandbox, the firewall and the release process.", cta: "Open the docs" }
       - { url: "https://github.com/org-runink/river", title: "Source on GitHub", note: "The distribution, the installer, install.sh and the KEYS file.", cta: "Open the repository" }
       - { url: "/river/kernel/", title: "linux-runink, the kernel", note: "How it differs from linux-zen, and how to install it on Arch Linux from the AUR.", cta: "Read about the kernel" }
