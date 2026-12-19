@@ -98,8 +98,9 @@ describes everything PULSE stores.
 
 ## Luna (`org.runink.luna`)
 
-Luna has no delete button in the app today. Deletion is done by an operator on
-request.
+If your Luna profile page shows **Erase my data**, use it: it asks Runink's
+storage to erase what Luna keeps for your account, after you type the phrase
+shown. If the entry is not there, deletion is done by an operator on request.
 
 **To ask for deletion:** email **contact@runink.org** from the Google account you
 sign in to Luna with, with the subject "Delete my Luna account". We answer
