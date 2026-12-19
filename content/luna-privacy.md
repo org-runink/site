@@ -194,7 +194,7 @@ Signing out deletes the session record.
   app's permissions, as built, are: internet access, network state,
   microphone, keeping the screen awake, precise and approximate location, the
   camera, a Bluetooth headset's microphone, notifications (only if you switch
-  reminders on) and reading from Health Connect the data listed above.
+  reminders on), vibration, starting your reminders again after the phone restarts, Google Play billing (for a paid plan) and reading from Health Connect the data listed above.
 * **No other health data.** Luna's Health Connect access is read-only and covers
   steps, weight, body fat, lean body mass, body water, basal metabolic rate, sleep,
   heart rate and resting heart rate, as listed under "Health Connect, on Android"
@@ -283,8 +283,9 @@ means:
 
 * There is currently **no automatic expiry or deletion**. Data you create is
   kept until it is deleted on request.
-* **Deleting data is a manual operation** performed by the operator when you
-  ask. There is no in-app delete button today.
+* **You can ask for your data to be deleted at any time.** If your profile page shows
+  **Erase my data**, it does the erasing for you. If it does not, the operator deletes the data
+  when you ask. The steps for each case are on [Delete your account](/account-deletion/).
 
 To have your Luna data deleted, or to ask what is stored about you, email
 **contact@runink.org** from the address your Luna account uses. We answer
@@ -368,4 +369,4 @@ that apply there.
 
 * **Email:** contact@runink.org
 
-*Last Updated: November 2026*
+*Last updated: December 2026*
