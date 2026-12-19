@@ -10,13 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountDeletionRouteImport } from './routes/account-deletion'
 import { Route as AppShellRouteImport } from './routes/app-shell'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FacePrivacyRouteImport } from './routes/face-privacy'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as LibrariesRouteImport } from './routes/libraries'
+import { Route as LunaPrivacyRouteImport } from './routes/luna-privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PulsePrivacyRouteImport } from './routes/pulse-privacy'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as TiddePrivacyRouteImport } from './routes/tidde-privacy'
 import { Route as LoreIndexRouteImport } from './routes/lore.index'
 import { Route as LoreSlugRouteImport } from './routes/lore.$slug'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
@@ -24,6 +29,11 @@ import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountDeletionRoute = AccountDeletionRouteImport.update({
+  id: '/account-deletion',
+  path: '/account-deletion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppShellRoute = AppShellRouteImport.update({
@@ -36,6 +46,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FacePrivacyRoute = FacePrivacyRouteImport.update({
+  id: '/face-privacy',
+  path: '/face-privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalRoute = LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
@@ -44,6 +59,11 @@ const LegalRoute = LegalRouteImport.update({
 const LibrariesRoute = LibrariesRouteImport.update({
   id: '/libraries',
   path: '/libraries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LunaPrivacyRoute = LunaPrivacyRouteImport.update({
+  id: '/luna-privacy',
+  path: '/luna-privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -56,9 +76,19 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PulsePrivacyRoute = PulsePrivacyRouteImport.update({
+  id: '/pulse-privacy',
+  path: '/pulse-privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
   path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiddePrivacyRoute = TiddePrivacyRouteImport.update({
+  id: '/tidde-privacy',
+  path: '/tidde-privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoreIndexRoute = LoreIndexRouteImport.update({
@@ -79,26 +109,36 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account-deletion': typeof AccountDeletionRoute
   '/app-shell': typeof AppShellRoute
   '/contact': typeof ContactRoute
+  '/face-privacy': typeof FacePrivacyRoute
   '/legal': typeof LegalRoute
   '/libraries': typeof LibrariesRoute
+  '/luna-privacy': typeof LunaPrivacyRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/pulse-privacy': typeof PulsePrivacyRoute
   '/team': typeof TeamRoute
+  '/tidde-privacy': typeof TiddePrivacyRoute
   '/lore/$slug': typeof LoreSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/lore/': typeof LoreIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account-deletion': typeof AccountDeletionRoute
   '/app-shell': typeof AppShellRoute
   '/contact': typeof ContactRoute
+  '/face-privacy': typeof FacePrivacyRoute
   '/legal': typeof LegalRoute
   '/libraries': typeof LibrariesRoute
+  '/luna-privacy': typeof LunaPrivacyRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/pulse-privacy': typeof PulsePrivacyRoute
   '/team': typeof TeamRoute
+  '/tidde-privacy': typeof TiddePrivacyRoute
   '/lore/$slug': typeof LoreSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/lore': typeof LoreIndexRoute
@@ -106,13 +146,18 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account-deletion': typeof AccountDeletionRoute
   '/app-shell': typeof AppShellRoute
   '/contact': typeof ContactRoute
+  '/face-privacy': typeof FacePrivacyRoute
   '/legal': typeof LegalRoute
   '/libraries': typeof LibrariesRoute
+  '/luna-privacy': typeof LunaPrivacyRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/pulse-privacy': typeof PulsePrivacyRoute
   '/team': typeof TeamRoute
+  '/tidde-privacy': typeof TiddePrivacyRoute
   '/lore/$slug': typeof LoreSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/lore/': typeof LoreIndexRoute
@@ -121,39 +166,54 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account-deletion'
     | '/app-shell'
     | '/contact'
+    | '/face-privacy'
     | '/legal'
     | '/libraries'
+    | '/luna-privacy'
     | '/pricing'
     | '/privacy'
+    | '/pulse-privacy'
     | '/team'
+    | '/tidde-privacy'
     | '/lore/$slug'
     | '/products/$slug'
     | '/lore/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account-deletion'
     | '/app-shell'
     | '/contact'
+    | '/face-privacy'
     | '/legal'
     | '/libraries'
+    | '/luna-privacy'
     | '/pricing'
     | '/privacy'
+    | '/pulse-privacy'
     | '/team'
+    | '/tidde-privacy'
     | '/lore/$slug'
     | '/products/$slug'
     | '/lore'
   id:
     | '__root__'
     | '/'
+    | '/account-deletion'
     | '/app-shell'
     | '/contact'
+    | '/face-privacy'
     | '/legal'
     | '/libraries'
+    | '/luna-privacy'
     | '/pricing'
     | '/privacy'
+    | '/pulse-privacy'
     | '/team'
+    | '/tidde-privacy'
     | '/lore/$slug'
     | '/products/$slug'
     | '/lore/'
@@ -161,13 +221,18 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountDeletionRoute: typeof AccountDeletionRoute
   AppShellRoute: typeof AppShellRoute
   ContactRoute: typeof ContactRoute
+  FacePrivacyRoute: typeof FacePrivacyRoute
   LegalRoute: typeof LegalRoute
   LibrariesRoute: typeof LibrariesRoute
+  LunaPrivacyRoute: typeof LunaPrivacyRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  PulsePrivacyRoute: typeof PulsePrivacyRoute
   TeamRoute: typeof TeamRoute
+  TiddePrivacyRoute: typeof TiddePrivacyRoute
   LoreSlugRoute: typeof LoreSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   LoreIndexRoute: typeof LoreIndexRoute
@@ -180,6 +245,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account-deletion': {
+      id: '/account-deletion'
+      path: '/account-deletion'
+      fullPath: '/account-deletion'
+      preLoaderRoute: typeof AccountDeletionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app-shell': {
@@ -196,6 +268,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/face-privacy': {
+      id: '/face-privacy'
+      path: '/face-privacy'
+      fullPath: '/face-privacy'
+      preLoaderRoute: typeof FacePrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal': {
       id: '/legal'
       path: '/legal'
@@ -208,6 +287,13 @@ declare module '@tanstack/react-router' {
       path: '/libraries'
       fullPath: '/libraries'
       preLoaderRoute: typeof LibrariesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luna-privacy': {
+      id: '/luna-privacy'
+      path: '/luna-privacy'
+      fullPath: '/luna-privacy'
+      preLoaderRoute: typeof LunaPrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -224,11 +310,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pulse-privacy': {
+      id: '/pulse-privacy'
+      path: '/pulse-privacy'
+      fullPath: '/pulse-privacy'
+      preLoaderRoute: typeof PulsePrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/team': {
       id: '/team'
       path: '/team'
       fullPath: '/team'
       preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tidde-privacy': {
+      id: '/tidde-privacy'
+      path: '/tidde-privacy'
+      fullPath: '/tidde-privacy'
+      preLoaderRoute: typeof TiddePrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lore/': {
@@ -257,13 +357,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountDeletionRoute: AccountDeletionRoute,
   AppShellRoute: AppShellRoute,
   ContactRoute: ContactRoute,
+  FacePrivacyRoute: FacePrivacyRoute,
   LegalRoute: LegalRoute,
   LibrariesRoute: LibrariesRoute,
+  LunaPrivacyRoute: LunaPrivacyRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  PulsePrivacyRoute: PulsePrivacyRoute,
   TeamRoute: TeamRoute,
+  TiddePrivacyRoute: TiddePrivacyRoute,
   LoreSlugRoute: LoreSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   LoreIndexRoute: LoreIndexRoute,
