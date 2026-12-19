@@ -51,6 +51,9 @@ function Privacy() {
         <p>Your consent choices are saved in your browser. Your choice is saved for 6 months after you reject and 12 months after you accept. Fonts are loaded from Google Fonts, which receives your browser's request.</p>
         <p><button type="button" className="btn-ghost" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}>Change cookie settings</button></p>
 
+        <h2>Our apps</h2>
+        <p>Each Runink app has its own privacy policy: <Link to="/luna-privacy">Luna</Link>, <Link to="/face-privacy">FACE</Link>, <Link to="/pulse-privacy">PULSE</Link> and <Link to="/tidde-privacy">Runink TIDDE</Link>. To ask for an account to be deleted, see <Link to="/account-deletion">Delete your account</Link>.</p>
+
         <h2>Your rights</h2>
         <p>You can ask to access, correct or delete the data you sent us, or object to its use, by writing to {mail}.</p>
       </section>
