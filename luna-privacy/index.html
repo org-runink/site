@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/img/runink-logo.png"/><link rel="preload" as="image" href="/img/runink-tide-terminal.webp" fetchPriority="high"/><link rel="preload" as="image" href="/img/runink-logo-tide.png"/><link rel="preload" as="image" href="/img/runink-face-dock-sign.webp" fetchPriority="high"/><link rel="stylesheet" href="/assets/styles-CdTzj1wR.css" data-precedence="default"/><title>Luna privacy policy — RUNINK</title><meta name="author" content="Runink"/><meta property="og:site_name" content="Runink"/><meta name="description" content="How the Luna mobile app (org.runink.luna) handles your data."/><meta property="og:title" content="Luna privacy policy — RUNINK"/><meta property="og:description" content="How the Luna mobile app (org.runink.luna) handles your data."/><meta property="og:type" content="website"/><meta property="og:url" content="https://runink.org/luna-privacy"/><meta name="twitter:card" content="summary"/><link rel="modulepreload" href="/assets/index-Crl_M0Wi.js"/><link rel="modulepreload" href="/assets/runink-logo-face.png.asset.json.runink-asset-Db84eqao.js"/><link rel="modulepreload" href="/assets/not-found-i5RsCZif.js"/><link rel="modulepreload" href="/assets/lazyRouteComponent-OZYRtYZH.js"/><link rel="modulepreload" href="/assets/preload-helper-CxgdQsqM.js"/><link rel="modulepreload" href="/assets/lore-C_AHGztK.js"/><link rel="modulepreload" href="/assets/PulseControlRoom-CKgHhdg4.js"/><link rel="modulepreload" href="/assets/SiteChrome-Cp7dFdua.js"/><link rel="modulepreload" href="/assets/lib-B_SlYLWH.js"/><link rel="modulepreload" href="/assets/lib-DyYJFRb_.js"/><link rel="modulepreload" href="/assets/luna-privacy-gAavvvWs.js"/><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/fonts/space-grotesk-latin.woff2"/><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/fonts/manrope-latin.woff2"/><link rel="icon" href="/favicon.png" type="image/png"/><link rel="canonical" href="https://runink.org/luna-privacy"/><script>window.consentAskEverywhere = false;
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  dataLayer.push(arguments);
+}
+var outsideConsentRegions = window.consentAskEverywhere === true ? "denied" : "granted";
+gtag("consent", "default", {
+  analytics_storage: outsideConsentRegions,
+  ad_storage: outsideConsentRegions,
+  ad_user_data: outsideConsentRegions,
+  ad_personalization: outsideConsentRegions,
+});
+gtag("consent", "default", {
+  analytics_storage: "denied",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  wait_for_update: 500,
+  region:
+    "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC".split(
+      ",",
+    ),
+});
+(function () {
+  var signals = {
+    analytics: ["analytics_storage"],
+    advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
+  };
+  for (var purpose in signals) {
+    var choice = null;
+    try {
+      var saved = JSON.parse(localStorage.getItem("cookie_consent_" + purpose) || "null");
+      if (
+        saved &&
+        (saved.choice === "denied" || (saved.choice === "granted" && Date.now() - saved.at < 365 * 86400000))
+      ) {
+        choice = saved.choice;
+      }
+    } catch (e) {}
+    if (navigator.globalPrivacyControl === true) choice = "denied";
+    if (!choice) continue;
+    var update = {};
+    signals[purpose].forEach(function (signal) {
+      update[signal] = choice;
+    });
+    gtag("consent", "update", update);
+  }
+})();
+</script></head><body><div id="site-content"><!--$--><div class="sub-page"><header class="site-header sub-header"><a class="wordmark" aria-label="RUNINK, home" href="/"><img class="brand-mark" src="/img/runink-logo.png" alt="" width="40" height="40"/>RUNINK<span class="accent-dot">.</span></a><nav class="header-nav sub-nav" aria-label="Main navigation"><div class="nav-drop"><button type="button" aria-expanded="false">Products <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><a href="/libraries">Libraries</a><a href="/lore">Lore</a><a href="/team">Team</a><a href="/pricing">Pricing</a></nav><a class="sub-btn" href="/contact">Request a demo <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></header><main><section class="sub-hero"><p class="eyebrow">Legal</p><h1>Luna privacy policy</h1><p class="sub-lead">What the Luna app collects, where it goes and how to have it deleted.</p></section><section class="sub-section legal-text"><p>This policy covers the <strong>Luna</strong> mobile app published by Runink — Android
+application id <code>org.runink.luna</code>, iOS bundle id <code>org.runink.luna</code> — and the
+backend it talks to. It does not cover the rest of the Runink platform; for
+that, see the <a href="/privacy">general privacy policy</a>.</p>
+<p>Luna is a personal assistant: you talk to it, it coaches you on training,
+meals and daily habits, and it remembers your conversations so the coaching
+stays grounded in what you actually did.</p>
+<hr/>
+<h2>Who can use Luna</h2>
+<p>Luna is <strong>not open to the public</strong>. Sign-in is a fixed allowlist of Google
+accounts. If your Google account is not on that list, the sign-in is refused
+and no account is created for you. There is no password, no sign-up form and
+no way to register yourself.</p>
+<p>Access is granted by the operator adding your address to the allowlist. It is
+removed the same way.</p>
+<hr/>
+<h2>What Luna collects</h2>
+<h3>Your account</h3>
+<ul>
+<li><strong>Email address and display name</strong>, from Google Sign-In. We receive these
+when Google confirms your identity; we never see your Google password.</li>
+<li>Your email is the account identifier. It is also written into the session
+token the app holds while you are signed in.</li>
+<li>Your stored data is filed under a one-way hash of your email address rather
+than the address itself, so that your address does not appear in the storage
+paths of your records. Your address itself is kept in one small file that
+maps that hash back to you.</li>
+</ul>
+<h3>What you say to Luna</h3>
+<ul>
+<li><strong>Every chat message you send and every reply Luna gives is stored.</strong> That
+is the point of the feature — Luna&#x27;s memory of your conversations is what
+lets it coach you consistently rather than starting from zero each time.</li>
+<li>Voice messages are transcribed and the <strong>transcript</strong> is stored the same way
+as a typed message. The audio recording itself is not kept.</li>
+<li>Because Luna is a lifestyle assistant, these conversations will often contain
+<strong>health information</strong> — injuries, body weight, what you ate, how a session
+went. Treat everything you say to Luna as stored.</li>
+</ul>
+<h3>Your habits and plans</h3>
+<ul>
+<li>Habit events you log: workouts marked done, meal-plan adherence, step counts,
+step goals, and level-up records.</li>
+<li>Training plans and nutrition plans, including the calorie and macronutrient
+targets derived from them.</li>
+<li>Your body measurements, when you give them, are stored as records in your profile: weight, body fat and the other
+figures a scale or Health Connect reports, tape-measure circumferences (waist, hip, chest, neck, thigh, upper arm)
+and two ratios the server works out from them (waist to height, waist to hip). Each record says where it came from:
+typed by you, read from a photo, or from Health Connect. Nothing is filled in for you, and a ratio is worked out only
+when both figures it needs are there. Your body mass is also used to compute nutrition targets, and it will appear
+inside whatever you typed and inside the plan&#x27;s written rationale.</li>
+</ul>
+<h3>Photos and video</h3>
+<ul>
+<li><strong>Photos you attach</strong> — a meal, a coach&#x27;s program sheet, a movement clip&#x27;s
+still frames — are sent to our servers, read by our own vision model, and
+then discarded. <strong>We do not keep the image.</strong> What we keep is the resulting
+text (for example &quot;Meal analysis: …&quot;), stored as part of your conversation.</li>
+<li><strong>Photos that read a number.</strong> A photo of a nutrition label, of a tape measure held against you, or of the screen of a
+smart scale or a ring&#x27;s app is sent to our servers and read by our own vision model for the numbers printed on it,
+then discarded: <strong>we do not keep the image</strong>. For a tape measure you say which part of the body it is for; Luna never
+decides that from the picture. Nothing from these reads is saved until you have looked at it and confirmed it, and
+a scale or ring screen is read figure by figure, so you can leave out any one. A score a vendor prints (a sleep or
+readiness score, for example) is not read.</li>
+<li><strong>Documents and animals or plants.</strong> A document you attach (for example a PDF of a plan, a resume or a program sheet) is
+turned into page images on your phone, sent to our vision model and used for that reply; a photo of an animal or a
+plant is read the same way. We do not keep these images either.</li>
+<li>Photos are normally resized and re-encoded before upload, which removes
+camera metadata such as GPS tags. If the app cannot decode the file (some
+iPhone HEIC photos), the <strong>original file is uploaded unchanged, including any
+metadata it carries</strong>.</li>
+<li><strong>A custom avatar video you upload is stored</strong> on our servers indefinitely.
+It is served from a link that is not guessable but that does <strong>not</strong> require
+sign-in — anyone who obtains that link could play the video. We are not
+claiming access control on that file that we do not have.</li>
+</ul>
+<h3>Microphone</h3>
+<p>Luna records audio <strong>only while you are holding a voice turn</strong> — you tap the
+microphone, it records, it stops on silence or after 30 seconds. There is no
+background listening and no wake word.</p>
+<h3>Location</h3>
+<p>Luna has one screen that uses location: the <strong>outdoor activity tracker</strong>, for
+walking, running and cycling on a live map. Nothing else in the app reads your
+position.</p>
+<ul>
+<li>Location is read <strong>only while that screen is open and a session is running.</strong>
+Luna does not have — and does not ask for — background location permission,
+so it cannot follow you when the screen is closed or the app is in the
+background.</li>
+<li><strong>Your route never leaves the phone.</strong> The trail drawn on the map is held in
+the screen&#x27;s own memory and is discarded when you leave. When you finish a
+session, the only thing sent to our servers is a single number: the distance
+you covered, in kilometres, recorded as one workout. No coordinates, no
+trail, no start or end point.</li>
+<li>The permission is requested the first time you press start, and you can
+refuse it. Refusing disables the tracker and nothing else.</li>
+</ul>
+<h3>Health Connect, on Android</h3>
+<p>Luna can read some of your health and fitness data from <strong>Health Connect</strong>,
+Android&#x27;s own health data store, so that you never have to type it. This is how
+a step counter, a smart scale or a ring such as a RingConn reaches Luna: the
+device writes into Health Connect, and Luna reads from there. Luna does not
+talk to those devices directly.</p>
+<p>Each group below is asked for separately, through Health Connect&#x27;s own dialog,
+so you can allow steps and refuse the rest. You can withdraw any of it there at
+any time without uninstalling Luna.</p>
+<ul>
+<li><strong>Steps.</strong> Your step total for today and for yesterday, each for your local
+day. Read when you tap, and again when you open Luna once you have allowed it.</li>
+<li><strong>Body measurements.</strong> Weight, body fat, lean body mass, body water and basal
+metabolic rate, from the last 30 days. Read <strong>only when you tap &quot;Sync now&quot;</strong> in
+your profile. They set your nutrition targets from a real body mass instead of
+an estimate.</li>
+<li><strong>Sleep and heart rate.</strong> The last night&#x27;s sleep (the time asleep and in each
+stage, and when you went to bed and woke up), your resting heart rate, and your
+heart rate while you slept. Read when you tap &quot;Sync now&quot; in your profile, and
+again when you open Luna once you have allowed it. Luna keeps the night&#x27;s
+summary (the totals, the bedtime and wake time, the average and lowest heart
+rate while you slept and your resting heart rate), <strong>not</strong> the individual
+heart-rate readings.</li>
+<li>Luna <strong>only reads. It never writes anything into Health Connect.</strong> It does not
+ask for older data than Health Connect gives by default, and it reads nothing in
+the background while the app is closed.</li>
+<li>What Luna reads <strong>is sent to our servers</strong> and stored in your account (steps in
+your habit journal, the rest in your profile), so your streak, your coaching and
+your nutrition targets can use it. This is health data, and we count it as such.
+It is not sold, not shared with anyone, and not placed in the prompts the chat
+model sees. Nutrition targets are worked out by ordinary code, not by the model.</li>
+<li>Withdrawing a permission stops that reading immediately. What was already
+stored stays until you delete your data (see &quot;How long we keep it&quot;).</li>
+<li>On Android 13 and older, Health Connect is a separate app you install
+yourself. If it isn&#x27;t there, Luna tells you so rather than silently showing
+nothing.</li>
+</ul>
+<h3>Food orders and reservations (only when you ask)</h3>
+<p>If you ask Luna to find a restaurant, a table or a food order, Luna sends the words of that one request, such as
+the kind of food and the place you named, to Runink&#x27;s own search service and shows you the results. Luna does not
+use your location, health records or history for this, and it asks you for the place instead of guessing it. Luna
+does not book, order or pay for anything: you open a result and finish on the provider&#x27;s own page, where that
+provider&#x27;s privacy policy applies. These requests are not saved in your conversation history.</p>
+<h3>Service counts</h3>
+<p>To keep Luna&#x27;s assistant safe and working, our servers count how often its assistant runs, whether a
+run finished, was stopped by a safety rule, or failed, and whether its own quality check passed. These
+are plain counts, grouped by hour. They contain none of your messages, replies or notes, no reason for a
+stop, and nothing about your health. They are not tied to your name or account, and they cannot be
+traced back to you. They go to Runink&#x27;s own operations service and are never shared or sold. Because
+they hold nothing that identifies you, there is nothing in them to delete when you ask us to delete
+your account at <a href="mailto:contact@runink.org">contact@runink.org</a>.</p>
+<h3>On your device</h3>
+<p>The app stores on the device: your session token, your email address and
+display name, your speaker on/off preference, your habit check-ins for the day,
+and a few first-week tip flags. These are held in the app&#x27;s ordinary
+preferences store, <strong>not</strong> in the device keystore or an encrypted store.
+Signing out deletes the session record.</p>
+<hr/>
+<h2>What Luna does <strong>not</strong> collect</h2>
+<ul>
+<li><strong>No advertising.</strong> There are no ads, no ad SDK, no advertising identifier.</li>
+<li><strong>No analytics and no crash-reporting SDK.</strong> No Firebase, no Crashlytics, no
+attribution or measurement library of any kind is built into the app. The only usage numbers
+are the anonymous hourly counts of the assistant described under &quot;Service counts&quot; above, kept
+on our own servers.</li>
+<li><strong>No location history.</strong> Luna does read your GPS position, but only on the
+activity-tracking screen and only while a session is running — see
+&quot;Location&quot; above. No coordinates and no route are ever sent to us or stored
+by us; a finished session reaches our servers as a distance in kilometres and
+nothing more. Luna holds no location permission for background use. The
+app&#x27;s permissions, as built, are: internet access, network state,
+microphone, keeping the screen awake, precise and approximate location, the
+camera, a Bluetooth headset&#x27;s microphone, notifications (only if you switch
+reminders on), vibration, starting your reminders again after the phone restarts, Google Play billing (for a paid plan) and reading from Health Connect the data listed above.</li>
+<li><strong>No other health data.</strong> Luna&#x27;s Health Connect access is read-only and covers
+steps, weight, body fat, lean body mass, body water, basal metabolic rate, sleep,
+heart rate and resting heart rate, as listed under &quot;Health Connect, on Android&quot;
+above. It cannot read blood glucose, blood pressure, menstrual data or anything
+else Health Connect holds, and it never writes to Health Connect at all.</li>
+<li><strong>The camera only when you use it.</strong> Scanning a barcode opens the camera on the
+screen; each frame is read on your phone and is never stored or sent. A photo you
+choose to send comes from the camera or the system file picker and is covered
+under &quot;Photos and video&quot;.</li>
+<li><strong>No contacts, no calendar, no SMS, no browsing history, no installed-app
+list, no financial data.</strong></li>
+</ul>
+<hr/>
+<h2>Where your data goes</h2>
+<p><strong>Luna&#x27;s AI runs on our own servers.</strong> The language model, the vision model and
+the speech-to-text model are all software we run on hardware we operate. No
+third-party AI provider receives your conversations, your photos or your voice.
+There is no code path in Luna that calls an external AI API.</p>
+<p>Your stored records — conversations, habit events, plans, avatars — live in our
+own object storage on that same infrastructure.</p>
+<h3>Third parties the app itself contacts</h3>
+<p>These are the only external services the Android app talks to, and none of them
+receive your Luna conversation data:</p>
+<ul>
+<li><strong>Google</strong> — for sign-in. Google verifies who you are and issues the token we
+check. This happens through Google Play services on the device.</li>
+<li><strong>OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>) — map tiles, only on the
+activity-tracking screen, and only while that screen is open. OpenStreetMap
+receives your IP address and the map area being displayed.</li>
+<li><strong>GitHub</strong> (<code>raw.githubusercontent.com</code>) — demonstration images for exercises
+in your training plan. GitHub receives your IP address and which exercise
+image was requested.</li>
+<li><strong>Your device&#x27;s own speech engine.</strong> Luna transcribes your voice on our own
+servers whenever it can. If our transcription service cannot be reached, Luna
+falls back to the phone&#x27;s built-in speech recogniser, and Luna tells you in
+the conversation when it does. Spoken replies on Android are always produced
+by the phone&#x27;s own text-to-speech engine, which means Luna&#x27;s reply text is
+handed to that engine. On most Android phones those engines are Google&#x27;s, and
+what they do with the audio or text is governed by Google&#x27;s terms, not ours.</li>
+</ul>
+<p>We do not sell your data, and we do not share it with anyone for advertising,
+marketing or analytics.</p>
+<hr/>
+<h2>Legal disclosure</h2>
+<p>We may disclose stored data if we are legally required to. We will not
+otherwise hand it to a third party.</p>
+<hr/>
+<h2>Security</h2>
+<ul>
+<li>Traffic between the app and our servers is encrypted with TLS.</li>
+<li>Every request is authenticated. Your records are filed under your account and
+the storage layer refuses to read or write anything when a request arrives
+without an identified account — it fails closed rather than falling back to a
+shared bucket.</li>
+<li>Sessions expire 12 hours after sign-in and the allowlist is re-checked on
+every request, so removing an address takes effect immediately.</li>
+<li>Server logs record that a sign-in happened, and the email address that signed
+in. <strong>Conversation text is not written to logs.</strong> Two narrow exceptions: if
+our prompt-injection scanner flags something in a voice transcript or in the
+model&#x27;s description of a photo, a short excerpt of the flagged text is
+logged.</li>
+<li>Two limits we would rather state than imply otherwise: your session token is
+stored in the app&#x27;s ordinary preferences rather than the device keystore, and
+an uploaded custom avatar video is served from an unauthenticated link (see
+above).</li>
+</ul>
+<p>No system is perfectly secure, and we do not claim Luna is.</p>
+<hr/>
+<h2>How long we keep it</h2>
+<p>Luna&#x27;s storage is <strong>append-only by design</strong> — your journal is a history, and
+correcting a plan writes a new record rather than overwriting the old one. That
+means:</p>
+<ul>
+<li>There is currently <strong>no automatic expiry or deletion</strong>. Data you create is
+kept until it is deleted on request.</li>
+<li><strong>You can ask for your data to be deleted at any time.</strong> If your profile page shows
+<strong>Erase my data</strong>, it does the erasing for you. If it does not, the operator deletes the data
+when you ask. The steps for each case are on <a href="/account-deletion">Delete your account</a>.</li>
+</ul>
+<p>To have your Luna data deleted, or to ask what is stored about you, email
+<strong><a href="mailto:contact@runink.org">contact@runink.org</a></strong> from the address your Luna account uses. We answer
+within 30 days. Deleting your
+data does not require you to lose access to the app; removing your address from
+the allowlist and deleting your data are separate actions and you can request
+either or both.</p>
+<hr/>
+<h2>Your choices</h2>
+<ul>
+<li><strong>Voice</strong> — the microphone is used only when you tap it. Denying the
+microphone permission leaves everything else working; you type instead.</li>
+<li><strong>Spoken replies</strong> — a toggle in the chat bar; off means Luna never speaks.</li>
+<li><strong>Photos</strong> — entirely optional. Luna works without ever being shown one.</li>
+<li><strong>Health Connect data</strong> — optional, and each group (steps, body measurements,
+sleep and heart rate) is allowed or withdrawn separately in Health Connect&#x27;s own
+settings, not in Luna. Withdrawing any of it leaves the rest of the app working;
+for example your streak simply stops counting steps.</li>
+<li><strong>Location</strong> — optional, and only the activity tracker asks. Refusing it
+disables that one screen and nothing else.</li>
+<li><strong>Custom avatar video</strong> — optional; the built-in animated forms need no
+upload.</li>
+<li><strong>Signing out</strong> removes the session and your email from the device.</li>
+<li><strong>Access, correction, export and deletion</strong> — email
+<a href="mailto:contact@runink.org">contact@runink.org</a>.</li>
+</ul>
+<hr/>
+<h2>Children</h2>
+<p>Luna is not directed at children and is not available to them: access requires
+being on an operator-managed allowlist. We do not knowingly collect data from
+children.</p>
+<hr/>
+<h2>The web version</h2>
+<p><code>luna.runink.org</code> is a <strong>development build</strong>, not a product we distribute. It
+has two behaviours the mobile app does not: an optional local-weather backdrop
+that sends your coordinates, rounded to about one kilometre, to Open-Meteo; and
+an optional <strong>Google Fit</strong> connection that reads your daily step count. Both
+are off until you switch them on, and neither exists in the Android or iOS app.</p>
+<p>To be precise about the second one, because the difference matters: the Android
+app also reads your health data, but through <strong>Health Connect on the device</strong> (see
+&quot;Health Connect, on Android&quot; above), not through Google Fit. Google Fit is a Google
+cloud service the browser talks to; Health Connect is a store on your own
+phone. The web build is the only place Google Fit is used.</p>
+<hr/>
+<h2>Changes</h2>
+<p>We will update this page when Luna&#x27;s behaviour changes, and update the date
+below. Material changes will be reflected in the app store listing&#x27;s data
+disclosure at the same time.</p>
+<hr/>
+<h2>Your rights and complaints</h2>
+<p>Runink is published by <strong>Technologies Runink Inc.</strong>, Montréal, Québec, Canada.</p>
+<p>You can ask us to show you the personal information we hold about you, to
+correct it, to delete it, or to give you a copy. For privacy requests, email <strong><a href="mailto:contact@runink.org">contact@runink.org</a></strong>.
+We read that mailbox, and we answer within 30 days.</p>
+<p>If you are not satisfied with our answer, you can complain to the
+<strong>Commission d&#x27;accès à l&#x27;information du Québec</strong> or to the <strong>Office of the
+Privacy Commissioner of Canada</strong>.</p>
+<p>This policy is governed by the laws of Québec and the federal laws of Canada
+that apply there.</p>
+<hr/>
+<h2>Contact</h2>
+<ul>
+<li><strong>Email:</strong> <a href="mailto:contact@runink.org">contact@runink.org</a></li>
+</ul>
+<p><em>Last updated: December 2026</em></p></section></main><footer class="sub-footer"><div><a class="wordmark" aria-label="RUNINK, home" href="/"><img class="brand-mark" src="/img/runink-logo.png" alt="" width="40" height="40"/>RUNINK<span class="accent-dot">.</span></a><p class="footer-note">Contact: <a href="mailto:contact@runink.org">contact@runink.org</a></p></div><nav aria-label="Footer" class="sub-footer-links"><a href="/">Home</a><a href="/products/face">Runink FACE</a><a href="/products/tide">Runink TIDDE</a><a href="/products/pulse">Runink PULSE</a><a href="/libraries">Libraries</a><a href="/lore">Lore</a><a href="/team">Team</a><a href="/pricing">Pricing</a><a href="/contact">Contact</a><a href="https://github.com/org-runink" target="_blank" rel="noreferrer">GitHub</a><a href="/privacy">Privacy</a><a href="/legal">Legal</a></nav><span class="footer-note">© 2026 RUNINK</span></footer></div><script>(function(a,f){let l;try{l=JSON.parse(sessionStorage.getItem(a)||"{}")}catch{return}const n=l?.[f||history.state?.__TSR_key];let c=!1;for(const t in n){const e=n[t],o=e?.scrollX,s=e?.scrollY;if(Number.isFinite(o)&&Number.isFinite(s)){if(t==="window")scrollTo(o,s),c=!0;else if(t)try{const r=document.querySelector(t);r&&(r.scrollLeft=o,r.scrollTop=s)}catch{}}}if(c)return;const i=location.hash.slice(1);if(i){const t=history.state?.__hashScrollIntoViewOptions??!0;if(t){const e=document.getElementById(i);e&&e.scrollIntoView(t)}return}scrollTo(0,0)})("tsr-scroll-restoration-v1_3");document.currentScript.remove()</script><!--/$--><div class="scene-entry scene-entry-idle" hidden="" aria-hidden="true" data-testid="scene-entry"><div class="scene-entry-snapshot"></div><div class="scene-entry-close"></div></div><div class="tide-entry" hidden="" aria-hidden="true" data-testid="tide-entry"><div class="tide-entry-snapshot"></div><div class="tide-entry-close"><div class="tide-terminal" aria-hidden="true"><div class="tide-frame"><img class="tide-terminal-image" src="/img/runink-tide-terminal.webp" alt="" fetchPriority="high" decoding="sync"/><svg class="tide-terminal-svg" viewBox="0 0 1672 941"><defs><linearGradient id="tide-box-light" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="oklch(0.15 0.03 230)" stop-opacity=".28"></stop><stop offset=".55" stop-color="oklch(0.8 0.12 60)" stop-opacity=".06"></stop><stop offset="1" stop-color="oklch(0.85 0.13 65)" stop-opacity=".22"></stop></linearGradient></defs><polygon class="tide-slot" points="1025,702 1325,702 1347,750 1003,750"></polygon><g class="tide-hoist"><g class="tide-load"><ellipse class="tide-contact" cx="1175" cy="728" rx="137.5" ry="10"></ellipse><g class="tide-box"><rect x="1050" y="612" width="250" height="112" rx="3" class="tide-box-face"></rect><image href="/img/runink-logo-tide.png" x="1083" y="626" width="84" height="84" class="tide-box-logo" preserveAspectRatio="xMidYMid meet"></image><text x="1177" y="682" class="tide-box-text">TIDDE</text><path d="M1064 620v96" class="tide-box-rib"></path><path d="M1086 620v96" class="tide-box-rib"></path><path d="M1108 620v96" class="tide-box-rib"></path><path d="M1130 620v96" class="tide-box-rib"></path><path d="M1152 620v96" class="tide-box-rib"></path><path d="M1174 620v96" class="tide-box-rib"></path><path d="M1196 620v96" class="tide-box-rib"></path><path d="M1218 620v96" class="tide-box-rib"></path><path d="M1240 620v96" class="tide-box-rib"></path><path d="M1262 620v96" class="tide-box-rib"></path><path d="M1284 620v96" class="tide-box-rib"></path><rect x="1050" y="612" width="250" height="112" class="tide-box-light"></rect><rect x="1050" y="612" width="250" height="9" class="tide-box-rail"></rect><rect x="1050" y="715" width="250" height="9" class="tide-box-rail"></rect></g></g><g class="tide-cables"><rect class="tide-cable" x="1123" y="196" width="3" height="1"></rect><rect class="tide-cable" x="1224" y="196" width="3" height="1"></rect></g><g class="tide-rig"><g class="tide-spreader"><rect x="1044" y="596" width="262" height="16" rx="2" class="tide-spreader-bar"></rect><rect x="1046" y="608" width="12" height="10" class="tide-spreader-lock"></rect><rect x="1292" y="608" width="12" height="10" class="tide-spreader-lock"></rect></g></g></g><g class="tide-confirm"><circle cx="1175" cy="542" r="20" class="tide-confirm-dot"></circle><path d="M1166 542l6 6 12-13" class="tide-confirm-tick"></path></g><g class="tide-sign"><rect x="1484" y="296" width="178" height="48" rx="2" class="tide-sign-panel"></rect><text x="1542" y="331" class="tide-sign-text">TIDDE</text></g></svg><img class="tide-sign-logo" src="/img/runink-logo-tide.png" alt="" decoding="sync"/></div><div class="tide-veil"></div></div></div></div><div class="face-entry" hidden="" aria-hidden="true" data-testid="face-entry"><div class="face-entry-snapshot"></div><div class="face-entry-portal"><div class="face-entry-dock"><img class="face-dock-image" src="/img/runink-face-dock-sign.webp" alt="" aria-hidden="true" fetchPriority="high"/></div><div class="face-door-frame"><div class="face-door-rail face-door-rail-top"></div><div class="face-door-leaf face-door-left"></div><div class="face-door-leaf face-door-right"></div><div class="face-door-rail face-door-rail-bottom"></div></div></div></div></div><div class="consent-launch"><button type="button" aria-label="Cookie settings"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cookie" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path><path d="M11 17v.01"></path><path d="M7 14v.01"></path></svg></button><span aria-hidden="true">Cookie settings</span></div><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-Crl_M0Wi.js","/assets/runink-logo-face.png.asset.json.runink-asset-Db84eqao.js","/assets/not-found-i5RsCZif.js","/assets/lazyRouteComponent-OZYRtYZH.js","/assets/preload-helper-CxgdQsqM.js","/assets/lore-C_AHGztK.js","/assets/PulseControlRoom-CKgHhdg4.js","/assets/SiteChrome-Cp7dFdua.js","/assets/lib-B_SlYLWH.js","/assets/lib-DyYJFRb_.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-Crl_M0Wi.js"}}]},"/luna-privacy":$R[8]={preloads:$R[9]=["/assets/luna-privacy-gAavvvWs.js"]}}},matches:$R[10]=[$R[11]={i:"__root__ ",u:1797713697227,s:"success",ssr:!0},$R[12]={i:" luna-privacy luna-privacy",u:1797713697227,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-Crl_M0Wi.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script></body></html>

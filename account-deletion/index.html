@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/img/runink-logo.png"/><link rel="preload" as="image" href="/img/runink-tide-terminal.webp" fetchPriority="high"/><link rel="preload" as="image" href="/img/runink-logo-tide.png"/><link rel="preload" as="image" href="/img/runink-face-dock-sign.webp" fetchPriority="high"/><link rel="stylesheet" href="/assets/styles-CdTzj1wR.css" data-precedence="default"/><title>Delete your account — RUNINK</title><meta name="author" content="Runink"/><meta property="og:site_name" content="Runink"/><meta name="description" content="How to ask Runink to delete your account and the data tied to it, for each Runink app."/><meta property="og:title" content="Delete your account — RUNINK"/><meta property="og:description" content="How to ask Runink to delete your account and the data tied to it, for each Runink app."/><meta property="og:type" content="website"/><meta property="og:url" content="https://runink.org/account-deletion"/><meta name="twitter:card" content="summary"/><link rel="modulepreload" href="/assets/index-Crl_M0Wi.js"/><link rel="modulepreload" href="/assets/runink-logo-face.png.asset.json.runink-asset-Db84eqao.js"/><link rel="modulepreload" href="/assets/not-found-i5RsCZif.js"/><link rel="modulepreload" href="/assets/lazyRouteComponent-OZYRtYZH.js"/><link rel="modulepreload" href="/assets/preload-helper-CxgdQsqM.js"/><link rel="modulepreload" href="/assets/lore-C_AHGztK.js"/><link rel="modulepreload" href="/assets/PulseControlRoom-CKgHhdg4.js"/><link rel="modulepreload" href="/assets/SiteChrome-Cp7dFdua.js"/><link rel="modulepreload" href="/assets/lib-B_SlYLWH.js"/><link rel="modulepreload" href="/assets/lib-DyYJFRb_.js"/><link rel="modulepreload" href="/assets/account-deletion-D2Ok_xFc.js"/><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/fonts/space-grotesk-latin.woff2"/><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/fonts/manrope-latin.woff2"/><link rel="icon" href="/favicon.png" type="image/png"/><link rel="canonical" href="https://runink.org/account-deletion"/><script>window.consentAskEverywhere = false;
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  dataLayer.push(arguments);
+}
+var outsideConsentRegions = window.consentAskEverywhere === true ? "denied" : "granted";
+gtag("consent", "default", {
+  analytics_storage: outsideConsentRegions,
+  ad_storage: outsideConsentRegions,
+  ad_user_data: outsideConsentRegions,
+  ad_personalization: outsideConsentRegions,
+});
+gtag("consent", "default", {
+  analytics_storage: "denied",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  wait_for_update: 500,
+  region:
+    "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC".split(
+      ",",
+    ),
+});
+(function () {
+  var signals = {
+    analytics: ["analytics_storage"],
+    advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
+  };
+  for (var purpose in signals) {
+    var choice = null;
+    try {
+      var saved = JSON.parse(localStorage.getItem("cookie_consent_" + purpose) || "null");
+      if (
+        saved &&
+        (saved.choice === "denied" || (saved.choice === "granted" && Date.now() - saved.at < 365 * 86400000))
+      ) {
+        choice = saved.choice;
+      }
+    } catch (e) {}
+    if (navigator.globalPrivacyControl === true) choice = "denied";
+    if (!choice) continue;
+    var update = {};
+    signals[purpose].forEach(function (signal) {
+      update[signal] = choice;
+    });
+    gtag("consent", "update", update);
+  }
+})();
+</script></head><body><div id="site-content"><!--$--><div class="sub-page"><header class="site-header sub-header"><a class="wordmark" aria-label="RUNINK, home" href="/"><img class="brand-mark" src="/img/runink-logo.png" alt="" width="40" height="40"/>RUNINK<span class="accent-dot">.</span></a><nav class="header-nav sub-nav" aria-label="Main navigation"><div class="nav-drop"><button type="button" aria-expanded="false">Products <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><a href="/libraries">Libraries</a><a href="/lore">Lore</a><a href="/team">Team</a><a href="/pricing">Pricing</a></nav><a class="sub-btn" href="/contact">Request a demo <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></header><main><section class="sub-hero"><p class="eyebrow">Legal</p><h1>Delete your account</h1><p class="sub-lead">How to ask Runink to delete your account and the data tied to it, for each app.</p></section><section class="sub-section legal-text"><p>This page explains how to ask for your account to be deleted in each app
+Runink publishes. Where an app cannot delete an account by itself, deletion is
+done on request.</p>
+<hr/>
+<h2>FACE (<code>org.runink.face</code>)</h2>
+<p>FACE is a business console. Your organisation&#x27;s administrator adds you, and
+can remove you.</p>
+<p><strong>In the app:</strong> Settings → Account → Your data → Delete my account. Type your
+own email address to confirm.</p>
+<p><strong>Deleted:</strong></p>
+<ul>
+<li>your sign-in account: email address, password hash, two-factor secret and
+role;</li>
+<li>every session of yours, on every device, which end at once;</li>
+<li>the follow-up flows you own, with their runs, their chat and the proposals
+made for you;</li>
+<li>the scenarios, items and terms you typed into the scenario builder;</li>
+<li>the mailbox connections you started and did not finish;</li>
+<li>the brief suggestions you dismissed;</li>
+<li>on your device: the cached data and your saved role.</li>
+</ul>
+<p>You are signed out on every device first, then your data is deleted, then the
+account record. Earlier encrypted versions of these records stay in FACE&#x27;s
+storage history until it is compacted and cleaned; nobody can read them
+without FACE&#x27;s key. A personal brief you saved keeps a code derived from your
+account and is not deleted yet.</p>
+<p><strong>What your organisation keeps:</strong> what belongs to your organisation is not
+yours personally and stays: briefs, personas, connections, schedules, the run
+history, the mailbox your organisation connected, the follow-up tasks flows
+created, the audit log and the decision records. You are not named in them
+afterwards: where a retained record names you, it shows a fixed code,
+&quot;former-member-&quot; and ten characters, instead (the same code for the same person
+every time). The decision log is a hash chain and is not rewritten: its stored
+entries keep an anonymous account number that no longer links to any account or
+email address. One audit entry records that the deletion happened (when, which
+classes of data, a hash standing for the account), with no content and no
+address.</p>
+<p><strong>Not reached by the in-app deletion:</strong> an older copy of FACE&#x27;s sign-in table,
+from before FACE moved its storage, is keyed by your email address and is not
+reached by the in-app deletion. An operator removes it on request: write to
+<strong><a href="mailto:contact@runink.org">contact@runink.org</a></strong> from your sign-in address. Also not rewritten: fetch run
+history, archive marks, trend-topic exclusions and uploaded-document manifests
+(they keep the opaque account number, not an email).</p>
+<p><strong>After the deletion:</strong> FACE&#x27;s access list is built from add-users requests
+that FACE itself cannot change, so deleting your account does not remove your
+address from it. If it is still listed, signing in with Google again creates a
+new, empty account; ask your organisation&#x27;s administrator to remove you.</p>
+<p><strong>Without the app:</strong> email <strong><a href="mailto:contact@runink.org">contact@runink.org</a></strong> from your sign-in address
+with the subject &quot;Delete my FACE account&quot;. For a copy of your data first, use
+the subject &quot;Export my FACE data&quot; (there is no in-app export).</p>
+<p>The <a href="/face-privacy">FACE privacy policy</a> describes everything FACE stores.</p>
+<hr/>
+<h2>PULSE (<code>org.runink.pulse</code>)</h2>
+<p>PULSE is a marketing workspace your organisation buys per seat. You sign in
+with Google.</p>
+<p><strong>In the app:</strong> Settings › Delete my account. Type your account&#x27;s email to
+confirm. PULSE signs you out everywhere, then deletes your account and your
+data in PULSE, including the files you own: uploaded logos and brand assets,
+avatar images and voice samples, generated creatives, podcasts, audiobooks and
+videos, and files attached to your audits. Files made for an agency client
+belong to that client and are deleted when the client&#x27;s account is deleted. A
+deployment&#x27;s only admin must make another member an admin first.</p>
+<p><strong>Some copies stay for now:</strong> earlier versions in storage history, and entries
+in append-only logs. To have those erased, email <strong><a href="mailto:contact@runink.org">contact@runink.org</a></strong> from
+the address you sign in with, with the subject &quot;Delete my PULSE account&quot;. If
+you cannot sign in, use the same address.</p>
+<p><strong>Kept:</strong> posts and messages already published stay on the networks they were
+sent to (LinkedIn, Instagram, YouTube, email, WhatsApp, SMS); Runink cannot
+remove them there.</p>
+<p>Deleting your account does not remove your access: signing in with Google again
+creates a new, empty account. The <a href="/pulse-privacy">PULSE privacy policy</a>
+describes everything PULSE stores.</p>
+<hr/>
+<h2>Luna (<code>org.runink.luna</code>)</h2>
+<p>If your Luna profile page shows <strong>Erase my data</strong>, use it: it asks Runink&#x27;s
+storage to erase what Luna keeps for your account, after you type the phrase
+shown. If the entry is not there, deletion is done by an operator on request.</p>
+<p><strong>To ask for deletion:</strong> email <strong><a href="mailto:contact@runink.org">contact@runink.org</a></strong> from the Google account you
+sign in to Luna with, with the subject &quot;Delete my Luna account&quot;. We answer
+within 30 days. Your access to Luna (the allowlist) and your data are separate:
+you can ask for either or both.</p>
+<p>What Luna stores is described in the <a href="/luna-privacy">Luna privacy policy</a>.</p>
+<hr/>
+<h2>TIDDE (<code>org.runink.tide</code>)</h2>
+<p><strong>In the app:</strong> Settings › User › Delete my account: type your e-mail to
+confirm. All your sessions end first, then TIDDE deletes your personas, your
+briefs (including briefs sent to you), your seat, your admin role, and your
+project chats and Ask TIDDE history.</p>
+<p><strong>Some records are kept:</strong> the audit log, the records of a subscription you
+bought, and organisation records that name you as the person who acted. These
+are encrypted at rest. If you bought a subscription that is still active, end
+it in Manage billing first.</p>
+<p>Your organisation&#x27;s access grant stays until your administrator removes it.
+Earlier versions in storage history, and entries in append-only logs, stay
+until they are erased; to have them erased, email <strong><a href="mailto:contact@runink.org">contact@runink.org</a></strong> from
+the address you sign in with.</p>
+<p>The <a href="/tidde-privacy">TIDDE privacy policy</a> describes what TIDDE stores.</p>
+<hr/>
+<p>Questions about any of this: <strong><a href="mailto:contact@runink.org">contact@runink.org</a></strong>.</p></section></main><footer class="sub-footer"><div><a class="wordmark" aria-label="RUNINK, home" href="/"><img class="brand-mark" src="/img/runink-logo.png" alt="" width="40" height="40"/>RUNINK<span class="accent-dot">.</span></a><p class="footer-note">Contact: <a href="mailto:contact@runink.org">contact@runink.org</a></p></div><nav aria-label="Footer" class="sub-footer-links"><a href="/">Home</a><a href="/products/face">Runink FACE</a><a href="/products/tide">Runink TIDDE</a><a href="/products/pulse">Runink PULSE</a><a href="/libraries">Libraries</a><a href="/lore">Lore</a><a href="/team">Team</a><a href="/pricing">Pricing</a><a href="/contact">Contact</a><a href="https://github.com/org-runink" target="_blank" rel="noreferrer">GitHub</a><a href="/privacy">Privacy</a><a href="/legal">Legal</a></nav><span class="footer-note">© 2026 RUNINK</span></footer></div><script>(function(a,f){let l;try{l=JSON.parse(sessionStorage.getItem(a)||"{}")}catch{return}const n=l?.[f||history.state?.__TSR_key];let c=!1;for(const t in n){const e=n[t],o=e?.scrollX,s=e?.scrollY;if(Number.isFinite(o)&&Number.isFinite(s)){if(t==="window")scrollTo(o,s),c=!0;else if(t)try{const r=document.querySelector(t);r&&(r.scrollLeft=o,r.scrollTop=s)}catch{}}}if(c)return;const i=location.hash.slice(1);if(i){const t=history.state?.__hashScrollIntoViewOptions??!0;if(t){const e=document.getElementById(i);e&&e.scrollIntoView(t)}return}scrollTo(0,0)})("tsr-scroll-restoration-v1_3");document.currentScript.remove()</script><!--/$--><div class="scene-entry scene-entry-idle" hidden="" aria-hidden="true" data-testid="scene-entry"><div class="scene-entry-snapshot"></div><div class="scene-entry-close"></div></div><div class="tide-entry" hidden="" aria-hidden="true" data-testid="tide-entry"><div class="tide-entry-snapshot"></div><div class="tide-entry-close"><div class="tide-terminal" aria-hidden="true"><div class="tide-frame"><img class="tide-terminal-image" src="/img/runink-tide-terminal.webp" alt="" fetchPriority="high" decoding="sync"/><svg class="tide-terminal-svg" viewBox="0 0 1672 941"><defs><linearGradient id="tide-box-light" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="oklch(0.15 0.03 230)" stop-opacity=".28"></stop><stop offset=".55" stop-color="oklch(0.8 0.12 60)" stop-opacity=".06"></stop><stop offset="1" stop-color="oklch(0.85 0.13 65)" stop-opacity=".22"></stop></linearGradient></defs><polygon class="tide-slot" points="1025,702 1325,702 1347,750 1003,750"></polygon><g class="tide-hoist"><g class="tide-load"><ellipse class="tide-contact" cx="1175" cy="728" rx="137.5" ry="10"></ellipse><g class="tide-box"><rect x="1050" y="612" width="250" height="112" rx="3" class="tide-box-face"></rect><image href="/img/runink-logo-tide.png" x="1083" y="626" width="84" height="84" class="tide-box-logo" preserveAspectRatio="xMidYMid meet"></image><text x="1177" y="682" class="tide-box-text">TIDDE</text><path d="M1064 620v96" class="tide-box-rib"></path><path d="M1086 620v96" class="tide-box-rib"></path><path d="M1108 620v96" class="tide-box-rib"></path><path d="M1130 620v96" class="tide-box-rib"></path><path d="M1152 620v96" class="tide-box-rib"></path><path d="M1174 620v96" class="tide-box-rib"></path><path d="M1196 620v96" class="tide-box-rib"></path><path d="M1218 620v96" class="tide-box-rib"></path><path d="M1240 620v96" class="tide-box-rib"></path><path d="M1262 620v96" class="tide-box-rib"></path><path d="M1284 620v96" class="tide-box-rib"></path><rect x="1050" y="612" width="250" height="112" class="tide-box-light"></rect><rect x="1050" y="612" width="250" height="9" class="tide-box-rail"></rect><rect x="1050" y="715" width="250" height="9" class="tide-box-rail"></rect></g></g><g class="tide-cables"><rect class="tide-cable" x="1123" y="196" width="3" height="1"></rect><rect class="tide-cable" x="1224" y="196" width="3" height="1"></rect></g><g class="tide-rig"><g class="tide-spreader"><rect x="1044" y="596" width="262" height="16" rx="2" class="tide-spreader-bar"></rect><rect x="1046" y="608" width="12" height="10" class="tide-spreader-lock"></rect><rect x="1292" y="608" width="12" height="10" class="tide-spreader-lock"></rect></g></g></g><g class="tide-confirm"><circle cx="1175" cy="542" r="20" class="tide-confirm-dot"></circle><path d="M1166 542l6 6 12-13" class="tide-confirm-tick"></path></g><g class="tide-sign"><rect x="1484" y="296" width="178" height="48" rx="2" class="tide-sign-panel"></rect><text x="1542" y="331" class="tide-sign-text">TIDDE</text></g></svg><img class="tide-sign-logo" src="/img/runink-logo-tide.png" alt="" decoding="sync"/></div><div class="tide-veil"></div></div></div></div><div class="face-entry" hidden="" aria-hidden="true" data-testid="face-entry"><div class="face-entry-snapshot"></div><div class="face-entry-portal"><div class="face-entry-dock"><img class="face-dock-image" src="/img/runink-face-dock-sign.webp" alt="" aria-hidden="true" fetchPriority="high"/></div><div class="face-door-frame"><div class="face-door-rail face-door-rail-top"></div><div class="face-door-leaf face-door-left"></div><div class="face-door-leaf face-door-right"></div><div class="face-door-rail face-door-rail-bottom"></div></div></div></div></div><div class="consent-launch"><button type="button" aria-label="Cookie settings"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cookie" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path><path d="M11 17v.01"></path><path d="M7 14v.01"></path></svg></button><span aria-hidden="true">Cookie settings</span></div><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-Crl_M0Wi.js","/assets/runink-logo-face.png.asset.json.runink-asset-Db84eqao.js","/assets/not-found-i5RsCZif.js","/assets/lazyRouteComponent-OZYRtYZH.js","/assets/preload-helper-CxgdQsqM.js","/assets/lore-C_AHGztK.js","/assets/PulseControlRoom-CKgHhdg4.js","/assets/SiteChrome-Cp7dFdua.js","/assets/lib-B_SlYLWH.js","/assets/lib-DyYJFRb_.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-Crl_M0Wi.js"}}]},"/account-deletion":$R[8]={preloads:$R[9]=["/assets/account-deletion-D2Ok_xFc.js"]}}},matches:$R[10]=[$R[11]={i:"__root__ ",u:1797713697146,s:"success",ssr:!0},$R[12]={i:" account-deletion account-deletion",u:1797713697146,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-Crl_M0Wi.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script></body></html>
