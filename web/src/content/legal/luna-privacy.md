@@ -83,6 +83,24 @@ removed the same way.
   sign-in — anyone who obtains that link could play the video. We are not
   claiming access control on that file that we do not have.
 
+### Cameras you add (live feeds)
+
+You can add the address of a camera you own — a webcam, a home or pet camera that gives a live picture over the web — and
+Luna shows it in a card while you watch. This is off until you add one.
+
+* **The pictures go from your camera to your phone. Luna's servers never see them.** The app opens the connection itself;
+  it does not pass through us, we do not analyse it, and **nothing is recorded or stored** by the app: each frame is
+  shown and then replaced by the next.
+* **The address is kept on your phone**, in the device keystore, because it can contain a key that lets anyone who has it
+  watch the camera. It is never sent to our servers, never written to a log, and the app shows only the camera's host and
+  path, never the key. Addresses that carry a user name and password are refused. Removing a camera removes its address.
+* **The camera's own host learns your phone's network address** when the app connects, as any website does. We do not
+  control that service or what it keeps; for a camera on your own network, that is your own equipment.
+* Luna only reads live pictures from the address you gave and only while the card is open. Closing the card or the
+  chat ends the connection at once. At most four cameras can be added.
+* A picture on the card is not sent to Luna's assistant unless you attach it yourself, in which case it is covered under
+  "Photos and video" above.
+
 ### Microphone
 
 Luna records audio **only while you are holding a voice turn** — you tap the
@@ -170,7 +188,8 @@ The app stores on the device: your session token, your email address and
 display name, your speaker on/off preference, your habit check-ins for the day,
 and a few first-week tip flags. These are held in the app's ordinary
 preferences store, **not** in the device keystore or an encrypted store.
-Signing out deletes the session record.
+Signing out deletes the session record. The addresses of cameras you add (see "Cameras you add") are the exception:
+they are kept in the device keystore.
 
 ---
 
@@ -195,8 +214,9 @@ Signing out deletes the session record.
   heart rate and resting heart rate, as listed under "Health Connect, on Android"
   above. It cannot read blood glucose, blood pressure, menstrual data or anything
   else Health Connect holds, and it never writes to Health Connect at all.
-* **The camera only when you use it.** Scanning a barcode opens the camera on the
-  screen; each frame is read on your phone and is never stored or sent. A photo you
+* **Camera pictures stay with you.** Scanning a barcode opens the phone's camera on the
+  screen; each frame is read on your phone and is never stored or sent. Live pictures from a camera you add go
+  from that camera to your phone only (see "Cameras you add"). A photo you
   choose to send comes from the camera or the system file picker and is covered
   under "Photos and video".
 * **No contacts, no calendar, no SMS, no browsing history, no installed-app
