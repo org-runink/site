@@ -156,8 +156,48 @@ any time without uninstalling Luna.
 If you ask Luna to find a restaurant, a table or a food order, Luna sends the words of that one request, such as
 the kind of food and the place you named, to Runink's own search service and shows you the results. Luna does not
 use your location, health records or history for this, and it asks you for the place instead of guessing it. Luna
-does not book, order or pay for anything: you open a result and finish on the provider's own page, where that
-provider's privacy policy applies. These requests are not saved in your conversation history.
+does not order or pay for anything. Apart from the phone call described below, which you start yourself, it does not
+book either: you open a result and finish on the provider's own page, where that provider's privacy policy applies.
+These requests are not saved in your conversation history.
+
+### Phone calls Luna places for you
+
+On a paid plan, Luna can phone a restaurant to ask for a table for you. It calls only after you ask, check the
+details on the call card, add your first name and tap **Call now**. Nothing is dialled before that tap.
+
+* **The number.** Luna calls a number taken from the restaurant's own web page by the search above, or a number you
+  type yourself. Premium-rate and other special numbers are refused. Our servers hold the number in memory only: an
+  offer to call lapses after 15 minutes, and the number itself is not saved.
+* **What the restaurant hears.** The call opens with: "This is an automated AI assistant from Runink. I am calling on
+  behalf of [your first name] to ask about a table. This call is not recorded." Luna then asks for a table for the
+  number of people, the day and the time on your card, under your first name. It says nothing else about you: no
+  surname, phone number, email, address, account or health detail. It never agrees to pay, to a deposit or to a
+  cancellation fee. The call is in the language you use Luna in, if that is English, French, Spanish or Portuguese.
+* **The phone line.** The call runs over the phone network through **Twilio**, the telephone carrier we use. Twilio
+  dials the number, checks whether a person or an answering machine picked up, and carries the sound of the call both
+  ways, including your first name as Luna says it. Twilio does not receive your email address, your account or your
+  own phone number, and we do not ask it to record or transcribe the call. Twilio's own records of the calls it
+  carries are governed by Twilio's terms, not ours. If an answering machine picks up, Luna hangs up and leaves no
+  message.
+* **Speech on the call.** Our own speech-to-text service turns what the restaurant says into text, Luna's own language
+  model writes the replies, and our own text-to-speech service speaks them.
+* **No recording, no transcript kept.** The call is not recorded. The text of what was said is held in memory only
+  while the call lasts, then dropped. It is not added to your conversation history. Our logs record how a call ended
+  and counts such as how long it took, never a name, a number or a word of the call.
+* **What you see.** When the call ends, the card shows one short sentence: booked, no table, another time offered, no
+  answer, or why no call was made. If the restaurant offers a time outside what you allowed on the card, Luna does not
+  take it: it tells you, and you decide. This sentence is not saved in your conversation history.
+* **Limits.** Luna calls only between 9:00 and 21:00, restaurant time, and a call lasts at most four minutes. Each
+  account can place at most three calls a day (midnight to midnight UTC), and none once that day's calls add up to
+  15 minutes. Any one number is called at most once every six hours, whoever asks.
+* **"Please don't call again."** If the restaurant asks not to be called again, Luna says it will not and ends the
+  call, and Luna does not call that number again for anyone.
+* **What we keep.** To apply these limits, Luna keeps two small records. With your account: how many calls you placed
+  and how many seconds they lasted, per day; days more than 35 days old are dropped each time this record is updated.
+  For each number called, shared by all accounts and not linked to you: the time of the last call and whether the
+  restaurant asked not to be called again. This record is filed under a one-way hash of the number made with a secret
+  key, never the number itself, and the "do not call" mark does not expire. Nothing else from the call is stored: not
+  your first name, the restaurant, the time you asked for or the result.
 
 ### Service counts
 
