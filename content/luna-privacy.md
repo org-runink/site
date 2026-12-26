@@ -4,9 +4,9 @@ description: "How the Luna mobile app (org.runink.luna) handles your data."
 layout: "simple"
 ---
 
-This policy covers the **Luna** mobile app published by Runink — Android
-application id `org.runink.luna`, iOS bundle id `org.runink.luna` — and the
-backend it talks to. It does not cover the rest of the Runink platform; for
+This policy covers the **Luna** mobile app published by Runink — an Android
+app, application id `org.runink.luna`, sold through Google Play — and the
+backend it talks to. There is no iOS app and no web app. It does not cover the rest of the Runink platform; for
 that, see the [general privacy policy](/privacy).
 
 Luna is a personal assistant: you talk to it, it coaches you on training,
@@ -17,13 +17,13 @@ stays grounded in what you actually did.
 
 ## Who can use Luna
 
-Luna is **not open to the public**. Sign-in is a fixed allowlist of Google
-accounts. If your Google account is not on that list, the sign-in is refused
-and no account is created for you. There is no password, no sign-up form and
-no way to register yourself.
+Luna is installed from **Google Play** and you sign in with your Google account.
+While Luna is in testing, Google Play decides who can install it. There is no
+password and no separate sign-up form.
 
-Access is granted by the operator adding your address to the allowlist. It is
-removed the same way.
+Luna is for people aged **16 or older**. Right after the first sign-in, the app
+asks whether you are 16 or older; if you answer no, Luna stays closed and offers
+only sign-out.
 
 ---
 
@@ -33,12 +33,13 @@ removed the same way.
 
 * **Email address and display name**, from Google Sign-In. We receive these
   when Google confirms your identity; we never see your Google password.
-* Your email is the account identifier. It is also written into the session
-  token the app holds while you are signed in.
-* Your stored data is filed under a one-way hash of your email address rather
-  than the address itself, so that your address does not appear in the storage
-  paths of your records. Your address itself is kept in one small file that
-  maps that hash back to you.
+* Your account is identified by the stable ID Google gives your Google account,
+  not by your email address. Your stored data is filed under a one-way hash of
+  that ID (accounts made before 24 December 2026 keep their earlier one-way hash
+  of the address), so neither appears in the storage paths of your records.
+* Your email address is kept, encrypted, in your account record and with your
+  sign-in session, and the app keeps it with the session in the phone's secure
+  keystore while you are signed in.
 
 ### What you say to Luna
 
@@ -96,9 +97,9 @@ background listening and no wake word.
 
 ### Location
 
-Luna has one screen that uses location: the **outdoor activity tracker**, for
-walking, running and cycling on a live map. Nothing else in the app reads your
-position.
+Luna uses location in two places: the **outdoor activity tracker**, for
+walking, running and cycling on a live map, and the **local weather** behind
+your companion (below).
 
 * Location is read **only while that screen is open and a session is running.**
   Luna does not have — and does not ask for — background location permission,
@@ -112,6 +113,12 @@ position.
 * The permission is requested the first time you press start, and you can
   refuse it. Refusing disables the tracker and nothing else.
 
+**Local weather.** The home screen shows the weather where you are. The app asks
+the phone for a low-accuracy position, rounds it to about one kilometre, and
+sends only that to MET Norway (api.met.no), the Norwegian Meteorological
+Institute, straight from the phone; it never passes through our servers and we
+do not store it. This uses the same location permission: refuse it and the
+weather is simply not shown.
 ### Health Connect, on Android
 
 Luna can read some of your health and fitness data from **Health Connect**,
@@ -226,9 +233,9 @@ Signing out deletes the session record.
   attribution or measurement library of any kind is built into the app. The only usage numbers
   are the anonymous hourly counts of the assistant described under "Service counts" above, kept
   on our own servers.
-* **No location history.** Luna does read your GPS position, but only on the
-  activity-tracking screen and only while a session is running — see
-  "Location" above. No coordinates and no route are ever sent to us or stored
+* **No location history.** Luna reads your position only on the
+  activity-tracking screen while a session is running, and coarsely for the
+  local weather — see "Location" above. No coordinates and no route are ever sent to us or stored
   by us; a finished session reaches our servers as a distance in kilometres and
   nothing more. Luna holds no location permission for background use. The
   app's permissions, as built, are: internet access, network state,
@@ -346,8 +353,8 @@ either or both.
   sleep and heart rate) is allowed or withdrawn separately in Health Connect's own
   settings, not in Luna. Withdrawing any of it leaves the rest of the app working;
   for example your streak simply stops counting steps.
-* **Location** — optional, and only the activity tracker asks. Refusing it
-  disables that one screen and nothing else.
+* **Location** — optional. Refusing it disables the activity tracker and the
+  local weather, and nothing else.
 * **Custom avatar video** — optional; the built-in animated forms need no
   upload.
 * **Signing out** removes the session and your email from the device.
@@ -358,25 +365,9 @@ either or both.
 
 ## Children
 
-Luna is not directed at children and is not available to them: access requires
-being on an operator-managed allowlist. We do not knowingly collect data from
-children.
-
----
-
-## The web version
-
-`luna.runink.org` is a **development build**, not a product we distribute. It
-has two behaviours the mobile app does not: an optional local-weather backdrop
-that sends your coordinates, rounded to about one kilometre, to Open-Meteo; and
-an optional **Google Fit** connection that reads your daily step count. Both
-are off until you switch them on, and neither exists in the Android or iOS app.
-
-To be precise about the second one, because the difference matters: the Android
-app also reads your health data, but through **Health Connect on the device** (see
-"Health Connect, on Android" above), not through Google Fit. Google Fit is a Google
-cloud service the browser talks to; Health Connect is a store on your own
-phone. The web build is the only place Google Fit is used.
+Luna is not directed at children and is not available to them: the app asks
+whether you are 16 or older before anything else and stays closed to anyone who
+answers no. We do not knowingly collect data from children.
 
 ---
 
