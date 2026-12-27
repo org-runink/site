@@ -14,9 +14,9 @@ app endpoint, or anything not backed by a Runink repository (see `CONTENT.md`).
 ## Place in the ecosystem
 
 - **No code dependencies.** No `go.mod` at the root; the root `.go` files are stdlib-only
-  `//go:build ignore` scripts. It imports nothing from core/face/pulse.
+  `//go:build ignore` scripts. It imports nothing from tidde/face/pulse.
 - **Content is sourced from** the product repos: claims must be backed by `../face`,
-  `../pulse`, `../core`, `../river` (verify against their `origin/main`, not a checkout).
+  `../pulse`, `../tidde` (was `core`), `../river` (verify against their `origin/main`, not a checkout).
 - **Product pages here:** `content/products/{tide,tide-pricing,face,pulse}.md`,
   `content/river.md` (Runink River, layout `product`), `content/pricing*.md`,
   `content/downloads.md`, `content/luna-privacy.md`.
@@ -25,7 +25,7 @@ app endpoint, or anything not backed by a Runink repository (see `CONTENT.md`).
   public. The Flutter shared UI is `org-runink/ui`; `packages/runink-ui` here is the
   site's own web token/component package, unrelated.
 - **Local-only siblings used by checks:** `../pitch-decks/` (whitepaper print mirrors, not
-  a repo) and `../pulse/grpc` (`disclosurecheck`). Neither exists in CI.
+  a repo) and `../pulse/grpc` (`disclosurecheck`). Neither exists in CI, and the Go `disclosurecheck` went with PULSE's Go server on 2026-12-25 (no replacement CLI on pulse `main` yet).
 
 ## Map
 
@@ -79,7 +79,7 @@ node scripts/check-orphan-pages.mjs <out>
 ```
 
 Local-only: `./check-whitepaper-mirrors.sh` (after editing `content/blog/whitepapers/`),
-`cd ../pulse/grpc && go run ./internal/openbias/cmd/disclosurecheck FILE...` (CONTENT.md
+`cd ../pulse/grpc && go run ./internal/openbias/cmd/disclosurecheck FILE...` (gone since 2026-12-25, see above; CONTENT.md
 rule 2), `pnpm test` (jest; not run in CI), `go test ./...` in `scripts/mirror`.
 
 Verified here 2026-09-27 (no `node_modules` in the worktree): `go vet` on the three root
