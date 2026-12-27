@@ -1,6 +1,7 @@
 # CLAUDE.md — site (runink.org)
 
-Workspace map and cross-repo rules: `../CLAUDE.md` (the org-runink workspace root). This
+The product repos named below are checked out beside this one under `~/Documents/org-runink/`; the
+workspace file `../CLAUDE.md` holds only the owner's workspace-wide rules (all new code is Rust). This
 file covers this repo only.
 
 ## What this is
