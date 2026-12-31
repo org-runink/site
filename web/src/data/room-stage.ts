@@ -147,14 +147,19 @@ export const ROOM_STAGE: Record<RoomId, RoomStageSpec> = {
       // with a nudge, and nobody saw it move.
       { file: "room-runi-arm", motion: "enter", from: { y: -34 }, at: 300, duration: 980 },
       // The book ends on the table under the dog's paw, which is where the
-      // layer now sits. It travels there from the claw: -30% across and -25%
-      // down of the frame puts its start at the gripper, so the crane carries
-      // it over and sets it down in front of the reader.
+      // layer sits. It travels there from the claw, so the crane is seen to
+      // carry it over and set it down in front of the reader.
       {
         file: "room-runi-book",
         motion: "enter",
-        from: { x: -30, y: -25 },
-        at: 1060,
+        // -26% across and -26% down is where the book sits in the gripper of the
+        // claw. It is measured on the RENDERED page by moving the layer, not
+        // off the ART, because the layer is object-cover: the percentage is of the
+        // element box and the art is scaled and cropped inside it.
+        from: { x: -26, y: -26 },
+        // The arm lands at 1280. Starting the book before that put it beside a
+        // claw that was still coming down, so it read as appearing from nowhere.
+        at: 1280,
         duration: 760,
       },
     ],
