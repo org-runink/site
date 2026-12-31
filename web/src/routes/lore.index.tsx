@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowUpRight, BookOpen, FileText, PlaySquare } from "lucide-react";
+import { ArrowUpRight, BookOpen, Download, FileText, ImageDown, PlaySquare } from "lucide-react";
 import { SubPage } from "@/components/SiteChrome";
 import { formatLoreDate, loreListQuery } from "@/lib/lore";
+import { WALLPAPERS, readableSize } from "@/data/wallpapers";
 
 export const Route = createFileRoute("/lore/")({
   staticData: { sitemap: true },
@@ -237,6 +238,69 @@ function Lore() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Wallpapers */}
+      <section
+        className="py-12 sm:py-16 px-4 sm:px-6 border-b border-hair"
+        aria-labelledby="lore-wallpapers"
+      >
+        <div className="max-w-[1360px] mx-auto">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="w-10 h-10 rounded-xl bg-olive/65 border border-olive-bright/25 flex items-center justify-center text-ink">
+              <ImageDown size={20} aria-hidden="true" />
+            </span>
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-olive-bright">
+                For your desk
+              </p>
+              <h2
+                id="lore-wallpapers"
+                className="font-display font-bold text-2xl sm:text-3xl text-ink"
+              >
+                Wallpapers
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {WALLPAPERS.map((w) => (
+              <figure
+                key={w.id}
+                className="rounded-2xl bg-surface border border-hair overflow-hidden flex flex-col"
+              >
+                <img
+                  src={w.preview.url}
+                  alt={w.title}
+                  width={960}
+                  height={544}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block border-b border-hair"
+                />
+                <figcaption className="p-5 flex flex-col gap-3 flex-1">
+                  <div>
+                    <h3 className="font-display font-bold text-lg text-ink">{w.title}</h3>
+                    <p className="mt-1.5 text-sm text-ink-muted leading-relaxed">{w.blurb}</p>
+                  </div>
+                  <div className="mt-auto flex items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] text-ink-muted">
+                      {w.width} × {w.height} · JPEG · {readableSize(w.file.size)}
+                    </span>
+                    <a
+                      href={w.file.url}
+                      download
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-olive hover:bg-olive/90 border border-olive-bright/25 text-ink font-semibold text-sm transition-colors"
+                    >
+                      <Download size={15} aria-hidden="true" />
+                      <span>Download</span>
+                    </a>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
