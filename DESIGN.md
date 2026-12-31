@@ -1,12 +1,24 @@
 # Runink — visual identity
 
-The source of truth. Every colour, size, face and duration the site is allowed to
-use is defined here and implemented once in `assets/css/tokens.css`. Pages consume
-`var(--rk-*)`. Pages do not write literals.
+**Read this first, as of 30 December 2026.** This is no longer a specification of what
+the site renders. It is the reasoning behind the identity — why the palette is what it
+is, how the type is set, what the contrast discipline is for, and the traps that have
+already cost time. That part is worth keeping and is why this file was not deleted.
 
-Specimen: **`/design/`** — draft, `noindex`, not linked from navigation. It renders
-the whole system on one page, including the measured contrast table, and it is the
-fastest way to check whether a value exists before inventing one.
+What is gone: the Hugo site implemented this as a `--rk-*` token set in
+`assets/css/tokens.css`, with a `/design/` specimen page, a generated contrast table and
+six token checks. All of it was removed with the Hugo site. **The live site is `web/`,
+and it defines its own tokens** — `--color-ground`, `--color-ink`, `--color-amber`,
+`--color-olive` and the rest — in `web/src/styles.css` under `@theme inline`. There is
+not one `--rk-*` token left in the repository, and there is no specimen route.
+
+So the values in §4 and §5 below were measured against a ramp the site no longer uses.
+**Do not quote them as what renders today.** The same goes for every reference below to
+`layouts/`, `assets/css/`, `content/` or `scripts/`: those describe the removed site and
+are kept because the reasoning attached to them is still worth reading.
+
+The rule in §2 — pages consume tokens, pages do not write literals — still holds, and
+`web/src/styles.css` is now where the tokens live.
 
 ---
 
@@ -612,24 +624,15 @@ print, so the claim above can be checked rather than believed.
 
 Things that have already cost time here. Read before changing the token file.
 
-**Hugo only publishes an asset something asks for.** A `@font-face` rule does not
-count — Hugo does not parse CSS looking for `url()`. Four of the whitepapers' six
-faces 404'd in production for exactly this reason, silently falling back to a system
-face with no build error and no visible break in a screenshot. `tokens.css` declares
-ten faces; `layouts/partials/rk-fonts.html` publishes ten, counts the `url()`s in
-`tokens.css` and `errorf`s if the two numbers differ or if a listed file is missing.
-**Adding a face means editing both.** Verify with `ls public/fonts/` — not by
-assuming. The count is read off the `src` url rather than the `@font-face` token,
-because the header comment in `tokens.css` contains the literal string and would
-inflate it by one.
+**A build emits only an asset something asks for.** A `@font-face` rule is not an ask
+on its own. Four of the whitepapers' six faces 404'd in production for exactly this
+reason, falling back to a system face with no build error and no visible break in a
+screenshot. **Verify emission by listing the output** — `ls web/dist/client/fonts/` —
+never by assuming the declaration was enough.
 
-**Go's `html/template` silently destroys interpolated custom properties in a `style`
-attribute.** `style="width: var({{ .token }})"` is rewritten to `var(ZgotmplZ)` and
-the browser drops the declaration. A *literal* `var(--rk-font-body)` in the same
-attribute survives; only the interpolated one is rewritten. The failure is invisible
-— every element still renders, just all at the inherited value. Build the whole
-declaration with `printf` and pipe it through `safeCSS`, and grep `public/` for
-`ZgotmplZ` after any template that composes a style.
+*(Historical: this trap also had a Go `html/template` form, where an interpolated custom
+property in a `style` attribute was rewritten to `var(ZgotmplZ)` and silently dropped.
+There are no Go templates left, so that one cannot recur.)*
 
 **Token re-binding does not prove print behaviour.** `tokens.css` re-binds every
 semantic token under `@media print`, and that works for a token set *directly* on the
@@ -674,51 +677,46 @@ to black. Printing a palette as a row of black squares demonstrates nothing.
 
 ---
 
-## 11. What has landed, and what has not
+## 11. Where the system actually reaches
 
-This section used to say "what this pass did not do" and list four things held back so
-the next pass had a clean edge. All four have since been done. It is kept, retitled,
-because the useful thing about it was never the list — it was having one place that
-says where the system actually reaches.
+The useful thing about this section was never the list of what shipped — it was having
+one place that says where the identity actually reaches. Here is that, honestly, as of
+30 December 2026.
 
-**Landed.**
+**What exists.**
 
-- **Pages are restyled.** The homepage carries about 1,800 lines of its own CSS in
-  `layouts/partials/home/style.html`: a near-white sheet, five blocks, every block a
-  different shape rather than a different paragraph. `assets/css/main.css` sets `body`
-  to `bg-canvas text-ink-2`, and `tailwind.config.js` rebinds the `stone-*`, `slate`,
-  `gray`, `neutral` and `zinc` scales onto `--rk-*` per rung, which is how 2,432
-  `stone-*` class references and a dark header landed on the light sheet without being
-  edited one at a time. One class set now works on both grounds.
-- **No third-party font request.** `layouts/_default/baseof.html` no longer fetches
-  Inter, Plus Jakarta Sans or Material Symbols from `fonts.googleapis.com`;
-  `rk-fonts.html` publishes the self-hosted faces in their place, and asserts its own
-  count against `tokens.css` (§10).
-- **`layouts/partials/industries-style.html` is repointed.** Every colour in it
-  resolves through `--rk-*`.
-- **The category accents are applied.** All five pages in `content/industries/` carry
-  `category:` front matter and the layout emits the matching `.rk-cat-*` class.
-- **The contrast table is generated.** §5 is no longer typed by hand; the specimen and
-  this file both read what the generator measured.
+- The live site is `web/`: TanStack Start, prerendered, deployed from `origin/gh-pages`
+  by a pipeline outside this repository.
+- Its tokens are in `web/src/styles.css` under `@theme inline` — `--color-ground`,
+  `--color-surface`, `--color-ink`, `--color-amber`, `--color-olive`, `--color-hair`
+  and the rest — consumed as Tailwind utilities rather than as `var()` in hand-written
+  CSS.
+- Three faces, self-hosted from `web/public/fonts`: Space Grotesk (display), Manrope
+  (sans), IBM Plex Mono (mono). No third-party font request.
 
-**Not landed.**
+**What does not exist, and used to.**
 
-- `assets/css/whitepaper.css` is the last stylesheet on its own palette — 87 literal
-  hex values, no `--rk-*`, including the warm paper sheet `#F5F1E8`. It is the one
-  place the identity is still two sets of numbers.
-- `layouts/partials/logo.html` still uses `images/logo.png` in a rounded tile. The
-  traced SVGs in `assets/images/brand/` exist and are correct (§9); nothing consumes
-  them yet, so the tile is still a workaround for a background the raster will not
-  give up.
-- The contrast generator measures category accents against `--rk-ground` only, which
-  is why three console pairs are under AA and uncaught (§4, §5).
-- The two elevation shadows are still tinted with the pre-2026-09-10 blue-black (§6).
-- `scripts/check-design-doc.mjs` is written but not wired. It fails when a token and a
-  value stated together in a table here disagree with `tokens.css` — run against the
-  version of this file that preceded the 2026-09-10 reconciliation it reports 28
-  disagreements, including both re-valued faces and every ramp and signal hex. It
-  belongs beside the other token checks in `.github/workflows/deploy.yaml`; adding it
-  there is one line, and that file has another owner this week.
-- That check reads tables, not prose. It would not have caught "no page was restyled",
-  which was false for weeks. Values in this file can now be held to the token file;
-  claims about the repo still cannot, and are checked by reading.
+- The `--rk-*` token set and `assets/css/tokens.css`. Deleted.
+- The `/design/` specimen page. Deleted — so there is no longer one page that renders
+  the whole system, and no fastest way to check a value before inventing one.
+- The generated contrast table, `gen-contrast-proof.mjs`, and the six token checks
+  (`check-token-syntax`, `check-token-channels`, `check-token-contrast`,
+  `check-contrast`, `check-usage`, `check-dead-states`). All deleted.
+- `check-design-doc.mjs`, which held the tables in this file to the token file. Deleted.
+  It was written but never wired, so in practice this file and the implementation have
+  never been mechanically agreed.
+
+**What that costs.** Nothing measures contrast now, and §5's numbers describe a ramp the
+site does not use. The site may well be fine — the redesign palette was authored with
+contrast in mind — but *nobody has checked*, and this document cannot tell you. Treat
+every ratio below as history until it is re-measured.
+
+**What would make this a specification again**, in the order that pays:
+
+1. Re-measure §5 against the `--color-*` ramp as it is actually rendered, and replace
+   the table.
+2. Restore a specimen route in `web/src/routes/` that renders every token, so a value
+   can be looked up instead of invented.
+3. Re-tool the contrast check against that route's output.
+
+Until then this is a design rationale, not a spec, and §4 and §5 are not quotable.

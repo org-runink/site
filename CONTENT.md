@@ -9,6 +9,13 @@ audit of 20 July 2026, and from a sweep of all 1113 rendered pages on 8 Septembe
 
 Thirteen rules. Rules 1, 2, 3 and 6 are the ones that get broken.
 
+**Where this applies, since 30 December 2026.** The site is `web/` — TanStack Start,
+prerendered to static files. The Hugo site these rules were written against, and every
+automated gate named in them, has been deleted. The rules are unchanged and still govern
+every page: they are about what a page may say, which does not depend on what renders it.
+What is gone is the enforcement. Each rule below now says plainly whether a tool still
+checks it, and today **none does** — see \`The check, end to end\`.
+
 ---
 
 ## 1. No invented figures
@@ -57,8 +64,8 @@ cd ~/Documents/org-runink/pulse/grpc && go run ./internal/openbias/cmd/disclosur
 Run it on **both** the markdown source and the rendered HTML. Neither alone is complete,
 and this was measured rather than assumed: the guard's heading scan only fires on
 heading-shaped lines, so it catches `## Known Gaps` in the source and is inert against
-the `<h2>` Hugo renders from it; the phrase scan fires on both, but only the rendered
-file contains the prose that front matter, summaries, partials and shortcodes add.
+the `<h2>` the renderer produces from it; the phrase scan fires on both, but only the
+rendered file contains the prose that layout, metadata and shared components add.
 
 Expect false positives and read them before acting. On the current corpus the guard
 blocks eight source files and four rendered pages, and every one of them is clean. Its
@@ -89,18 +96,11 @@ leverage, synergy, holistic, turnkey, scalable, paradigm.
 
 Flesch reading ease is the check, and the site carries its own meter:
 
-```
-hugo --gc --destination public
-go run readability.go public          # every page, worst first, with banned words
-go run readability.go -min 45 public  # exit 1 below the floor
-
-# what .github/workflows/deploy.yaml runs, against its own docs/ build:
-go run readability.go -min 45 -banned-fatal \
-  -exclude /tags/,/categories/,/es/,/fr/,/pt/ docs
-```
-
-It strips the site chrome first, because the header and footer are the same words on
-1100 pages and scoring them scores the navigation rather than the argument.
+**The meter is gone.** `readability.go` was Hugo-era tooling and was deleted with it, so
+nothing measures this now. The floor still stands as a rule; it is read for, not scored.
+If you want the number back, the tool is in git history and scored rendered HTML with the
+site chrome stripped out — the header and footer were the same words on 1100 pages, and
+scoring them scored the navigation rather than the argument.
 
 Calibration, so the numbers can be trusted. Measured 8 September 2026 against `main`:
 
@@ -212,30 +212,25 @@ No external request from a customer-facing page: no font CDN, no remote asset, n
 third-party script beyond the site-wide consent-gated analytics. A company arguing that
 material should not be sent to third parties cannot fetch its typeface from one.
 
-Fonts are vendored under `assets/fonts` (Fira, OFL 1.1).
+Fonts are vendored under `web/public/fonts` and loaded from there, never from Google.
 
-Trap: Hugo publishes only an asset something asks for. Four of six whitepaper fonts 404'd
-in production because the template called `resources.Get` on the two it preloaded and no
-others. Prove emission — list `public/` — do not assume it.
+Trap: a bundler emits only an asset something asks for. Four of six whitepaper fonts 404'd
+in production because the template fetched the two it preloaded and no others. Prove
+emission — list `web/dist/client` after a build — do not assume it.
 
 ## 8. Links must resolve, and to one hostname
 
 A fragment pointing at nothing is invisible: the link is well-formed, the page returns
 200, and only the `#name` is wrong. Four of seven header links were dead this way for
-weeks. `linkcheck.go` gates the build on both halves — a path not in the tree, and a
-fragment naming an id the target does not render:
+weeks. `linkcheck.go` used to gate both halves — a path not in the tree, and a fragment
+naming an id the target does not render. **It was Hugo-era tooling and has been deleted.**
 
-```
-go run linkcheck.go public        # site chrome, which is what CI gates on
-go run linkcheck.go --all public  # body copy too; run this by hand
-```
-
-CI runs `go run linkcheck.go docs` against its own build, as of 12 September 2026. Before
-that this section described a gate that did not exist: a nav change pointing 136 rendered
-links at three pages that were never built passed every step in the workflow, and was
-caught only because somebody ran this by hand. Chrome-only is deliberate — one wrong entry
-in `hugo.toml` breaks the same link on all 715 pages, which is worth stopping a deploy for;
-an editorial typo in one blog post is not.
+Nothing checks links now. This is the rule most worth re-tooling first: a nav change once
+pointed 136 rendered links at three pages that were never built, passed every step in the
+workflow, and was caught only because somebody ran the checker by hand. In `web/` the
+equivalent failure is a `<Link to>` naming a route that does not exist, which TanStack
+Router types catch at build time for typed routes — so `npx tsc --noEmit` is the nearest
+thing to a link gate the site now has. Fragments and external links are unchecked.
 
 One hostname: **`runink.org`**. Not `runink.com`, which is not ours, and not
 `www.runink.org`, which has no DNS record — a canonical URL or a JSON-LD `url` pointing
@@ -244,19 +239,19 @@ this; grep for it.
 
 ## 9. Nothing publishes by accident
 
-Anything under `content/` renders, enters `sitemap.xml`, and gets crawled — whether or
+Anything with a route renders, enters the sitemap, and gets crawled — whether or
 not a human can find it. There is no "unlisted".
 
 - A page with **no inbound link is still published.** `/company/` has none, and has been
   serving a stale mission statement to anyone who arrives from search.
-- **Test fixtures are not test fixtures once they are in `content/`.** Eight files whose
-  entire purpose is to feed `javascript:alert(1)` to a shortcode render as pages.
-- **Config strings are body copy.** `params.cta.description` in `hugo.toml` is printed as
-  visible prose at the foot of 78 pages, so it is subject to rules 1 and 3 exactly as a
-  paragraph would be.
+- **A test fixture stops being one the moment it has a route.** Eight files whose entire
+  purpose was to feed `javascript:alert(1)` to a template rendered as public pages.
+- **Strings in shared data are body copy.** A call-to-action string in `web/src/data/`
+  prints as visible prose at the foot of every page that uses it, so it is subject to
+  rules 1 and 3 exactly as a paragraph would be.
 
 Before merging a page, answer: what links to it, and what is it for? If neither answer is
-good, it belongs in `layouts/` as a fixture, or nowhere.
+good, it belongs in a test, not in `web/src/routes/`.
 
 ## 10. Never publish the mechanics of how the site treats the reader
 
@@ -293,15 +288,15 @@ same claim.
 
 ## 13. Verify against output, never the exit code
 
-- A stale working directory builds nothing and exits 0 — `Total in 15 ms`.
-- A second `hugo` racing yours produces a half-empty `public/`.
+- A green build is not a built page. Confirm the route count and open the page.
 - "Merged" is a claim about a pull request, not about `main`. Check
   `git log origin/main..origin/<branch>` before believing it, and check
   `git rev-list --count HEAD..origin/main` before auditing a checkout — an audit of a
   branch eleven commits behind measures history.
 - **`main` is not production.** The two diverge in both directions: a fix can be merged
   and not yet deployed, and a page can render locally and 404 in production. Say which
-  one you measured.
+  one you measured. Production is whatever is on `origin/gh-pages`; this repository no
+  longer publishes it.
 - Look at the rendered page. A CSS specificity collision made a live CTA button render as
   a blank rectangle, and no automated check saw it.
 
@@ -310,84 +305,40 @@ same claim.
 ## The check, end to end
 
 ```
-cd <repo root>
-rm -rf public && hugo --gc --destination public   # confirm the page count, not the exit code
+cd web
 
-go run linkcheck.go public                        # rule 8 — paths AND fragments
-go run readability.go public                      # rule 3 — every page, worst first
-go run readability.go -min 45 -banned-fatal \
-  -exclude /tags/,/categories/,/es/,/fr/,/pt/ public
-                                                  # rule 3 — the gate CI runs
-
-node scripts/check-content-doctrine.mjs           # and again with --rendered public
-node scripts/check-rendered-output.mjs public
-node scripts/check-nav-distinct.mjs public
-node scripts/check-orphan-pages.mjs public         # rule 9 — every page has an inbound link
-node scripts/check-content-template-syntax.mjs
-node packages/runink-ui/scripts/check-contrast.mjs
-node packages/runink-ui/scripts/check-usage.mjs
-node scripts/gen-contrast-proof.mjs --check
-node scripts/check-design-doc.mjs
-node scripts/check-token-contrast.mjs
-node scripts/check-token-syntax.mjs
-node scripts/check-token-channels.mjs
-node scripts/check-dead-states.mjs
-
-./check-whitepaper-mirrors.sh                     # the four papers vs ../pitch-decks/
-
-cd ../pulse/grpc && \
-  go run ./internal/openbias/cmd/disclosurecheck <source .md> <rendered .html>   # rule 2
+npx tsc --noEmit -p tsconfig.json   # the nearest thing to a link gate: typed routes
+npm test                            # the unit suite
+npx eslint src
+npm run build                       # prerenders every route; confirm the count
+npm run preview                     # then read the pages with your own eyes
 ```
 
-Everything above `check-whitepaper-mirrors.sh` also runs in `.github/workflows/
-deploy.yaml`, against its `docs/` build rather than `public/`. **That sentence was false
-until 12 September 2026.** `linkcheck.go` and `readability.go` were listed here as part of
-the suite and appeared in no workflow step, so rules 8 and 3 were enforced by whoever
-remembered to run them — which is how a nav entry pointing at three pages that do not
-exist got to within one hand-run command of shipping. Both are steps now: "Check internal
-links and fragments resolve" and "Check plain-language floor".
+**Every content gate this document used to list has been deleted.** They were part of the
+Hugo site, removed on 30 December 2026: `readability.go` (rule 3), `linkcheck.go`
+(rule 8), `scripts/check-content-doctrine.mjs`, `check-rendered-output.mjs`,
+`check-nav-distinct.mjs`, `check-orphan-pages.mjs` (rule 9),
+`check-content-template-syntax.mjs`, `gen-contrast-proof.mjs`, `check-design-doc.mjs`,
+the four token checks, `check-dead-states.mjs`, and
+`packages/runink-ui/scripts/check-contrast.mjs` and `check-usage.mjs`.
+`check-whitepaper-mirrors.sh` went with them, and so did the whitepapers it compared.
 
-**`check-whitepaper-mirrors.sh` still cannot**, and the reason is worth knowing rather than
-rediscovering: it compares each paper against a mirror in `../pitch-decks/`,
-which is a sibling directory on a developer's machine and is not part of this
-repository — so a CI checkout has nothing to compare against.
+So **all thirteen rules are now read for, none are tooled.** That is a real loss and worth
+stating rather than discovering: this document exists because unenforced rules were how a
+nav pointing at three non-existent pages, four dead header fragments, and four drifted
+whitepaper covers all got to within one hand-run command of shipping.
 
-That is how the four mirrors came to drift by hundreds of paragraphs without
-anything going red. A check that only runs when somebody remembers it is a check
-that runs after the damage. **If you edit a paper under
-`content/blog/whitepapers/`, run it before you commit.** It exits 0 when every
-mirror is faithful and names the drifting paragraphs when one is not.
+If the gates are re-tooled against `web/`, these are the ones that earned their place,
+in the order they caught things:
 
-Note its two blind spots. The first is stated in its own header: it compares in
-a single direction. Every paragraph of the site source must appear in the
-mirror, but text that exists *only* in the mirror is reported as a
-furniture-line count rather than as an error — so it catches a chapter added
-here and not carried over, and it does not catch a claim struck here and left in
-the document a salesperson hands to a prospect.
+1. **Links and fragments** (rule 8) — against `dist/client` after `npm run build`.
+2. **Plain language and banned words** (rule 3) — the floor is 45 Flesch on English body
+   copy, with the site chrome stripped before scoring.
+3. **Orphan pages** (rule 9) — every route reachable by an inbound link.
+4. **One hostname** — `runink.org`, never `runink.com` or `www.runink.org`. This half was
+   never tooled even under Hugo; grep for it.
 
-The second is worse and is not stated anywhere: **a mirror's cover block is
-outside every check there is.** The cover is bespoke print furniture — it has no
-counterpart in the site source, so nothing compares it to anything, and a
-paragraph comparison skips it by construction. On 11 September 2026 all four
-covers were drifted and two were wrong in ways that would have embarrassed
-somebody in a meeting: the FACE cover carried a deck the site had rewritten, and
-the CORE cover promised the reader a chapter — *"how a working day changes once
-it is in place"* — that had been struck from the paper it introduces. Both would
-have shipped. **When you touch a paper, read its mirror's cover with your own
-eyes.**
+Rules 1, 2, 4, 5, 6, 10, 11 and 12 never had a tool and still do not. They are read for.
 
-Rules 1, 4, 5, 6, 9, 10, 11 and 12 have no tool. They are read for.
-
-The tooled rules are not fully tooled either, and the gaps are where things ship:
-
-- **Rule 2** has `disclosurecheck`, and it runs on a developer's machine only — it lives in
-  `../pulse/grpc`, which a CI checkout of this repo does not have. It wants both the source
-  and the rendered file, and it false-positives on posts describing the customer's own
-  problem, so it needs a reader at both ends.
-- **Rule 3** gates the floor on English non-taxonomy pages, and the banned-word list on
-  every page. The translations are not scored for Flesch at all.
-- **Rule 8** gates paths and fragments in the site chrome. Body copy is reported only, under
-  `--all`. The one-hostname half is checked by nothing — grep for it.
-- **Rule 13** is the one that says why this list matters: none of the above looks at a page.
-  A CSS specificity collision rendered a live CTA as a blank rectangle with every check
-  green.
+Rule 13 is the one that says why the list matters: none of these looks at a page. A CSS
+specificity collision rendered a live CTA as a blank rectangle with every check green.
