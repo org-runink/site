@@ -236,4 +236,28 @@ export const PLAIN = [
     headline: "Nothing else to audit",
     short: "Our core library depends on nothing but the language it is written in.",
   },
+  {
+    headline: "Our AI runs on servers we operate",
+    short:
+      "The models answering you are ours, running on our own machines, not a third-party AI service.",
+  },
 ];
+
+/*
+ * A NOTE ON THE LAST CLAIM.
+ *
+ * "Our AI runs on servers we operate" is about where our own models run:
+ * llama.cpp, whisper.cpp and stable-diffusion.cpp, on our hardware. That is
+ * checkable, and it is the part buyers ask about.
+ *
+ * Stronger forms of this claim were proposed and are not used. A claim about
+ * isolation or about where data can never go is a security claim, and a
+ * security claim belongs on a public page only once the people who run the
+ * systems have confirmed it end to end. Until then the weaker true sentence is
+ * worth more than the stronger one, because a reviewer who breaks one claim
+ * stops believing the rest of the page.
+ *
+ * This repository is public. Do not record here, or in a commit message, what
+ * was checked and found wanting -- that is a map for somebody. The detail sits
+ * with the team that owns those systems.
+ */
