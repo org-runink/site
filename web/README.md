@@ -28,6 +28,13 @@ The exported source held only descriptors (`src/assets/*.asset.json`). The files
 `public/img/`. `sh scripts/fetch-images.sh` copies them once from the live site; `bun run build`
 refuses to run while any is missing.
 
+`public/images/` holds the room and campus artwork the pages actually serve: every layer cut to
+the 1376x768 plate and encoded as webp, around 100 KB each. It is the only copy in this repo.
+The full-size masters they were made from (2694x1504 PNG and webp, ~140 MB) are **not** in the
+repository — they sit beside it in `../../site-art-masters/`, because this repo is public and
+nothing in the build reads them. Re-cut a layer from the master, write the webp into
+`public/images/`, and leave the master where it is.
+
 ## What needs a service
 
 The page is static. Two things need a service of ours and say so until one is configured, in

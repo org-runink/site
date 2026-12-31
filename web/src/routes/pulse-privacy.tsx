@@ -8,5 +8,11 @@ const description = "How the PULSE app (org.runink.pulse) handles your data.";
 export const Route = createFileRoute("/pulse-privacy")({
   staticData: { sitemap: true },
   head: () => legalHead("/pulse-privacy", title, description),
-  component: () => <LegalDocument title="PULSE privacy policy" lead="What the PULSE app and its backend collect, and why." body={body} />,
+  component: () => (
+    <LegalDocument
+      title="PULSE privacy policy"
+      lead="What the PULSE app and its backend collect, and why."
+      body={body}
+    />
+  ),
 });

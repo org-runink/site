@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { channelsAt, DESTINATIONS, JOURNEYS, MAX_ENTRY_MS, targetOnScreen } from "@/components/entry/journeys";
+import {
+  channelsAt,
+  DESTINATIONS,
+  JOURNEYS,
+  MAX_ENTRY_MS,
+  targetOnScreen,
+} from "@/components/entry/journeys";
 
 describe("PULSE and libraries entries", () => {
   it("lands RIVER and RUNI on their own library sections", () => {
@@ -16,10 +22,12 @@ describe("PULSE and libraries entries", () => {
   });
   it("keeps every entry, gesture included, within 2.2 s", () => {
     expect(MAX_ENTRY_MS).toBe(2200);
-    for (const id of ["pulse", "river", "runi"] as const) expect(JOURNEYS[id].ms).toBeLessThanOrEqual(2200);
+    for (const id of ["pulse", "river", "runi"] as const)
+      expect(JOURNEYS[id].ms).toBeLessThanOrEqual(2200);
   });
   it("never zooms the city more than 4×", () => {
-    for (const id of ["pulse", "river", "runi"] as const) expect(JOURNEYS[id].zoom).toBeLessThanOrEqual(4);
+    for (const id of ["pulse", "river", "runi"] as const)
+      expect(JOURNEYS[id].zoom).toBeLessThanOrEqual(4);
   });
   it("ends every journey exactly on the settled decor", () => {
     for (const id of ["pulse", "river", "runi"] as const) {
@@ -31,8 +39,13 @@ describe("PULSE and libraries entries", () => {
   });
   it("raises the RIVER shutter in 0.9 s and the RUNI shutter in 0.5 s", () => {
     const span = (id: "river" | "runi") => {
-      let a = -1, b = -1;
-      for (let t = 0; t <= 2200; t += 10) { const s = channelsAt(id, t, 2200).shutter; if (a < 0 && s > 0) a = t; if (b < 0 && s >= 1) b = t; }
+      let a = -1,
+        b = -1;
+      for (let t = 0; t <= 2200; t += 10) {
+        const s = channelsAt(id, t, 2200).shutter;
+        if (a < 0 && s > 0) a = t;
+        if (b < 0 && s >= 1) b = t;
+      }
       return b - a;
     };
     expect(span("river")).toBeCloseTo(900, -2);

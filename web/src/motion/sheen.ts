@@ -15,9 +15,19 @@ type Pass = { box: HTMLElement; animation: { pause: () => unknown } };
  * element itself is never touched: nothing in the page changes, no layout moves,
  * and a page without this code has no trace of it.
  */
-function sweep(el: HTMLElement, delay: number, passes: Set<Pass>): void {
+function sweep(el: HTMLElement, delay: number, passes: Set<Pass>): boolean {
   const rect = el.getBoundingClientRect();
-  if (rect.width === 0 || rect.height === 0) return;
+  if (rect.width === 0 || rect.height === 0) return false;
+
+  /*
+   * The box is laid over the element but parented to the body, so it is not
+   * subject to the element's own opacity. On a room page the headline is held
+   * at opacity 0 until the entrance brings it in, and a band swept over it then
+   * paints a bare grey rectangle on the artwork where the words are not yet
+   * showing. So: no light over something that is not being shown.
+   */
+  const shown = getComputedStyle(el).opacity;
+  if (shown !== "" && Number(shown) < 0.9) return false;
 
   const box = document.createElement("span");
   box.className = "motion-sheen";
@@ -54,6 +64,7 @@ function sweep(el: HTMLElement, delay: number, passes: Set<Pass>): void {
     }),
   };
   passes.add(pass);
+  return true;
 }
 
 /**
@@ -65,9 +76,20 @@ export function sheen(root: ParentNode): Stop {
   const timers: number[] = [];
   const cleanups: Array<() => void> = [];
 
-  const headline = root.querySelector<HTMLElement>(".hero h1");
+  const headline = root.querySelector<HTMLElement>(".hero h1, [data-sheen-headline]");
   if (headline) {
-    timers.push(window.setTimeout(() => sweep(headline, 0, passes), MOTION.sheen.heroDelay));
+    /*
+     * On the home page the headline is there by heroDelay. On a room page it is
+     * still being brought in by the room's entrance, which runs longer than the
+     * sheen's own delay, so the pass is retried a few times rather than lost.
+     */
+    let tries = 0;
+    const tryHeadline = () => {
+      if (sweep(headline, 0, passes)) return;
+      if (++tries > 4) return;
+      timers.push(window.setTimeout(tryHeadline, 500));
+    };
+    timers.push(window.setTimeout(tryHeadline, MOTION.sheen.heroDelay));
   }
 
   if (window.matchMedia(FINE_POINTER).matches) {

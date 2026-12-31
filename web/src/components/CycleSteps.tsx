@@ -32,7 +32,8 @@ export function CycleSteps() {
         <p className="eyebrow">The learning loop</p>
         <h2>From a signal to a signed decision.</h2>
         <p className="cycle-intro">
-          Intelligence is only useful when it reaches the work. The same loop connects a finding to evidence, an owner and an authorised action.
+          Intelligence is only useful when it reaches the work. The same loop connects a finding to
+          evidence, an owner and an authorised action.
         </p>
         <div className="cycle-grid" data-motion="reveal">
           {steps.map((s) => (

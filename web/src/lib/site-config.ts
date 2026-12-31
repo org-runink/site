@@ -41,10 +41,7 @@ export function parseSiteConfig(raw: unknown): SiteConfig {
   const a = r.assistant;
   const c = r.contact;
   return {
-    assistant:
-      a && httpsOrLocal(a.endpoint)
-        ? { endpoint: a.endpoint }
-        : null,
+    assistant: a && httpsOrLocal(a.endpoint) ? { endpoint: a.endpoint } : null,
     contact: c && httpsOrLocal(c.endpoint) ? { endpoint: c.endpoint } : null,
   };
 }

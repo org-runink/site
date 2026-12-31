@@ -9,6 +9,7 @@
 import { animate } from "animejs/animation";
 import { createAnimatable } from "animejs/animatable";
 import { engine } from "animejs/engine";
+import { createDrawable, createMotionPath, morphTo } from "animejs/svg";
 import { createTimeline } from "animejs/timeline";
 import { cleanInlineStyles, set, stagger } from "animejs/utils";
 
@@ -17,4 +18,8 @@ import { cleanInlineStyles, set, stagger } from "animejs/utils";
    quietly turn it off. */
 engine.pauseOnDocumentHidden = true;
 
-export { animate, createAnimatable, createTimeline, cleanInlineStyles, set, stagger };
+/* The svg helpers are named exports on the subpath, but the barrel groups them
+   under `svg`. Rebuild that shape so callers read the same either way. */
+const svg = { createDrawable, createMotionPath, morphTo };
+
+export { animate, createAnimatable, createTimeline, cleanInlineStyles, set, stagger, svg };

@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -16,6 +17,8 @@ import { TideEntryProvider } from "@/components/tide/TideEntry";
 import { SceneEntryProvider } from "@/components/entry/SceneEntry";
 import { ConsentManager } from "@/components/consent/ConsentManager";
 import { consentDefaults } from "@/lib/consent-defaults";
+import { useSiteMotion } from "@/motion/useSiteMotion";
+import { RuninkLauncher } from "@/components/assistant/RuninkChatbot";
 
 function NotFoundComponent() {
   return (
@@ -85,14 +88,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Runink — Sovereign intelligence, in motion" },
       {
         name: "description",
-        content:
-          "Runink is a sovereign AI ecosystem that connects data, decisions and people.",
+        content: "Runink is a sovereign AI ecosystem that connects data, decisions and people.",
       },
       { name: "author", content: "Runink" },
       { property: "og:title", content: "Runink — Sovereign intelligence, in motion" },
       {
         property: "og:description",
-        content: "Five tools that connect data, decisions and people.",
+        content: "Seven dedicated tool rooms that connect data, decisions and people.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Runink" },
@@ -129,6 +131,10 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
+      <noscript>
+        {/* The entrance never runs here, so the room must simply be there. */}
+        <style>{"[data-room-reveal],[data-room-arrival]{opacity:1!important}"}</style>
+      </noscript>
       <body>
         <div id="site-content">{children}</div>
         <ConsentManager />
@@ -140,11 +146,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Re-armed per route, so each room's own markup gets the reveals and the depth.
+  useSiteMotion(useRouterState({ select: (s) => s.location.pathname }));
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <FaceEntryProvider><TideEntryProvider><SceneEntryProvider><Outlet /></SceneEntryProvider></TideEntryProvider></FaceEntryProvider>
+      <FaceEntryProvider>
+        <TideEntryProvider>
+          <SceneEntryProvider>
+            <Outlet />
+            {/* Our logo, hovering, with the assistant behind it: every page. */}
+            <RuninkLauncher />
+          </SceneEntryProvider>
+        </TideEntryProvider>
+      </FaceEntryProvider>
     </QueryClientProvider>
   );
 }

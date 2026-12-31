@@ -106,6 +106,22 @@ export const MOTION = {
     after: 560,
   },
 
+  /**
+   * Depth on the big background pictures: the picture leans a few pixels against
+   * the pointer, the layers above it lean with it but less far. Mouse and pen
+   * only, and only once the entrance has finished, so the two never fight over
+   * the same transform.
+   */
+  parallax: {
+    /** Furthest a layer travels from rest, in pixels, at depth 1. */
+    max: 16,
+    /** How long a layer takes to follow the pointer, and to settle back. */
+    followMs: 700,
+    settleMs: 900,
+    /** Wait before depth takes over from the entrance timeline. */
+    after: 900,
+  },
+
   /** The sign powers on: opacity steps, first to last, ending at full. */
   neon: {
     steps: [0.15, 1, 0.35, 1, 0.7, 1],

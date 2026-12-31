@@ -22,9 +22,9 @@ import tsConfigPaths from "vite-tsconfig-paths";
 const BASE = process.env["SITE_BASE"] ?? "/site/";
 
 // The pictures. Components import `x.asset.json` descriptors (a file name and a size) and read
-// `.url`. Here the url is resolved to public/img/<original_filename> under the base path, so the
+// `.url`. Here the url is resolved to public/images/<original_filename> under the base path, so the
 // pictures are files in this repository, served with the page, and nothing points at a builder's
-// storage. scripts/fetch-images.sh fills public/img; scripts/check-images.sh fails the build when
+// storage. scripts/fetch-images.sh fills public/images; scripts/check-images.sh fails the build when
 // a referenced picture is missing.
 function assetDescriptors(): Plugin {
   return {
@@ -40,12 +40,12 @@ function assetDescriptors(): Plugin {
       if (!id.endsWith(".asset.json.runink-asset.js")) return null;
       const file = id.slice(0, -".runink-asset.js".length);
       const d = JSON.parse(readFileSync(file, "utf8")) as { original_filename: string };
-      return `export default ${JSON.stringify({ url: `${BASE}img/${d.original_filename}`, name: d.original_filename, original_filename: d.original_filename })};`;
+      return `export default ${JSON.stringify({ url: `${BASE}images/${d.original_filename}`, name: d.original_filename, original_filename: d.original_filename })};`;
     },
   };
 }
 
-// Pictures a page references that are not files in public/img/ for this build. src/images.ts reads
+// Pictures a page references that are not files in public/images/ for this build. src/images.ts reads
 // the list so a page can leave a figure out instead of showing a broken image (two screenshots are
 // held out of git until the owner has reviewed them).
 function missingImages(): string[] {
@@ -53,7 +53,7 @@ function missingImages(): string[] {
   for (const f of readdirSync("src/assets")) {
     if (!f.endsWith(".asset.json")) continue;
     const d = JSON.parse(readFileSync(`src/assets/${f}`, "utf8")) as { original_filename?: string };
-    if (d.original_filename && !existsSync(`public/img/${d.original_filename}`)) missing.push(d.original_filename);
+    if (d.original_filename && !existsSync(`public/images/${d.original_filename}`)) missing.push(d.original_filename);
   }
   return missing;
 }

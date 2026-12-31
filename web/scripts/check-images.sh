@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: LicenseRef-Runink-Proprietary
 # SPDX-FileCopyrightText: 2026 Runink
 #
-# Fails when a picture the pages reference is not a file in public/img/.
+# Fails when a picture the pages reference is not a file in public/images/.
 #
 # Every src/assets/*.asset.json names one picture (original_filename). The build serves it from
-# public/img/, so a missing file would ship a broken image. Set IMAGES_OPTIONAL=1 to downgrade the
+# public/images/, so a missing file would ship a broken image. Set IMAGES_OPTIONAL=1 to downgrade the
 # failure to a warning for a local check; a deploy must not.
 #
 # Two pictures are held out of git until the owner has reviewed them (a third party's contact
@@ -24,13 +24,13 @@ for d in src/assets/*.asset.json; do
   if [ -z "$name" ]; then
     echo "check-images: no original_filename in $d" >&2
     missing=1
-  elif [ ! -s "public/img/$name" ]; then
+  elif [ ! -s "public/images/$name" ]; then
     case " $held_out " in
       *" $name "*)
-        echo "check-images: public/img/$name is held out; the page leaves that figure out" >&2
+        echo "check-images: public/images/$name is held out; the page leaves that figure out" >&2
         ;;
       *)
-        echo "check-images: public/img/$name is missing (from $d)" >&2
+        echo "check-images: public/images/$name is missing (from $d)" >&2
         missing=1
         ;;
     esac
@@ -42,7 +42,7 @@ if [ "$missing" -ne 0 ]; then
     echo "check-images: pictures missing, continuing because IMAGES_OPTIONAL=1" >&2
     exit 0
   fi
-  echo "check-images: run scripts/fetch-images.sh, or add the files to public/img/" >&2
+  echo "check-images: run scripts/fetch-images.sh, or add the files to public/images/" >&2
   exit 1
 fi
 echo "check-images: every referenced picture is present (held-out pictures aside)"

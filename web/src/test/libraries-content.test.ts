@@ -29,7 +29,9 @@ describe("Libraries product content", () => {
 
   it("links RUNI's package guide and published benchmarks", () => {
     expect(runi?.docs).toBe("https://docs.runink.org/runi/user-guide/choosing");
-    expect(runi?.principles?.[1]?.href).toBe("https://pkg.go.dev/github.com/org-runink/runi#readme-benchmarks");
+    expect(runi?.principles?.[1]?.href).toBe(
+      "https://pkg.go.dev/github.com/org-runink/runi#readme-benchmarks",
+    );
   });
 
   it("explains how RUNI fits Kubernetes and microservice environments, with no Spark or Python framing", () => {
@@ -54,7 +56,8 @@ describe("Runink BARN crates", () => {
   it("lists exactly the five published crates, each linking only to crates.io", async () => {
     const { barn, crateUrl } = await import("@/data/site");
     expect(barn.crates.map((c) => c.name)).toEqual(published);
-    for (const c of barn.crates) expect(crateUrl(c.name)).toBe(`https://crates.io/crates/${c.name}`);
+    for (const c of barn.crates)
+      expect(crateUrl(c.name)).toBe(`https://crates.io/crates/${c.name}`);
     expect(barn.license).toBe("Apache-2.0");
   });
 
