@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import { X, Send } from "lucide-react";
 import { askFaceAssistant } from "@/lib/assistant-client";
 import { visitorQuestions } from "@/lib/assistant-input";
-import faceLogo from "@/assets/runink-face-logo.png.asset.json";
+import faceLogo from "@/assets/face-logo.png.asset.json";
 
 type Turn = { role: "user" | "assistant"; content: string };
 

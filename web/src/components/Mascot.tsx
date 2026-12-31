@@ -1,6 +1,6 @@
-import face from "@/assets/runink-face-cel.png.asset.json";
-import tide from "@/assets/runink-tide-cel.png.asset.json";
-import pulse from "@/assets/runink-pulse-cel.png.asset.json";
+import face from "@/assets/face-logo.png.asset.json";
+import tide from "@/assets/tidde-logo.png.asset.json";
+import pulse from "@/assets/pulse-logo.png.asset.json";
 import { mascotPaths, WALK_SECONDS, type ProductId } from "./runink-products";
 
 // Placeholder mascot renders: the puppy artwork behind these pointers is the

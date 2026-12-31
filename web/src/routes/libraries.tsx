@@ -4,9 +4,9 @@ import { Fragment, useEffect } from "react";
 import { SubPage } from "@/components/SiteChrome";
 import { libraries, GITHUB_ORG, barn, crateUrl } from "@/data/site";
 import { LibraryAtelier } from "@/components/libraries/LibraryAtelier";
-import riverLogo from "@/assets/runink-logo-river_runi.png.asset.json";
-import runiLogo from "@/assets/runink-runi-logo.png.asset.json";
-import barnLogo from "@/assets/runink-barn-logo.png.asset.json";
+import riverLogo from "@/assets/river-logo.png.asset.json";
+import runiLogo from "@/assets/runi-logo.png.asset.json";
+import barnLogo from "@/assets/barn-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/libraries")({

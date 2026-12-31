@@ -5,12 +5,12 @@ import { TiddeChatbot } from "@/components/tidde/TiddeChatbot";
 import { LibrariesChatbot } from "@/components/libraries/LibrariesChatbot";
 import { PulseChatbot } from "@/components/pulse/PulseChatbot";
 import { RuninkChatbot } from "@/components/assistant/RuninkChatbot";
-import pulseLogo from "@/assets/runink-logo-pulse.png.asset.json";
+import pulseLogo from "@/assets/pulse-logo.png.asset.json";
 import runinkLogo from "@/assets/runink-logo.png.asset.json";
-import faceLogo from "@/assets/runink-face-logo.png.asset.json";
+import faceLogo from "@/assets/face-logo.png.asset.json";
 import tiddeLogo from "@/assets/tidde-logo.png.asset.json";
-import riverLogo from "@/assets/runink-logo-river_runi.png.asset.json";
-import runiLogo from "@/assets/runink-runi-logo.png.asset.json";
+import riverLogo from "@/assets/river-logo.png.asset.json";
+import runiLogo from "@/assets/runi-logo.png.asset.json";
 
 type Assistant = "runink" | "face" | "pulse" | "tidde" | "libraries";
 // Only products that already have a verified assistant are offered here.

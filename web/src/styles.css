@@ -2722,6 +2722,11 @@
   flex: none;
   display: block;
   object-fit: contain;
+  /* The silhouette used to be a second, pre-flattened PNG of the same puppy. It was one of the
+     duplicate logos, so the shape is taken from the canonical artwork and flattened here: solid
+     white reads on the dark surfaces this mark sits on, at the 20-34px it is drawn at. */
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
 }
 .fx-top {
   position: sticky;

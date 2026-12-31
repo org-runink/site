@@ -1,7 +1,7 @@
 import { AssistantPanel } from "@/components/assistant/AssistantPanel";
 import { ChatLauncher } from "@/components/assistant/ChatLauncher";
 import { askPulseAssistant } from "@/lib/assistant-client";
-import logo from "@/assets/runink-logo-pulse.png.asset.json";
+import logo from "@/assets/pulse-logo.png.asset.json";
 
 export function PulseChatbot({ onDismiss }: { onDismiss: () => void }) {
   return (
