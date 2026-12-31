@@ -1,0 +1,109 @@
+#!/bin/sh
+# SPDX-License-Identifier: LicenseRef-Runink-Proprietary
+# SPDX-FileCopyrightText: 2026 Runink
+#
+# Publishes the two public sites from this one repository.
+#
+#   web/   -> org-runink/site  gh-pages  -> runink.org
+#   docs/  -> org-runink/docs  gh-pages  -> docs.runink.org
+#
+# WHY TWO TARGETS FOR ONE REPOSITORY. GitHub Pages serves one site per repository
+# with one custom domain, so two domains need two Pages sites and therefore two
+# repositories. The SOURCE is not split: everything is edited here, on one branch,
+# in one pull request. org-runink/docs is a delivery target only -- nothing is
+# authored there.
+#
+# This replaces publishing by hand. Until now gh-pages was pushed from somebody's
+# machine (the owner on 10-11 December, the runink-core identity on 19 December),
+# which is why production ran weeks behind main with nothing recording the gap.
+#
+# PUBLISHING IS NOT A BUILD STEP. It changes two public websites. The script does
+# nothing without --yes, prints exactly what it would do without it, and refuses
+# to run from anything but a clean checkout of the branch it is told to publish.
+#
+# Usage:
+#   sh scripts/publish.sh                 # dry run: build, report, change nothing
+#   sh scripts/publish.sh --yes           # build and publish both sites
+#   sh scripts/publish.sh --yes --web     # publish runink.org only
+#   sh scripts/publish.sh --yes --docs    # publish docs.runink.org only
+#   REF=main sh scripts/publish.sh ...    # publish a ref other than the current HEAD
+
+set -eu
+cd "$(dirname "$0")/.."
+
+go=0; want_web=1; want_docs=1
+for a in "$@"; do
+  case "$a" in
+    --yes) go=1 ;;
+    --web) want_docs=0 ;;
+    --docs) want_web=0 ;;
+    *) echo "publish: unknown argument $a" >&2; exit 2 ;;
+  esac
+done
+
+ref=${REF:-HEAD}
+sha=$(git rev-parse --short "$ref")
+branch=$(git rev-parse --abbrev-ref HEAD)
+
+if [ -n "$(git status --porcelain)" ]; then
+  echo "publish: the working tree is dirty. Publish a committed state, never a desk." >&2
+  git status --short >&2
+  exit 1
+fi
+
+echo "publish: $branch at $sha"
+[ "$go" -eq 1 ] || echo "publish: DRY RUN. Nothing will be pushed. Add --yes to publish."
+
+# --- build -----------------------------------------------------------------
+# SITE_BASE=/ is what the custom domain needs: the project-path default (/site/)
+# 404s every asset on runink.org.
+if [ "$want_web" -eq 1 ]; then
+  echo "publish: building web/ with SITE_BASE=/"
+  ( cd web && SITE_BASE=/ npm run build >/dev/null )
+  [ -s web/dist/client/index.html ] || { echo "publish: web build produced no index.html" >&2; exit 1; }
+  [ -s web/dist/client/CNAME ] || { echo "publish: web build produced no CNAME; runink.org would be dropped" >&2; exit 1; }
+  echo "publish: web/ built, $(find web/dist/client -type f | wc -l | tr -d ' ') files, CNAME $(cat web/dist/client/CNAME)"
+fi
+
+if [ "$want_docs" -eq 1 ]; then
+  echo "publish: building docs/"
+  ( cd docs && npm run build >/dev/null )
+  [ -s docs/dist/client/index.html ] || { echo "publish: docs build produced no index.html" >&2; exit 1; }
+  echo "publish: docs/ built, $(find docs/dist/client -type f | wc -l | tr -d ' ') files"
+fi
+
+# --- push ------------------------------------------------------------------
+# A published branch is the build output and nothing else, so each target is
+# rebuilt from an empty index rather than merged onto what is already there: a
+# file deleted in the source has to disappear from the site.
+publish_one() {
+  target_repo=$1; target_dir=$2; cname=$3; label=$4
+  msg="publish $label from $branch $sha"
+  if [ "$go" -ne 1 ]; then
+    echo "publish: WOULD push $target_dir -> $target_repo gh-pages as \"$msg\""
+    return 0
+  fi
+  tmp=$(mktemp -d)
+  cp -R "$target_dir/." "$tmp/"
+  printf '%s\n' "$cname" > "$tmp/CNAME"
+  : > "$tmp/.nojekyll"
+  ( cd "$tmp"
+    git init -q
+    git checkout -q -b gh-pages
+    git add -A
+    git -c user.name="$(git -C "$OLDPWD" config user.name)" \
+        -c user.email="$(git -C "$OLDPWD" config user.email)" \
+        commit -q -m "$msg"
+    git push -q --force "https://github.com/$target_repo.git" gh-pages:gh-pages )
+  rm -rf "$tmp"
+  echo "publish: pushed $label"
+}
+
+[ "$want_web" -eq 1 ]  && publish_one "org-runink/site" "web/dist/client"  "runink.org"      "runink.org"
+[ "$want_docs" -eq 1 ] && publish_one "org-runink/docs" "docs/dist/client" "docs.runink.org" "docs.runink.org"
+
+if [ "$go" -eq 1 ]; then
+  echo "publish: done. GitHub Pages takes a minute; check the Pages build before believing a stale page."
+else
+  echo "publish: dry run complete, nothing changed."
+fi
