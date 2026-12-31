@@ -184,17 +184,56 @@ export const QUALITY = [
   },
   {
     figure: "0",
-    label: "dependencies",
-    note: "go.mod has no require block, and CI fails the build if one appears. No dependency tree to audit, and no cgo.",
+    label: "outside dependencies in the Go library",
+    note: "go.mod has no require block and CI fails the build if one appears, so nothing outside the standard library comes in, and there is no cgo. The Rust crates are a separate workspace and do use third-party crates.",
   },
   {
     figure: "20 + 21",
     label: "Go packages and Rust crates",
-    note: "Each one independent. Importing one does not pull in the others.",
+    note: "Take only the one you need. A few build on a sibling inside the module (forecasting uses the statistics package) but nothing from outside comes with it.",
   },
   {
     figure: "1.24 – 1.26",
     label: "Go versions tested",
     note: "All three on every push, each on its own toolchain rather than the newest one available.",
+  },
+];
+
+/**
+ * The same measurements, for the landing page, where the reader is a buyer and
+ * not an engineer.
+ *
+ * Three claims, no package names, no units a reader has to interpret. Each one
+ * rests on the same JSON as the tables on the product page, and each was
+ * checked for overclaiming before it was written down:
+ *
+ *   - "a common caching tool", not "the standard tool": the comparison is
+ *     against Python's functools.lru_cache, which is one common tool and not a
+ *     standard for everyone.
+ *   - "just as accurate", not "the same answer": the forecast error and the
+ *     94.5% interval coverage are identical, but the coefficient error differs
+ *     in the fifth decimal and the two use different estimators. Just as
+ *     accurate is what 200 trials support; identical is not.
+ *   - "our core library", singular, and named as the Go library: go.mod has no
+ *     require block and CI enforces it, but the Rust crates in the same
+ *     repository do use third-party crates. "Our libraries depend on nothing"
+ *     would be false.
+ *
+ * A claim that needs a caveat to be true does not belong here, because there is
+ * no room for the caveat. It belongs on the product page, with its table.
+ */
+export const PLAIN = [
+  {
+    headline: "Sixty-four requests, one piece of work",
+    short: "A common caching tool would do the same job sixty-four times over.",
+  },
+  {
+    headline: "Just as accurate, about twelve times faster",
+    short:
+      "Our forecasting matches the statistics package people already trust, over two hundred trials.",
+  },
+  {
+    headline: "Nothing else to audit",
+    short: "Our core library depends on nothing but the language it is written in.",
   },
 ];
