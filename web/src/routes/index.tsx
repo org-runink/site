@@ -93,7 +93,14 @@ function Index() {
           ref={heroRef}
           id="ecosystem"
           data-motion-hero
-          className="relative w-full flex-1 min-h-[640px] lg:min-h-[740px] overflow-hidden border-b border-hair bg-ground"
+          // The landing page is one screen and must never scroll. flex-1 inside the
+          // min-h-screen column already gives the hero every pixel the footer does
+          // not use, so any floor taller than that forces a scrollbar: the old
+          // 740px floor plus a 131px footer came to 871px at 1280x760, and on a
+          // phone the 640px floor plus a footer that stacks to 237px came to 877px
+          // in an 844px window. There is no floor now; the picture is object-cover
+          // and crops, which is what it is for.
+          className="relative w-full flex-1 min-h-0 overflow-hidden border-b border-hair bg-ground"
         >
           <img
             ref={heroBgRef}
@@ -241,25 +248,17 @@ function Index() {
                * package names and no units to interpret -- the tables they come
                * from are on the RUNI page, one click away.
                */}
-              <dl
+              <ul
                 data-hero-reveal
-                className="mt-6 md:mt-8 hidden sm:flex flex-col gap-2.5 max-w-[46ch]"
+                className="mt-4 md:mt-5 hidden sm:flex flex-wrap items-center gap-x-4 gap-y-1.5 max-w-[52ch]"
               >
                 {PLAIN.map((p) => (
-                  <div key={p.headline} className="flex gap-2.5">
-                    <Check
-                      className="shrink-0 mt-[3px] w-3.5 h-3.5 text-amber-bright"
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0">
-                      <dt className="font-semibold text-[13px] leading-snug text-ink">
-                        {p.headline}
-                      </dt>
-                      <dd className="text-[12px] leading-snug text-ink-muted">{p.short}</dd>
-                    </div>
-                  </div>
+                  <li key={p.headline} className="flex items-center gap-1.5" title={p.short}>
+                    <Check className="shrink-0 w-3.5 h-3.5 text-amber-bright" aria-hidden="true" />
+                    <span className="text-[12px] leading-snug text-ink-muted">{p.headline}</span>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </div>
 
             {/* The strip that used to run along the foot of the campus picture
