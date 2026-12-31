@@ -37,6 +37,22 @@ export type Arrival = {
   from?: { x?: number; y?: number; rotate?: number; scale?: number };
   at: number;
   duration: number;
+  /**
+   * A second move once it has arrived: lean out, hold, then come back. The
+   * crane uses it to reach over and set the book down, so the arm is seen to
+   * place it instead of standing still while the book travels on its own.
+   *
+   * `origin` is the pivot as a CSS transform-origin on the LAYER box. The layer
+   * is object-cover, so it is measured on the rendered page, not off the art.
+   */
+  place?: {
+    rotate: number;
+    origin: string;
+    at: number;
+    out: number;
+    hold: number;
+    back: number;
+  };
 };
 
 /** Layers that come on one at a time, in order. */
@@ -145,7 +161,19 @@ export const ROOM_STAGE: Record<RoomId, RoomStageSpec> = {
     arrivals: [
       // Far enough to read as an arm coming down off its rail: 11% was a fade
       // with a nudge, and nobody saw it move.
-      { file: "room-runi-arm", motion: "enter", from: { y: -34 }, at: 300, duration: 980 },
+      {
+        file: "room-runi-arm",
+        motion: "enter",
+        from: { y: -34 },
+        at: 300,
+        duration: 980,
+        // The arm hangs from a mount at 55.7% 10.2% of the layer box, measured
+        // on the rendered page. Once it is down it leans towards the table
+        // while the book travels, holds while the book settles, then comes
+        // back to rest - so the crane is seen to place the book, rather than
+        // standing still while the book crosses the room by itself.
+        place: { rotate: 24, origin: "55.7% 10.2%", at: 1280, out: 600, hold: 160, back: 620 },
+      },
       // The book ends on the table under the dog's paw, which is where the
       // layer sits. It travels there from the claw, so the crane is seen to
       // carry it over and set it down in front of the reader.

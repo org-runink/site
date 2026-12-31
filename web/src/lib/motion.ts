@@ -732,6 +732,22 @@ export function animateRoomStage(root: HTMLElement, spec: RoomStageSpec): StopFn
       ...(a.motion === "rise" ? { translateY: ["14%", "0%"], scale: [0.82, 1] } : {}),
     };
     tl.add(el, bag, a.at);
+
+    /*
+     * A layer that is carried has to be seen doing the carrying. The crane came
+     * down and then stood still while the book crossed the room on its own, so
+     * nothing connected the two. The arm leans out over the bench while the book
+     * travels, holds while it settles, and comes back to rest.
+     */
+    if (a.place) {
+      el.style.transformOrigin = a.place.origin;
+      tl.add(el, { rotate: [0, a.place.rotate], duration: a.place.out }, a.place.at);
+      tl.add(
+        el,
+        { rotate: [a.place.rotate, 0], duration: a.place.back },
+        a.place.at + a.place.out + a.place.hold,
+      );
+    }
   });
 
   // The words come in behind all of it.
