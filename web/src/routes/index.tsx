@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Building2, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Check, X } from "lucide-react";
 import { type RoomId } from "@/data/rooms";
+import { PLAIN } from "@/data/library-metrics";
 import { BRAND_LOGO, CAMPUS_DOORS, CAMPUS_IMAGE, LOBBY_DOORS } from "@/lib/assets";
 import { animateDoorsOpen, animateLandingHero, animateTowerApproach } from "@/lib/motion";
 import { SubFooter } from "@/components/SiteChrome";
@@ -92,7 +93,14 @@ function Index() {
           ref={heroRef}
           id="ecosystem"
           data-motion-hero
-          className="relative w-full flex-1 min-h-[640px] lg:min-h-[740px] overflow-hidden border-b border-hair bg-ground"
+          // The landing page is one screen and must never scroll. flex-1 inside the
+          // min-h-screen column already gives the hero every pixel the footer does
+          // not use, so any floor taller than that forces a scrollbar: the old
+          // 740px floor plus a 131px footer came to 871px at 1280x760, and on a
+          // phone the 640px floor plus a footer that stacks to 237px came to 877px
+          // in an 844px window. There is no floor now; the picture is object-cover
+          // and crops, which is what it is for.
+          className="relative w-full flex-1 min-h-0 overflow-hidden border-b border-hair bg-ground"
         >
           <img
             ref={heroBgRef}
@@ -230,6 +238,27 @@ function Index() {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </div>
+
+              {/*
+               * Three measured claims, inside the hero rather than in a band
+               * under it. The landing page is one screen that must not scroll,
+               * so a new section below the picture is not available; these sit
+               * in the space the buttons already left. They are deliberately
+               * the plain-language forms from data/library-metrics.ts, with no
+               * package names and no units to interpret -- the tables they come
+               * from are on the RUNI page, one click away.
+               */}
+              <ul
+                data-hero-reveal
+                className="mt-4 md:mt-5 hidden sm:flex flex-wrap items-center gap-x-4 gap-y-1.5 max-w-[52ch]"
+              >
+                {PLAIN.map((p) => (
+                  <li key={p.headline} className="flex items-center gap-1.5" title={p.short}>
+                    <Check className="shrink-0 w-3.5 h-3.5 text-amber-bright" aria-hidden="true" />
+                    <span className="text-[12px] leading-snug text-ink-muted">{p.headline}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* The strip that used to run along the foot of the campus picture

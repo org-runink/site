@@ -683,7 +683,7 @@ export const ROOMS: RoomDefinition[] = [
       github: "https://github.com/org-runink/runi",
       docs: "https://docs.runink.org/runi/user-guide/choosing",
       summary:
-        "RUNI is an open-source library room, separate from Runink's commercial products. It ships standalone, zero-dependency Go packages—and matching Rust crates (`runi-<topic>`)—that put statistics, BM25 ranking, forecasting, and LLM output repair directly inside your own service.",
+        "RUNI is an open-source library room, separate from Runink's commercial products. It ships standalone, zero-dependency Go packages—and matching Rust crates (runi-<topic>)—that put statistics, BM25 ranking, forecasting, and LLM output repair directly inside your own service.",
       highlights: [
         {
           label: "Zero dependencies",
@@ -700,7 +700,7 @@ export const ROOMS: RoomDefinition[] = [
         },
         {
           label: "Go & Rust parity",
-          detail: "Run the same ideas in Go handlers or as `runi-<topic>` crates on crates.io.",
+          detail: "Run the same ideas in Go handlers or as runi-<topic> crates on crates.io.",
         },
       ],
     },
@@ -732,7 +732,7 @@ export const ROOMS: RoomDefinition[] = [
     heroBody:
       "RUNI is Runink's dedicated open-source room—kept separate from our commercial apps. It gives engineers standalone, standard-library Go packages and matching Rust crates for statistics, BM25 ranking, forecasting, and LLM output repair without sidecars or network hops.",
     heroPrimaryCta: "Explore the Benchmarks",
-    heroPrimaryHref: "#answer-desk",
+    heroPrimaryHref: "#benchmarks",
     heroSecondaryCta: "View RUNI on GitHub",
     heroSecondaryHref: "https://github.com/org-runink/runi",
     heroSecondaryExternal: true,
