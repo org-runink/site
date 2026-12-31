@@ -8,7 +8,7 @@ export function publicAsset(relPath: string): string {
   return `${base.endsWith("/") ? base : `${base}/`}${clean}`;
 }
 
-export const BRAND_LOGO = () => publicAsset("images/Runink_Logo_v2.png");
+export const BRAND_LOGO = () => publicAsset("images/runink-logo.png");
 /** The campus at sunset, with the board on the tower left blank for our banner. */
 export const CAMPUS_IMAGE = () => plate.url;
 /** The glass doors you walk through on the way in, one leaf per half.
