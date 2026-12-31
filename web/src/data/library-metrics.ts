@@ -141,7 +141,7 @@ export const THIN: Benchmark[] = [
 ];
 
 export const METHOD =
-  "Measured October 2026 on one 20-core aarch64 machine, Linux 6.17, Go 1.27.2 and Python 3.12.3, on the same generated data in the same session. Everything ran on CPU; medians of repeated runs, warm-up discarded. The data is generated, never captured. Absolute figures belong to that machine; the ratios are the portable part, and even those move with your data.";
+  "Measured October 2026 on one machine, an ASUS Ascent GX10 (NVIDIA GB10) with 20 cores, aarch64, Linux 6.17, running Go 1.27.2 and Python 3.12.3, on the same generated data in the same session. Everything ran on CPU; medians of repeated runs, warm-up discarded. The data is generated, never captured. Absolute figures belong to that machine; the ratios are the portable part, and even those move with your data.";
 
 /**
  * Speed means nothing if the answer is worse, so the ARIMAX benchmark checks
