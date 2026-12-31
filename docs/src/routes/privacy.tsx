@@ -31,7 +31,7 @@ function PrivacyPage() {
       <header className="border-b border-border">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 sm:px-8">
           <Link to="/" className="flex items-center gap-2.5" aria-label="Runink documentation home">
-            <RuninkMark className="h-7 w-6" />
+            <RuninkMark className="h-7 w-7" />
             <span className="font-semibold">docs.runink.org</span>
           </Link>
           <ThemeToggle />

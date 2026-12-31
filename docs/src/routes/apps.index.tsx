@@ -68,7 +68,7 @@ function AppsHubPage() {
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xs">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-8">
           <Link to="/" className="flex items-center gap-2.5">
-            <RuninkMark className="h-7 w-6 shrink-0 text-foreground" />
+            <RuninkMark className="h-7 w-7 shrink-0" />
             <span className="font-semibold tracking-tight">
               Runink <span className="font-normal text-muted-foreground">Applications</span>
             </span>

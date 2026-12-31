@@ -227,7 +227,7 @@ export function DocsShell({ product, activeDoc, headings = [], children }: DocsS
               {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
             <Link to="/" className="flex items-center gap-2.5">
-              <RuninkMark className="h-7 w-6 shrink-0 text-foreground" />
+              <RuninkMark className="h-7 w-7 shrink-0" />
               <span className="font-semibold tracking-tight text-foreground">
                 docs<span className="text-muted-foreground font-normal">.runink.org</span>
               </span>

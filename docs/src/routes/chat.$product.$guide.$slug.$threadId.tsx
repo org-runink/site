@@ -98,7 +98,7 @@ function PageChat() {
             </Link>
           </Button>
           <Link to="/" aria-label="Runink documentation home" className="hidden sm:block">
-            <RuninkMark className="h-7 w-6" />
+            <RuninkMark className="h-7 w-7" />
           </Link>
           <div className="min-w-0 border-l border-border pl-3">
             <p className="text-xs text-muted-foreground">{product.name} documentation</p>
