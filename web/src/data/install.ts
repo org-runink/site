@@ -88,7 +88,7 @@ export const PRODUCT_INSTALL: Partial<Record<RoomId, ProductInstall>> = {
       {
         label: "Add the module",
         command: "go get github.com/org-runink/runi",
-        body: "One module, nineteen independent packages. Importing one does not pull in the others.",
+        body: "One module, twenty packages. Take the one you need: a few build on a sibling inside the module, but nothing from outside the standard library comes with it.",
       },
       {
         label: "Rank documents in the request",

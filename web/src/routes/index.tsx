@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Building2, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Check, X } from "lucide-react";
 import { type RoomId } from "@/data/rooms";
+import { PLAIN } from "@/data/library-metrics";
 import { BRAND_LOGO, CAMPUS_DOORS, CAMPUS_IMAGE, LOBBY_DOORS } from "@/lib/assets";
 import { animateDoorsOpen, animateLandingHero, animateTowerApproach } from "@/lib/motion";
 import { SubFooter } from "@/components/SiteChrome";
@@ -230,6 +231,35 @@ function Index() {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </div>
+
+              {/*
+               * Three measured claims, inside the hero rather than in a band
+               * under it. The landing page is one screen that must not scroll,
+               * so a new section below the picture is not available; these sit
+               * in the space the buttons already left. They are deliberately
+               * the plain-language forms from data/library-metrics.ts, with no
+               * package names and no units to interpret -- the tables they come
+               * from are on the RUNI page, one click away.
+               */}
+              <dl
+                data-hero-reveal
+                className="mt-6 md:mt-8 hidden sm:flex flex-col gap-2.5 max-w-[46ch]"
+              >
+                {PLAIN.map((p) => (
+                  <div key={p.headline} className="flex gap-2.5">
+                    <Check
+                      className="shrink-0 mt-[3px] w-3.5 h-3.5 text-amber-bright"
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <dt className="font-semibold text-[13px] leading-snug text-ink">
+                        {p.headline}
+                      </dt>
+                      <dd className="text-[12px] leading-snug text-ink-muted">{p.short}</dd>
+                    </div>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             {/* The strip that used to run along the foot of the campus picture
