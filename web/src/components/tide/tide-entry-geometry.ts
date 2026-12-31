@@ -3,8 +3,10 @@ export const TIDE_SHIP = { x: 1660, y: 440, plateWidth: 1920, plateHeight: 1088 
 export const TIDE_ENTRY_MS = 2900;
 export const TIDE_ENTRY_MOBILE_MS = 2500;
 export function shipOnScreen(rect: { left: number; top: number; width: number; height: number }) {
-  return { x: rect.left + rect.width * TIDE_SHIP.x / TIDE_SHIP.plateWidth,
-    y: rect.top + rect.height * TIDE_SHIP.y / TIDE_SHIP.plateHeight };
+  return {
+    x: rect.left + (rect.width * TIDE_SHIP.x) / TIDE_SHIP.plateWidth,
+    y: rect.top + (rect.height * TIDE_SHIP.y) / TIDE_SHIP.plateHeight,
+  };
 }
 const ease = (n: number) => n * n * (3 - 2 * n);
 const part = (t: number, a: number, b: number) => ease(Math.min(1, Math.max(0, (t - a) / (b - a))));

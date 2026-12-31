@@ -111,7 +111,13 @@ export function Scene({
 
         <div className="scene-hotspots">
           {products.map((p) => (
-            <Building key={p.id} product={p} active={active?.id === p.id} onOpen={onOpen} {...(onPreview ? { onPreview } : {})} />
+            <Building
+              key={p.id}
+              product={p}
+              active={active?.id === p.id}
+              onOpen={onOpen}
+              {...(onPreview ? { onPreview } : {})}
+            />
           ))}
           <LibraryMark />
         </div>

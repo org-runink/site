@@ -16,9 +16,9 @@ describe("partners", () => {
     ]);
   });
 
-  it("serves every logo from /img/partners/ as a non-empty file under public", () => {
+  it("serves every logo from /images/partners/ as a non-empty file under public", () => {
     for (const p of partners) {
-      expect(p.logo.startsWith("/img/partners/")).toBe(true);
+      expect(p.logo.startsWith("/images/partners/")).toBe(true);
       const file = resolve(__dirname, "../../public", p.logo.slice(1));
       expect(existsSync(file)).toBe(true);
       expect(statSync(file).size).toBeGreaterThan(0);

@@ -9,13 +9,15 @@ export const FACE_SEATS = [
     name: "In your cloud",
     annual: 75,
     monthly: 86,
-    description: "Runs in your own cloud or data-warehouse account. Your data never arrives on our machines.",
+    description:
+      "Runs in your own cloud or data-warehouse account. Your data never arrives on our machines.",
   },
   {
     name: "Managed by Runink",
     annual: 90,
     monthly: 104,
-    description: "Nothing to deploy. Sign up and connect your sources; the work runs on Runink's machines.",
+    description:
+      "Nothing to deploy. Sign up and connect your sources; the work runs on Runink's machines.",
   },
   {
     name: "On your premises",
@@ -26,7 +28,6 @@ export const FACE_SEATS = [
 ] as const;
 
 export const FACE_PRICING = {
-  minimumSeats: 10,
   threeYearDiscountPercent: 10,
   recoveryFeePercent: 20,
   recoveryExample: { recovered: 10000, fee: 2000 },

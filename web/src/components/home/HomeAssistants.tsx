@@ -15,7 +15,13 @@ import runiLogo from "@/assets/runink-runi-logo.png.asset.json";
 type Assistant = "runink" | "face" | "pulse" | "tidde" | "libraries";
 // Only products that already have a verified assistant are offered here.
 const choices: { id: string; assistant: Assistant; name: string; logo: string; hint?: string }[] = [
-  { id: "runink", assistant: "runink", name: "RUNINK", logo: runinkLogo.url, hint: "Overall questions and information requests" },
+  {
+    id: "runink",
+    assistant: "runink",
+    name: "RUNINK",
+    logo: runinkLogo.url,
+    hint: "Overall questions and information requests",
+  },
   { id: "face", assistant: "face", name: "FACE", logo: faceLogo.url },
   { id: "pulse", assistant: "pulse", name: "PULSE", logo: pulseLogo.url },
   { id: "tidde", assistant: "tidde", name: "TIDDE", logo: tiddeLogo.url },
@@ -33,38 +39,103 @@ export function HomeAssistants() {
   useEffect(() => {
     if (!menu) return;
     panel.current?.querySelector<HTMLElement>("button")?.focus();
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setMenu(false); launcher.current?.focus(); } };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenu(false);
+        launcher.current?.focus();
+      }
+    };
     const onDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (!panel.current?.contains(target) && !launcher.current?.contains(target)) setMenu(false);
     };
     window.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
-    return () => { window.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
   }, [menu]);
 
-  const dismiss = () => { setActive(null); requestAnimationFrame(() => launcher.current?.focus()); };
+  const dismiss = () => {
+    setActive(null);
+    requestAnimationFrame(() => launcher.current?.focus());
+  };
 
-  if (active === "face") return <div className="home-chat-face"><FaceChatbot onDismiss={dismiss} /></div>;
-  if (active === "tidde") return <div className="home-chat-tidde"><TiddeChatbot onDismiss={dismiss} /></div>;
-  if (active === "runink") return <div className="home-chat-face"><RuninkChatbot onDismiss={dismiss} /></div>;
-  if (active === "pulse") return <div className="home-chat-face"><PulseChatbot onDismiss={dismiss} /></div>;
+  if (active === "face")
+    return (
+      <div className="home-chat-face">
+        <FaceChatbot onDismiss={dismiss} />
+      </div>
+    );
+  if (active === "tidde")
+    return (
+      <div className="home-chat-tidde">
+        <TiddeChatbot onDismiss={dismiss} />
+      </div>
+    );
+  if (active === "runink")
+    return (
+      <div className="home-chat-face">
+        <RuninkChatbot onDismiss={dismiss} />
+      </div>
+    );
+  if (active === "pulse")
+    return (
+      <div className="home-chat-face">
+        <PulseChatbot onDismiss={dismiss} />
+      </div>
+    );
   if (active === "libraries") return <LibrariesChatbot onDismiss={dismiss} />;
 
-  return <div className="home-assist">
-    {menu && <div ref={panel} id="home-assist-menu" className="home-assist-menu" role="dialog" aria-labelledby="home-assist-title">
-      <h2 id="home-assist-title">Product chatbots</h2>
-      <p>Choose a product assistant. Conversations stay in this tab and are cleared on reload.</p>
-      <div className="home-assist-grid">
-        {choices.map((c) => <button key={c.id} type="button" onClick={() => { setMenu(false); setActive(c.assistant); }}>
-          <img src={c.logo} alt="" width={40} height={40} />
-          <span><strong>{c.name}</strong><small>{c.hint ?? "Open assistant"}</small></span>
-        </button>)}
+  return (
+    <div className="home-assist">
+      {menu && (
+        <div
+          ref={panel}
+          id="home-assist-menu"
+          className="home-assist-menu"
+          role="dialog"
+          aria-labelledby="home-assist-title"
+        >
+          <h2 id="home-assist-title">Product chatbots</h2>
+          <p>
+            Choose a product assistant. Conversations stay in this tab and are cleared on reload.
+          </p>
+          <div className="home-assist-grid">
+            {choices.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => {
+                  setMenu(false);
+                  setActive(c.assistant);
+                }}
+              >
+                <img src={c.logo} alt="" width={40} height={40} />
+                <span>
+                  <strong>{c.name}</strong>
+                  <small>{c.hint ?? "Open assistant"}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="home-assist-launch">
+        <span aria-hidden="true">Chatbot</span>
+        <button
+          ref={launcher}
+          type="button"
+          aria-label="Open product chatbots"
+          aria-haspopup="dialog"
+          aria-expanded={menu}
+          aria-controls="home-assist-menu"
+          onClick={() => setMenu((m) => !m)}
+        >
+          <MessageCircle size={22} aria-hidden="true" />
+        </button>
       </div>
-    </div>}
-    <div className="home-assist-launch">
-      <span aria-hidden="true">Chatbot</span>
-      <button ref={launcher} type="button" aria-label="Open product chatbots" aria-haspopup="dialog" aria-expanded={menu} aria-controls="home-assist-menu" onClick={() => setMenu((m) => !m)}><MessageCircle size={22} aria-hidden="true" /></button>
     </div>
-  </div>;
+  );
 }

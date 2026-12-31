@@ -40,13 +40,7 @@ export function Building({
       {logos[product.id] ? (
         <span className="building-marker" aria-hidden="true">
           <span className="building-ring" />
-          <img
-            className="building-logo"
-            src={logos[product.id]}
-            alt=""
-            width={56}
-            height={56}
-          />
+          <img className="building-logo" src={logos[product.id]} alt="" width={56} height={56} />
         </span>
       ) : null}
       <span className="building-name">{product.name}</span>

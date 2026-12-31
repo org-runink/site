@@ -13,7 +13,10 @@ const MONITORS = [
   { x: 1270, y: 558, w: 172, h: 78, format: "pc-tall" },
 ];
 const pct = (r: { x: number; y: number; w: number; h: number }) => ({
-  left: `${(r.x / 1920) * 100}%`, top: `${(r.y / 1088) * 100}%`, width: `${(r.w / 1920) * 100}%`, height: `${(r.h / 1088) * 100}%`,
+  left: `${(r.x / 1920) * 100}%`,
+  top: `${(r.y / 1088) * 100}%`,
+  width: `${(r.w / 1920) * 100}%`,
+  height: `${(r.h / 1088) * 100}%`,
 });
 
 /**
@@ -26,14 +29,29 @@ export function PulseControlRoom() {
   return (
     <div className="pulse-room" aria-hidden="true">
       <div className="pulse-frame">
-        <img className="pulse-room-image" src={room.url} alt="" fetchPriority="high" decoding="sync" />
-        <div className="pulse-band" style={pct(BAND)}><img src={pulseLogo.url} alt="" decoding="sync" /><span>PULSE</span></div>
+        <img
+          className="pulse-room-image"
+          src={room.url}
+          alt=""
+          fetchPriority="high"
+          decoding="sync"
+        />
+        <div className="pulse-band" style={pct(BAND)}>
+          <img src={pulseLogo.url} alt="" decoding="sync" />
+          <span>PULSE</span>
+        </div>
         <div className="pulse-wall" style={pct(WALL)}>
-          <div className="pulse-wall-wide"><PulseCampaign className="pc-wide" /></div>
-          <div className="pulse-wall-tall"><PulseCampaign className="pc-tall" /></div>
+          <div className="pulse-wall-wide">
+            <PulseCampaign className="pc-wide" />
+          </div>
+          <div className="pulse-wall-tall">
+            <PulseCampaign className="pc-tall" />
+          </div>
         </div>
         {MONITORS.map((m) => (
-          <div key={m.format} className="pulse-monitor" style={pct(m)}><PulseCampaign className={m.format} /></div>
+          <div key={m.format} className="pulse-monitor" style={pct(m)}>
+            <PulseCampaign className={m.format} />
+          </div>
         ))}
       </div>
       <div className="pulse-veil" />

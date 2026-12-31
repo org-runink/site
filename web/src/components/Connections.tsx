@@ -32,8 +32,13 @@ export function Connections({ paused }: { paused: boolean }) {
   }, [paused]);
 
   return (
-    <svg ref={ref} className="scene-links" viewBox={`0 0 ${PLATE.width} ${PLATE.height}`}
-      preserveAspectRatio="none" aria-hidden="true">
+    <svg
+      ref={ref}
+      className="scene-links"
+      viewBox={`0 0 ${PLATE.width} ${PLATE.height}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
       {LINKS.map(([a, b, bend], i) => {
         const d = curve(a, b, bend);
         return (
@@ -42,8 +47,15 @@ export function Connections({ paused }: { paused: boolean }) {
             <path d={d} className="link-line" />
             {[0, 1].map((k) => (
               <circle key={k} r="5" className="link-packet">
-                <animateMotion dur="6s" begin={`${k * 3 + i * 0.6}s`} repeatCount="indefinite" path={d}
-                  keyPoints={i % 2 ? "1;0" : "0;1"} keyTimes="0;1" calcMode="linear" />
+                <animateMotion
+                  dur="6s"
+                  begin={`${k * 3 + i * 0.6}s`}
+                  repeatCount="indefinite"
+                  path={d}
+                  keyPoints={i % 2 ? "1;0" : "0;1"}
+                  keyTimes="0;1"
+                  calcMode="linear"
+                />
               </circle>
             ))}
           </g>

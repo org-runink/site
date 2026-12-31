@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { FACE_PRICING, FACE_SEATS, MARKETPLACE_URL, TRIAL_DATA_SOURCES, TRIAL_DAYS } from "@/config/site";
+import {
+  FACE_PRICING,
+  FACE_SEATS,
+  MARKETPLACE_URL,
+  TRIAL_DATA_SOURCES,
+  TRIAL_DAYS,
+} from "@/config/site";
 
 describe("Runink FACE public offer", () => {
   it("offers the supplied 14-day trial with up to 3 data sources", () => {
@@ -22,7 +28,7 @@ describe("Runink FACE public offer", () => {
   });
 
   it("starts paid plans at 10 seats and takes 10% off a three-year term", () => {
-    expect(FACE_PRICING.minimumSeats).toBe(10);
+    expect(FACE_PRICING).not.toHaveProperty("minimumSeats");
     expect(FACE_PRICING.threeYearDiscountPercent).toBe(10);
   });
 
@@ -31,7 +37,10 @@ describe("Runink FACE public offer", () => {
       seat: 110,
       termMonths: 36,
       seatsPerServer: 80,
-      servers: [{ name: "GX10", monthly: 749 }, { name: "EVO-X3", monthly: 599 }],
+      servers: [
+        { name: "GX10", monthly: 749 },
+        { name: "EVO-X3", monthly: 599 },
+      ],
     });
   });
 

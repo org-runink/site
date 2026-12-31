@@ -4,6 +4,8 @@ import { createAnimatable } from "./engine";
 import { glowSize, onWidthChange } from "./fit";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
+/** The old home hero, and any redesign surface that opts in (landing hero, product rooms). */
+const HERO = ".hero, [data-motion-hero]";
 
 type Axis = (value: number, durationMs?: number) => unknown;
 
@@ -17,7 +19,7 @@ type Axis = (value: number, durationMs?: number) => unknown;
  */
 export function heroGlow(root: ParentNode): Stop {
   if (!window.matchMedia(FINE_POINTER).matches) return noop;
-  const hero = root.querySelector<HTMLElement>(".hero");
+  const hero = root.querySelector<HTMLElement>(HERO);
   if (!hero) return noop;
 
   const { opacity, followMs, fadeMs } = MOTION.glow;

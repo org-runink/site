@@ -29,16 +29,22 @@ export function Walker({ id, size = 96 }: { id: ProductId; size?: number }) {
         keyTimes="0;0.1;0.45;0.55;0.9;1"
         rotate="0"
       />
-      <ellipse className="walker-shadow" cx={size * 0.08} cy="2" rx={size * 0.38} ry={size * 0.07} />
-      <g className="mascot-facing" style={{ animationDuration: `${WALK_SECONDS}s` }}>
-      <image
-        className="mascot-render"
-        href={href}
-        x={-size / 2}
-        y={-size}
-        width={size}
-        height={size}
+      <ellipse
+        className="walker-shadow"
+        cx={size * 0.08}
+        cy="2"
+        rx={size * 0.38}
+        ry={size * 0.07}
       />
+      <g className="mascot-facing" style={{ animationDuration: `${WALK_SECONDS}s` }}>
+        <image
+          className="mascot-render"
+          href={href}
+          x={-size / 2}
+          y={-size}
+          width={size}
+          height={size}
+        />
       </g>
     </g>
   );

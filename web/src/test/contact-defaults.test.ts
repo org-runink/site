@@ -9,7 +9,10 @@ describe("contact form defaults", () => {
     expect(contactDefaults({ intent: "quote" }).intent).toBe("quote");
   });
   it("preselects the invoice-audit request from ?intent=invoices", () => {
-    expect(contactDefaults({ product: "face", intent: "invoices" })).toEqual({ product: "face", intent: "invoices" });
+    expect(contactDefaults({ product: "face", intent: "invoices" })).toEqual({
+      product: "face",
+      intent: "invoices",
+    });
   });
   it("ignores unknown values and defaults to a demo", () => {
     expect(contactDefaults({ product: "x", intent: "y" })).toEqual({ product: "", intent: "demo" });

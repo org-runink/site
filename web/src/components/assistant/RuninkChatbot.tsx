@@ -1,14 +1,14 @@
 import { AssistantPanel } from "./AssistantPanel";
 import { ChatLauncher } from "./ChatLauncher";
 import { askRuninkAssistant } from "@/lib/assistant-client";
-import logo from "@/assets/runink-logo.png.asset.json";
+import { BRAND_LOGO } from "@/lib/assets";
 
 /** The general Runink assistant: overall information, and information requests. */
 export function RuninkChatbot({ onDismiss }: { onDismiss: () => void }) {
   return (
     <AssistantPanel
       name="Runink assistant"
-      logo={logo.url}
+      logo={BRAND_LOGO()}
       ask={askRuninkAssistant}
       inquiryKind="reception"
       onDismiss={onDismiss}
@@ -20,5 +20,5 @@ export function RuninkChatbot({ onDismiss }: { onDismiss: () => void }) {
 
 /** The same assistant behind a corner launcher, for pages that have no chat of their own. */
 export function RuninkLauncher() {
-  return <ChatLauncher label="Runink assistant" logo={logo.url} Panel={RuninkChatbot} />;
+  return <ChatLauncher label="Runink assistant" logo={BRAND_LOGO()} Panel={RuninkChatbot} />;
 }

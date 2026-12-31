@@ -12,12 +12,19 @@ const SCREEN = { x: 1448, y: 416, w: 312, h: 170 };
 const PLATE = { x: 1395, y: 640, w: 132, h: 30 };
 const STICKER = { x: 1690, y: 572, w: 58, h: 16 };
 const pct = (r: { x: number; y: number; w: number; h: number }) => ({
-  left: `${(r.x / 1920) * 100}%`, top: `${(r.y / 1088) * 100}%`, width: `${(r.w / 1920) * 100}%`, height: `${(r.h / 1088) * 100}%`,
+  left: `${(r.x / 1920) * 100}%`,
+  top: `${(r.y / 1088) * 100}%`,
+  width: `${(r.w / 1920) * 100}%`,
+  height: `${(r.h / 1088) * 100}%`,
 });
 
 /** Letter-by-letter reveal driven by --type (0..1), already snapped to whole characters by the entry. */
 function Typed({ text }: { text: string }) {
-  return <span className="atelier-type" style={{ ["--n" as string]: text.length }}>{text}</span>;
+  return (
+    <span className="atelier-type" style={{ ["--n" as string]: text.length }}>
+      {text}
+    </span>
+  );
 }
 
 /**
@@ -33,14 +40,37 @@ export function LibraryAtelier({ focus }: { focus: AtelierFocus }) {
       <div className="atelier-frame">
         <img className="atelier-image" src={atelier.url} alt="" decoding="sync" />
         <div className="atelier-screen" style={pct(SCREEN)}>
-          <div className="atelier-screen-head"><img src={focus === "runi" ? runi.url : libs.url} alt="" decoding="sync" />{focus}</div>
+          <div className="atelier-screen-head">
+            <img src={focus === "runi" ? runi.url : libs.url} alt="" decoding="sync" />
+            {focus}
+          </div>
           {focus === "river" ? (
-            <pre>{"$ "}<Typed text={TYPED.river} />{"\n"}<span className="atelier-status">{"● workstation ready"}</span></pre>
+            <pre>
+              {"$ "}
+              <Typed text={TYPED.river} />
+              {"\n"}
+              <span className="atelier-status">{"● workstation ready"}</span>
+            </pre>
           ) : (
-            <pre>{"$ "}<Typed text={TYPED.runi} />{"\n"}<span className="atelier-status atelier-tree">{"runink/runi\n├── 18 Go packages\n└── 0 dependencies"}</span></pre>
+            <pre>
+              {"$ "}
+              <Typed text={TYPED.runi} />
+              {"\n"}
+              <span className="atelier-status atelier-tree">
+                {"runink/runi\n├── 18 Go packages\n└── 0 dependencies"}
+              </span>
+            </pre>
           )}
         </div>
-        {focus === "river" ? <div className="atelier-plate" style={pct(PLATE)}>RIVER</div> : <div className="atelier-sticker" style={pct(STICKER)}>RUNI</div>}
+        {focus === "river" ? (
+          <div className="atelier-plate" style={pct(PLATE)}>
+            RIVER
+          </div>
+        ) : (
+          <div className="atelier-sticker" style={pct(STICKER)}>
+            RUNI
+          </div>
+        )}
       </div>
       <div className="atelier-veil" />
     </div>

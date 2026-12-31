@@ -14,7 +14,12 @@ afterEach(() => {
 
 describe("consent categories", () => {
   it("saves independent functional, analytics, performance and advertisement choices", () => {
-    render(<><div id="site-content" /><ConsentManager /></>);
+    render(
+      <>
+        <div id="site-content" />
+        <ConsentManager />
+      </>,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Cookie settings" }));
     fireEvent.click(screen.getByRole("switch", { name: "Allow functional" }));
