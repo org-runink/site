@@ -1,6 +1,7 @@
 # CLAUDE.md — site (runink.org)
 
-Workspace map and cross-repo rules: `../CLAUDE.md` (the org-runink workspace root). This
+The product repos named below are checked out beside this one under `~/Documents/org-runink/`; the
+workspace file `../CLAUDE.md` holds only the owner's workspace-wide rules (all new code is Rust). This
 file covers this repo only.
 
 ## What this is
@@ -24,7 +25,7 @@ looking for any of it, it is in git history, not on disk.
 - **No code dependencies.** `web/` is self-contained: no workspace packages, no imports
   from core/face/pulse.
 - **Content is sourced from** the product repos: claims must be backed by `../face`,
-  `../pulse`, `../core`, `../river` (verify against their `origin/main`, not a checkout).
+  `../pulse`, `../tidde` (was `core`), `../river` (verify against their `origin/main`, not a checkout).
 - **Not here:** the Runink River documentation site lives in the river repo
   (`river/website/`, Hugo + Hextra). The Flutter shared UI is `org-runink/ui`.
 
