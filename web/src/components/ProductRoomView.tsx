@@ -34,6 +34,7 @@ import {
 import { RoomStage } from "@/components/RoomStage";
 import { ProductScreens } from "@/components/ProductScreens";
 import { ProductInstall } from "@/components/ProductInstall";
+import { LibraryMetrics } from "@/components/LibraryMetrics";
 import { PRODUCT_INSTALL } from "@/data/install";
 import { ProductPricing } from "@/components/ProductPricing";
 import { ROOM_STAGE } from "@/data/room-stage";
@@ -691,6 +692,12 @@ export function ProductRoomView({ room }: { room: RoomDefinition }) {
 
         {/* What it costs. Last, after the work it does: the reader who has
             seen the screens and the desk is the one the price is for. */}
+        {/*
+         * The benchmarks the hero promises. Only the open-source room has them:
+         * they are measurements of RUNI, published in its own repository, and
+         * there is nothing equivalent to show for a commercial product.
+         */}
+        {room.isOpenSource ? <LibraryMetrics /> : null}
         <ProductInstall room={room.id} accent={isOlive ? "olive" : "amber"} />
 
         <ProductPricing room={room.id} accent={isOlive ? "olive" : "amber"} />
