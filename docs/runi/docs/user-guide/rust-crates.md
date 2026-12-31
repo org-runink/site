@@ -1,10 +1,10 @@
 ---
 type: Guide
 title: "Runi for Rust on crates.io"
-description: "The Runi libraries published for Rust on crates.io: the seventeen crates, how to add one to a project, their Apache-2.0 licence, and the three similarly named crates that are not ours."
+description: "The Runi libraries published for Rust on crates.io: the twenty-one crates, how to add one to a project, their Apache-2.0 licence, and the three similarly named crates that are not ours."
 tags: [runi, user, user-guide, rust]
 okf_version: "0.3"
-updated: "2026-12-08"
+updated: "2026-12-31"
 x-runink-product: runi
 x-runink-guide: user-guide
 x-runink-group: "User Guide"
@@ -30,6 +30,8 @@ cargo add runi-bm25
 | --- | --- | --- |
 | [`runi-avro`](https://crates.io/crates/runi-avro) | Apache Avro binary encoding and Object Container Files (null and deflate codecs), standard library only. | 0.1.0 |
 | [`runi-barn`](https://crates.io/crates/runi-barn) | Append-only versioned key/value tables on an object store: Avro data files, a JSON commit log, time travel, every object sealed at rest. | 0.2.0 |
+| [`runi-barn-opensearch`](https://crates.io/crates/runi-barn-opensearch) | Index a Barn table's change feed into OpenSearch through the _bulk API: idempotent replays, partial-failure reports, retry with backoff. | 0.1.1 |
+| [`runi-barn-otel`](https://crates.io/crates/runi-barn-otel) | OpenTelemetry traces and metrics for Barn: a Store wrapper counting and timing every object-store call and every lost commit race, plus table-operation spans. | 0.1.1 |
 | [`runi-bm25`](https://crates.io/crates/runi-bm25) | BM25 document ranking: Unicode tokeniser, flat postings, explained scores. | 0.1.0 |
 | [`runi-budget`](https://crates.io/crates/runi-budget) | One deadline split between the phases of a piece of work, with an honest ledger of how each spent its share. | 0.1.0 |
 | [`runi-chain`](https://crates.io/crates/runi-chain) | Tamper-evident hash chains: seal records, verify where and how a chain broke. | 0.1.0 |
@@ -44,7 +46,9 @@ cargo add runi-bm25
 | [`runi-stats`](https://crates.io/crates/runi-stats) | Describe, split, scale and test a column: the first ten minutes of a data problem. | 0.1.0 |
 | [`runi-sustain`](https://crates.io/crates/runi-sustain) | Anti-flap decisions on noisy series: hysteresis, debounce, N-of-M, banded levels with deadbands, slew limiting. | 0.1.0 |
 | [`runi-throttle`](https://crates.io/crates/runi-throttle) | Caps on how often something acts: GCRA bucket, fixed-window quota, per-key cooldown, jittered backoff, circuit breaker. | 0.1.0 |
+| [`runi-toml`](https://crates.io/crates/runi-toml) | A strict TOML v1.0.0 reader: the document as values, with the line and column of every problem, standard library only. | 0.1.0 |
 | [`runi-toon`](https://crates.io/crates/runi-toon) | TOON, the token-frugal table format models write: reader, writer, typed encode and decode. | 0.1.0 |
+| [`runi-tree`](https://crates.io/crates/runi-tree) | Subtree sums, maxima and top-k over a hierarchy, kept current as single nodes change, standard library only. | 0.1.0 |
 
 The descriptions are the ones shown on each crate's crates.io page. Versions move; crates.io is the source of truth for the current one.
 

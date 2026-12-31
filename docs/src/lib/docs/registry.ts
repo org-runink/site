@@ -82,7 +82,7 @@ export const PRODUCTS: ProductMeta[] = [
     id: "runi",
     name: "Runi",
     fullName: "Runi Go Packages",
-    tagline: "Eighteen Zero-Dependency Go Packages for Data & AI",
+    tagline: "Twenty Zero-Dependency Go Packages for Data & AI",
     summary:
       "Open-source Go library collection covering TOON encoding, BM25 search, drift detection, ARIMAX forecasting, Avro, rate/throttle control, and statistics with zero external dependencies.",
     badge: "Go Library · OSS",
@@ -112,7 +112,14 @@ export const PRODUCTS: ProductMeta[] = [
  */
 export type ChatAssistant =
   | { kind: "runink"; id: "runink"; name: string; tagline: string; logoUrl: string }
-  | { kind: "product"; id: ProductId; name: string; tagline: string; logoUrl?: string; product: ProductMeta };
+  | {
+      kind: "product";
+      id: ProductId;
+      name: string;
+      tagline: string;
+      logoUrl?: string;
+      product: ProductMeta;
+    };
 
 export const CHAT_ASSISTANTS: ChatAssistant[] = [
   {
@@ -122,16 +129,14 @@ export const CHAT_ASSISTANTS: ChatAssistant[] = [
     tagline: "General questions about Runink",
     logoUrl: brand(runinkLogo.url),
   },
-  ...PRODUCTS.map(
-    (product): ChatAssistant => ({
-      kind: "product",
-      id: product.id,
-      name: product.name,
-      tagline: "Open assistant",
-      ...(product.logoUrl ? { logoUrl: product.logoUrl } : {}),
-      product,
-    }),
-  ),
+  ...PRODUCTS.map((product): ChatAssistant => ({
+    kind: "product",
+    id: product.id,
+    name: product.name,
+    tagline: "Open assistant",
+    ...(product.logoUrl ? { logoUrl: product.logoUrl } : {}),
+    product,
+  })),
 ];
 
 export const GUIDES: GuideMeta[] = [
@@ -381,6 +386,53 @@ export function generateProductLlmsTxt(productId: ProductId): string {
       lines.push(`- [${doc.frontmatter.title}](https://docs.runink.org${doc.rawPath})${desc}`);
     }
     lines.push("");
+  }
+
+  return lines.join("\n");
+}
+/**
+ * The site-wide index at /llms.txt.
+ *
+ * This used to be a hand-written file in public/. It drifted badly: 326 of its 511 entries no
+ * longer matched the page they described, 38 pointed at pages that had been deleted, and it told
+ * every AI crawler that runi is BSD-3-Clause when it is Apache-2.0. Our own site assistant read
+ * that file and repeated the wrong licence to a visitor, which is how it was found.
+ *
+ * A summary of the corpus kept by hand will always drift from the corpus. This one is built from
+ * the same registry that /llms-full.txt is built from, so the two cannot disagree and neither can
+ * fall behind the pages.
+ */
+export function generateLlmsTxt(): string {
+  const docs = getAllDocs();
+  const lines: string[] = [
+    "# Runink Documentation (docs.runink.org)",
+    "",
+    `> Complete OKF v0.3 documentation corpus (${docs.length} pages) for ${PRODUCTS.map((p) => p.fullName).join(", ")}.`,
+    "",
+    "## AI Endpoints",
+    "- Full corpus bundle: /llms-full.txt",
+    "- Individual page raw OKF Markdown: /raw/{product}/{guide}/{slug}.md",
+    "",
+  ];
+
+  for (const product of PRODUCTS) {
+    const productDocs = getDocsByProduct(product.id);
+    if (productDocs.length === 0) continue;
+    const openSource = product.category === "open-source" ? " (Open Source)" : "";
+    lines.push(
+      `## ${product.fullName} — ${product.tagline}${openSource} (${productDocs.length} pages)`,
+      "",
+    );
+    for (const guide of GUIDES) {
+      const guideDocs = getDocsByGuide(product.id, guide.id);
+      if (guideDocs.length === 0) continue;
+      lines.push(`### ${guide.label}`, "");
+      for (const doc of guideDocs) {
+        const desc = doc.frontmatter.description ? `: ${doc.frontmatter.description}` : "";
+        lines.push(`- [${doc.frontmatter.title}](${doc.rawPath})${desc}`);
+      }
+      lines.push("");
+    }
   }
 
   return lines.join("\n");
