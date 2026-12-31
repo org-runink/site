@@ -1,5 +1,5 @@
 import room from "@/assets/runink-pulse-room.webp.asset.json";
-import pulseLogo from "@/assets/runink-logo-pulse.png.asset.json";
+import pulseLogo from "@/assets/pulse-logo.png.asset.json";
 import { PulseCampaign } from "./PulseCampaign";
 
 export const pulseRoomUrl = room.url;

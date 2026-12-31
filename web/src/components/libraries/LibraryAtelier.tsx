@@ -1,6 +1,6 @@
 import atelier from "@/assets/runink-libraries-atelier.webp.asset.json";
-import libs from "@/assets/runink-logo-river_runi.png.asset.json";
-import runi from "@/assets/runink-runi-logo.png.asset.json";
+import libs from "@/assets/river-logo.png.asset.json";
+import runi from "@/assets/runi-logo.png.asset.json";
 import { TYPED } from "@/components/entry/journeys";
 
 export const atelierUrl = atelier.url;

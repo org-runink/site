@@ -1,5 +1,5 @@
 import terminal from "@/assets/runink-tide-terminal.webp.asset.json";
-import logo from "@/assets/runink-logo-tide.png.asset.json";
+import logo from "@/assets/tidde-logo.png.asset.json";
 
 export const tideTerminalUrl = terminal.url;
 export const tideLogoUrl = logo.url;

@@ -36,3 +36,13 @@ dist-ssr
 .env.local
 src/content/docs/
 public/_brand/
+
+# Logos staged from web/public/images by scripts/stage-brand.sh: one canonical copy, not two.
+public/brand/runink-logo.png
+public/brand/runink-barn-logo.png
+public/brand/runink-face-logo.png
+public/brand/runink-luna-logo.png
+public/brand/runink-pulse-logo.png
+public/brand/runink-river-logo.png
+public/brand/runink-runi-logo.png
+public/brand/runink-tidde-logo.png

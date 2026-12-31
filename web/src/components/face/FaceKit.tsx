@@ -1,9 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Check, FileText, Image as ImageIcon, Pencil, X } from "lucide-react";
-import shadowMark from "@/assets/runink-face-shadow.png.asset.json";
-import faceLogo from "@/assets/runink-face-logo.png.asset.json";
+import faceLogo from "@/assets/face-logo.png.asset.json";
 
-/** The FACE puppy logo, drawn as a flat shadow shape so it reads on any dark surface. */
+/**
+ * The FACE puppy logo as a flat shape, so it reads on any dark surface.
+ *
+ * The flattening used to be baked into a separate silhouette PNG. That file was one of the
+ * duplicate logos, so the shape is now taken from the canonical artwork and flattened in CSS
+ * (.fx-face-shadow) - one picture, one copy, same result at this size.
+ */
 export function FaceShadowMark({
   size = 20,
   className = "",
@@ -13,7 +18,7 @@ export function FaceShadowMark({
 }) {
   return (
     <img
-      src={shadowMark.url}
+      src={faceLogo.url}
       alt=""
       width={size}
       height={size}

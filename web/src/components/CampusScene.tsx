@@ -17,7 +17,11 @@ import { publicAsset } from "@/lib/assets";
  * This file used to drive traffic, walkers and drones along the road as well.
  * That is gone.
  */
-const BILLBOARD = { left: 632 / 1920, top: 342 / 1088, width: 220 / 1920, height: 128 / 1088 };
+// The 632-852 x 342-470 box is the sign INCLUDING its dark frame and corner
+// bolts. Painting the banner over all of it covered the frame, so the banner
+// read as a rectangle laid on the picture. The board is inset to the lit panel
+// inside the frame, which leaves the sign's own edge and bolts showing.
+const BILLBOARD = { left: 640 / 1920, top: 350 / 1088, width: 204 / 1920, height: 112 / 1088 };
 
 type Board = { left: number; top: number; width: number; height: number };
 

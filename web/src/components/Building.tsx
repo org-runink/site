@@ -1,7 +1,7 @@
 import type { Product, ProductId } from "./runink-products";
-import face from "@/assets/runink-logo-face.png.asset.json";
-import pulse from "@/assets/runink-logo-pulse.png.asset.json";
-import tide from "@/assets/runink-logo-tide.png.asset.json";
+import face from "@/assets/face-logo.png.asset.json";
+import pulse from "@/assets/pulse-logo.png.asset.json";
+import tide from "@/assets/tidde-logo.png.asset.json";
 
 // River and Runi share one logo: both are the open-source libraries, so their
 // mark is drawn once, midway between the two labels (see Scene's LibraryMark).

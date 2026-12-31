@@ -4,7 +4,7 @@ import { Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { askLibrariesAssistant } from "@/lib/assistant-client";
 import { visitorQuestions } from "@/lib/assistant-input";
-import riverLogo from "@/assets/runink-logo-river_runi.png.asset.json";
+import riverLogo from "@/assets/river-logo.png.asset.json";
 
 type Turn = { role: "user" | "assistant"; content: string };
 

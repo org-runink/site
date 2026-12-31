@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import plate from "@/assets/runink-sunset-sign-only.webp.asset.json";
-import libs from "@/assets/runink-logo-river_runi.png.asset.json";
+import libs from "@/assets/river-logo.png.asset.json";
 import facilitySign from "@/assets/runink-billboard-capture-v3.png.asset.json";
 import { Building } from "./Building";
 import { Connections } from "./Connections";

@@ -2,9 +2,9 @@
 // Source: github.com/org-runink/site (content/products, content/river.md, data/leadership.yaml).
 // Missing facts stay as visible [TO COMPLETE: ...] markers; never invent content.
 
-import faceLogo from "@/assets/runink-logo-face.png.asset.json";
-import tideLogo from "@/assets/runink-logo-tide.png.asset.json";
-import pulseLogo from "@/assets/runink-logo-pulse.png.asset.json";
+import faceLogo from "@/assets/face-logo.png.asset.json";
+import tideLogo from "@/assets/tidde-logo.png.asset.json";
+import pulseLogo from "@/assets/pulse-logo.png.asset.json";
 
 export const GITHUB_ORG = "https://github.com/org-runink";
 export const CONTACT_EMAIL = "contact@runink.org";

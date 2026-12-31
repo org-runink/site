@@ -37,6 +37,20 @@ export type Arrival = {
   from?: { x?: number; y?: number; rotate?: number; scale?: number };
   at: number;
   duration: number;
+  /**
+   * A second move once it has arrived: travel out, hold, then come back.
+   *
+   * The crane uses it to carry the book over and leave it. `x` is how far it
+   * goes, as a percentage of the LAYER box - the layer is object-cover, so it
+   * is measured on the rendered page and not off the artwork.
+   */
+  place?: {
+    x: number;
+    at: number;
+    out: number;
+    hold: number;
+    back: number;
+  };
 };
 
 /** Layers that come on one at a time, in order. */
@@ -145,16 +159,34 @@ export const ROOM_STAGE: Record<RoomId, RoomStageSpec> = {
     arrivals: [
       // Far enough to read as an arm coming down off its rail: 11% was a fade
       // with a nudge, and nobody saw it move.
-      { file: "room-runi-arm", motion: "enter", from: { y: -34 }, at: 300, duration: 980 },
+      {
+        file: "room-runi-arm",
+        motion: "enter",
+        from: { y: -34 },
+        at: 300,
+        duration: 980,
+        // The arm hangs from a carriage on the rail, so it travels along the
+        // rail: it slides 16% of the layer box towards the dog, which puts the
+        // claw over the spot on the bench where the book ends up, waits while
+        // the book settles, and slides back. Measured on the rendered page -
+        // 22% and the claw runs into the dog, 26% and it ends up in the
+        // bookshelf behind her.
+        place: { x: 16, at: 1280, out: 620, hold: 240, back: 640 },
+      },
       // The book ends on the table under the dog's paw, which is where the
-      // layer now sits. It travels there from the claw: -30% across and -25%
-      // down of the frame puts its start at the gripper, so the crane carries
-      // it over and sets it down in front of the reader.
+      // layer sits. It travels there from the claw, so the crane is seen to
+      // carry it over and set it down in front of the reader.
       {
         file: "room-runi-book",
         motion: "enter",
-        from: { x: -30, y: -25 },
-        at: 1060,
+        // -26% across and -26% down is where the book sits in the gripper of the
+        // claw. It is measured on the RENDERED page by moving the layer, not
+        // off the ART, because the layer is object-cover: the percentage is of the
+        // element box and the art is scaled and cropped inside it.
+        from: { x: -26, y: -26 },
+        // The arm lands at 1280. Starting the book before that put it beside a
+        // claw that was still coming down, so it read as appearing from nowhere.
+        at: 1280,
         duration: 760,
       },
     ],
