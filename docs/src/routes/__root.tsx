@@ -201,7 +201,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   // Analytics follows the banner's answer and nothing is loaded before a yes; see lib/analytics.
-  useEffect(() => initAnalytics(import.meta.env.VITE_GA_ID ?? ""), []);
+  useEffect(() => initAnalytics(import.meta.env["VITE_GA_ID"] ?? ""), []);
 
   return (
     <QueryClientProvider client={queryClient}>

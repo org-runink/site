@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 import { AskGuidePanel } from "@/components/docs/AskGuidePanel";
 import { getDoc } from "@/lib/docs/registry";
 
@@ -19,7 +19,7 @@ function sse(...frames: string[]): Response {
 // assistant.json is the runtime source of the endpoint; a test fetch answers it 404 unless it is
 // given content, and every other URL goes to the handler under test.
 let assistantFile: Response | null = null;
-function stubFetch(handler: ReturnType<typeof vi.fn>) {
+function stubFetch(handler: Mock<(url: string, init?: RequestInit) => unknown>) {
   vi.stubGlobal("fetch", (url: string, init?: RequestInit) =>
     String(url).endsWith("assistant.json")
       ? Promise.resolve(assistantFile ?? new Response("", { status: 404 }))
