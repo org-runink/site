@@ -736,15 +736,20 @@ export function animateRoomStage(root: HTMLElement, spec: RoomStageSpec): StopFn
     /*
      * A layer that is carried has to be seen doing the carrying. The crane came
      * down and then stood still while the book crossed the room on its own, so
-     * nothing connected the two. The arm leans out over the bench while the book
-     * travels, holds while it settles, and comes back to rest.
+     * nothing connected the two.
+     *
+     * It travels along its rail, because that is the one direction a crane on a
+     * carriage can go: out towards the bench while the book is on its way, a
+     * hold while the book settles, then back to where it started. Rotating it
+     * about its mount was the first attempt and it was wrong twice over - a
+     * carriage does not pivot, and swinging it lifted the claw away from the
+     * bench instead of bringing it closer.
      */
     if (a.place) {
-      el.style.transformOrigin = a.place.origin;
-      tl.add(el, { rotate: [0, a.place.rotate], duration: a.place.out }, a.place.at);
+      tl.add(el, { translateX: ["0%", `${a.place.x}%`], duration: a.place.out }, a.place.at);
       tl.add(
         el,
-        { rotate: [a.place.rotate, 0], duration: a.place.back },
+        { translateX: [`${a.place.x}%`, "0%"], duration: a.place.back },
         a.place.at + a.place.out + a.place.hold,
       );
     }

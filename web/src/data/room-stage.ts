@@ -38,16 +38,14 @@ export type Arrival = {
   at: number;
   duration: number;
   /**
-   * A second move once it has arrived: lean out, hold, then come back. The
-   * crane uses it to reach over and set the book down, so the arm is seen to
-   * place it instead of standing still while the book travels on its own.
+   * A second move once it has arrived: travel out, hold, then come back.
    *
-   * `origin` is the pivot as a CSS transform-origin on the LAYER box. The layer
-   * is object-cover, so it is measured on the rendered page, not off the art.
+   * The crane uses it to carry the book over and leave it. `x` is how far it
+   * goes, as a percentage of the LAYER box - the layer is object-cover, so it
+   * is measured on the rendered page and not off the artwork.
    */
   place?: {
-    rotate: number;
-    origin: string;
+    x: number;
     at: number;
     out: number;
     hold: number;
@@ -167,12 +165,13 @@ export const ROOM_STAGE: Record<RoomId, RoomStageSpec> = {
         from: { y: -34 },
         at: 300,
         duration: 980,
-        // The arm hangs from a mount at 55.7% 10.2% of the layer box, measured
-        // on the rendered page. Once it is down it leans towards the table
-        // while the book travels, holds while the book settles, then comes
-        // back to rest - so the crane is seen to place the book, rather than
-        // standing still while the book crosses the room by itself.
-        place: { rotate: 24, origin: "55.7% 10.2%", at: 1280, out: 600, hold: 160, back: 620 },
+        // The arm hangs from a carriage on the rail, so it travels along the
+        // rail: it slides 16% of the layer box towards the dog, which puts the
+        // claw over the spot on the bench where the book ends up, waits while
+        // the book settles, and slides back. Measured on the rendered page -
+        // 22% and the claw runs into the dog, 26% and it ends up in the
+        // bookshelf behind her.
+        place: { x: 16, at: 1280, out: 620, hold: 240, back: 640 },
       },
       // The book ends on the table under the dog's paw, which is where the
       // layer sits. It travels there from the claw, so the crane is seen to
