@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
+  ArrowDown,
   ArrowUpRight,
   BookOpen,
   Camera,
@@ -33,6 +34,7 @@ import {
 import { RoomStage } from "@/components/RoomStage";
 import { ProductScreens } from "@/components/ProductScreens";
 import { ProductInstall } from "@/components/ProductInstall";
+import { PRODUCT_INSTALL } from "@/data/install";
 import { ProductPricing } from "@/components/ProductPricing";
 import { ROOM_STAGE } from "@/data/room-stage";
 import { animateCardSwap, animateRoomStage } from "@/lib/motion";
@@ -236,6 +238,22 @@ export function ProductRoomView({ room }: { room: RoomDefinition }) {
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                 )}
+
+                {/*
+                 * Products a reader can run themselves carry their steps two
+                 * thirds of the way down the page, which is past four sections
+                 * and, in practice, past the reader: the commands were there
+                 * and nobody found them. This jumps straight to them.
+                 */}
+                {PRODUCT_INSTALL[room.id] ? (
+                  <a
+                    href="#install"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-hair bg-ground/85 backdrop-blur-sm hover:bg-surface-elevated text-ink font-semibold text-sm transition-colors"
+                  >
+                    <span>{room.isOpenSource ? "Quick start" : "Install it yourself"}</span>
+                    <ArrowDown size={16} aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
 
               <p data-room-hud className="mt-4 font-mono text-[11px] text-ink-muted">

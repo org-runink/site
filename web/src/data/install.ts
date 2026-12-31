@@ -75,6 +75,59 @@ export const PRODUCT_INSTALL: Partial<Record<RoomId, ProductInstall>> = {
       href: "https://runink.org/barn/releases/latest/SHA256SUMS",
     },
   },
+  runi: {
+    title: "Use RUNI inside your own handler",
+    intro:
+      "RUNI is a set of Go packages you call in-process. There is nothing to deploy and nothing to run beside your service: add the module, import the one package you need, and call it.",
+    requirements: [
+      "Go 1.24 or newer",
+      "Nothing else: no package in RUNI has a dependency, and none of them use cgo",
+      "Nothing to run beside your service: no sidecar, no model, no network call",
+    ],
+    steps: [
+      {
+        label: "Add the module",
+        command: "go get github.com/org-runink/runi",
+        body: "One module, nineteen independent packages. Importing one does not pull in the others.",
+      },
+      {
+        label: "Rank documents in the request",
+        command: `package main
+
+import (
+\t"fmt"
+
+\t"github.com/org-runink/runi/bm25"
+)
+
+func main() {
+\tix := bm25.New([]bm25.Document{
+\t\t{ID: "kb-1", Text: "Payment failed with ERR-4021: card declined by issuer"},
+\t\t{ID: "kb-2", Text: "ERR-4022 means the payment gateway timed out; retry later"},
+\t\t{ID: "kb-3", Text: "How to update the card on file for a subscription"},
+\t\t{ID: "kb-4", Text: "Shipping times for international orders"},
+\t}, bm25.Options{})
+
+\tfor _, r := range ix.Search("err-4021 card declined", 2) {
+\t\tfmt.Printf("%s %.3f\\n", r.ID, r.Score)
+\t}
+}`,
+        body: "Search without a model: the index is built in memory from the documents you pass it, and the search runs inside the request.",
+      },
+      {
+        label: "Run it",
+        command: "go run .",
+        body: "Prints `kb-1 3.705` then `kb-2 0.646`. The exact code wins first place; the second document places only on the word it shares.",
+      },
+    ],
+    notes: [
+      "This is the example that ships with the package, so Go checks those two numbers on every run of its test suite.",
+      "`Search` also returns `Terms`, the per-word contribution to a score, so a rank can be explained rather than asserted.",
+      "Every package is Apache-2.0 and separate from the commercial products: read the source before you depend on it.",
+      "Pick one package. `bm25` ranks text, `salvage` gets JSON out of a model reply, `memo` remembers an answer, `budget` keeps a deadline.",
+    ],
+    action: { label: "Read the source on GitHub", href: "https://github.com/org-runink/runi" },
+  },
   river: {
     title: "Install Runink River",
     intro:
