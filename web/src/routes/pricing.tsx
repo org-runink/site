@@ -38,7 +38,7 @@ const MONTHLY_PRICES: Record<string, string> = {
 
 const PLAN_BADGES: Record<string, string> = {
   "In your cloud": "Most common",
-  "Managed by Runink": "Turnkey",
+  "Managed by Runink": "We run it",
   "On your premises": "Self-hosted",
   "Air-gapped": "Offline",
 };

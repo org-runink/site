@@ -26,7 +26,7 @@ export const offers = [
     unit: "per seat / month, yearly",
     monthly: "Yearly only",
     summary:
-      "Runs on your own machines or tenant. Nothing leaves the building, with no metering and no shared hardware in the path.",
+      "Runs on your own machines, or in your own cloud account. Nothing leaves the building, with no metering and no shared hardware in the path.",
   },
   {
     name: "Air-gapped",
@@ -82,7 +82,7 @@ export const comparison = {
     ["$75", "$90", "$110", "$110"],
     ["$86", "$104", "Yearly only", "Yearly only"],
     ["Your cloud account", "Runink machines", "Your premises", "Your premises, offline"],
-    ["In your tenant", "Nothing to deploy", "Onboarding required", "Onboarding required"],
+    ["In your cloud account", "Nothing to deploy", "Onboarding required", "Onboarding required"],
     ["—", "—", "—", "1 per 80 seats"],
   ],
 };

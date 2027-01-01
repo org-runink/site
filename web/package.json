@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "sh scripts/check-images.sh && vite build && sh scripts/pages-fallback.sh && node scripts/check-links.mjs",
+    "build": "sh scripts/check-images.sh && vite build && sh scripts/pages-fallback.sh && node scripts/check-links.mjs && node scripts/check-readability.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check-links": "node scripts/check-links.mjs"
+    "check-links": "node scripts/check-links.mjs",
+    "check-readability": "node scripts/check-readability.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -61,7 +61,7 @@ const PARTNER_META: Record<
   },
   "Amazon Web Services": {
     category: "Cloud",
-    desc: "Run natively inside your AWS tenant and storage.",
+    desc: "Runs inside your own AWS account, on your own storage.",
     icon: "server",
   },
   Snowflake: {
