@@ -229,14 +229,16 @@ export function AskGuidePanel({
       aria-label={`Ask about ${doc.frontmatter.title}`}
       className={
         variant === "window"
-          ? // The docked window: its own scroll, so a long answer scrolls inside the corner
-            // instead of growing the window past the viewport. max-h keeps it clear of both
-            // edges on a short screen, and on a phone it spans the width with a margin.
-            "flex max-h-[min(32rem,calc(100vh-7rem))] flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-2xl"
+          ? // The docked window keeps a fixed canvas whether or not anything has been asked, the
+            // same shape as the assistant on runink.org. A max-height instead would collapse the
+            // window to a strip around the question box, which is what it used to do. The answer
+            // area inside scrolls, so the header and the question box hold their places and a long
+            // answer never pushes the window past the viewport.
+            "flex h-[min(34rem,calc(100dvh-7rem))] flex-col overflow-hidden rounded-xl border border-border bg-card p-4 shadow-2xl"
           : "mt-5 rounded-lg border border-border bg-card p-4"
       }
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex shrink-0 items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <Sparkles className="h-4 w-4 text-primary" />
           <span>Ask about this {productName} guide</span>
@@ -258,36 +260,43 @@ export function AskGuidePanel({
       ) : null}
 
       {config ? (
-      <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
-        <input
-          ref={inputRef}
-          type="text"
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          maxLength={1000}
-          placeholder={`Ask a question about "${doc.frontmatter.title}"…`}
-          aria-label="Question about this guide"
-          className="h-9 flex-1 rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
-        />
-        {streaming ? (
-          <button
-            type="button"
-            onClick={handleStop}
-            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-border bg-muted px-3 text-xs font-medium text-foreground hover:bg-accent"
-          >
-            <Square className="h-3.5 w-3.5" />
-            Stop
-          </button>
-        ) : (
-          <button
-            type="submit"
-            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md bg-primary px-3.5 text-xs font-medium text-primary-foreground hover:opacity-90"
-          >
-            <Send className="h-3.5 w-3.5" />
-            Ask
-          </button>
-        )}
-      </form>
+        <form
+          onSubmit={handleSubmit}
+          className={
+            variant === "window"
+              ? "order-3 mt-3 flex shrink-0 flex-col gap-2 sm:flex-row"
+              : "mt-3 flex flex-col gap-2 sm:flex-row"
+          }
+        >
+          <input
+            ref={inputRef}
+            type="text"
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            maxLength={1000}
+            placeholder={`Ask a question about "${doc.frontmatter.title}"…`}
+            aria-label="Question about this guide"
+            className="h-9 flex-1 rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+          />
+          {streaming ? (
+            <button
+              type="button"
+              onClick={handleStop}
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-border bg-muted px-3 text-xs font-medium text-foreground hover:bg-accent"
+            >
+              <Square className="h-3.5 w-3.5" />
+              Stop
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md bg-primary px-3.5 text-xs font-medium text-primary-foreground hover:opacity-90"
+            >
+              <Send className="h-3.5 w-3.5" />
+              Ask
+            </button>
+          )}
+        </form>
       ) : null}
 
       {error && (
@@ -296,8 +305,26 @@ export function AskGuidePanel({
         </p>
       )}
 
-      {(streaming || answer || reasoning) && (
-        <div className="mt-4 border-t border-border pt-3">
+      {/*
+        In the window this region always renders, even with nothing asked yet: it is the flexible
+        child that fills the canvas, and without it the question box floats at the top of an empty
+        frame. Inline it still appears only once there is something to show, because there it has
+        to flow with the page rather than fill a frame.
+      */}
+      {variant === "window" || streaming || answer || reasoning ? (
+        <div
+          className={
+            variant === "window"
+              ? "order-2 mt-3 flex-1 overflow-y-auto pr-1"
+              : "mt-4 border-t border-border pt-3"
+          }
+        >
+          {variant === "window" && !streaming && !answer && !reasoning ? (
+            <p className="text-sm text-muted-foreground">
+              Ask about this page and the rest of the {productName} guide. Answers come from this
+              documentation, and each one lists the pages it came from.
+            </p>
+          ) : null}
           {reasoning ? (
             <div className="mb-3 rounded-md border border-border/70 bg-muted/40">
               <button
@@ -354,7 +381,7 @@ export function AskGuidePanel({
             </div>
           )}
         </div>
-      )}
+      ) : null}
     </section>
   );
 }

@@ -24,6 +24,10 @@ import {
 
 export const RUNINK_ASSISTANT_NAME = "Runink assistant";
 
+/** Shown in the empty canvas, so an unasked panel says what it answers from. */
+export const RUNINK_ASSISTANT_INTRO =
+  "Ask anything about Runink. Answers come from this documentation, and each one lists the pages it came from.";
+
 interface RuninkAskPanelProps {
   onClose: () => void;
 }
@@ -155,9 +159,9 @@ export function RuninkAskPanel({ onClose }: RuninkAskPanelProps) {
     <section
       ref={sectionRef}
       aria-label={RUNINK_ASSISTANT_NAME}
-      className="flex max-h-[min(32rem,calc(100vh-7rem))] flex-col overflow-y-auto rounded-xl border border-border bg-card p-4 shadow-2xl"
+      className="flex h-[min(34rem,calc(100dvh-7rem))] flex-col overflow-hidden rounded-xl border border-border bg-card p-4 shadow-2xl"
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex shrink-0 items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <img src={brand(runinkLogo.url)} alt="" className="h-6 w-6 object-contain" />
           <span>{RUNINK_ASSISTANT_NAME}</span>
@@ -172,14 +176,71 @@ export function RuninkAskPanel({ onClose }: RuninkAskPanelProps) {
         </button>
       </div>
 
-      {config === null ? (
-        <p role="status" className="mt-3 text-sm text-muted-foreground">
-          {RUNINK_UNAVAILABLE_MESSAGE}
-        </p>
-      ) : null}
+      {/*
+        The conversation takes the free height and scrolls on its own, so the header stays put and
+        the question box stays on the bottom edge where it was typed -- the same shape as the
+        assistant on runink.org. Scrolling the whole panel instead would carry the question box out
+        of view as soon as an answer arrived.
+      */}
+      <div className="mt-3 flex-1 overflow-y-auto pr-1">
+        {config === null ? (
+          <p role="status" className="text-sm text-muted-foreground">
+            {RUNINK_UNAVAILABLE_MESSAGE}
+          </p>
+        ) : null}
+
+        {config && turns.length === 0 && !pending ? (
+          <p className="text-sm text-muted-foreground">{RUNINK_ASSISTANT_INTRO}</p>
+        ) : null}
+
+        {error ? (
+          <p role="alert" className="mt-3 text-xs text-destructive">
+            {error}
+          </p>
+        ) : null}
+
+        {turns.length > 0 || pending ? (
+          <div className="flex flex-col gap-3">
+            {turns.map((turn, index) => {
+              const revealing = reveal?.index === index;
+              const text = revealing ? tokens.slice(0, reveal.shown).join("") : turn.content;
+              return turn.role === "user" ? (
+                <p
+                  key={index}
+                  className="ml-auto max-w-[85%] rounded-lg bg-primary/10 px-3 py-1.5 text-sm text-foreground"
+                >
+                  {turn.content}
+                </p>
+              ) : (
+                <div key={index} className="text-sm" data-revealing={revealing || undefined}>
+                  <MarkdownRenderer content={text} />
+                  {revealing ? (
+                    <button
+                      type="button"
+                      onClick={() => setReveal(null)}
+                      className="mt-1 text-[11px] font-medium text-primary hover:underline"
+                    >
+                      Show full answer
+                    </button>
+                  ) : null}
+                </div>
+              );
+            })}
+            {pending ? (
+              <p
+                role="status"
+                className="inline-flex items-center gap-2 text-xs text-muted-foreground"
+              >
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                Runink assistant is typing…
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
 
       {config ? (
-        <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <form onSubmit={handleSubmit} className="mt-3 flex shrink-0 flex-col gap-2 sm:flex-row">
           <input
             ref={inputRef}
             type="text"
@@ -209,51 +270,6 @@ export function RuninkAskPanel({ onClose }: RuninkAskPanelProps) {
             </button>
           )}
         </form>
-      ) : null}
-
-      {error ? (
-        <p role="alert" className="mt-3 text-xs text-destructive">
-          {error}
-        </p>
-      ) : null}
-
-      {turns.length > 0 || pending ? (
-        <div className="mt-4 flex flex-col gap-3 border-t border-border pt-3">
-          {turns.map((turn, index) => {
-            const revealing = reveal?.index === index;
-            const text = revealing ? tokens.slice(0, reveal.shown).join("") : turn.content;
-            return turn.role === "user" ? (
-              <p
-                key={index}
-                className="ml-auto max-w-[85%] rounded-lg bg-primary/10 px-3 py-1.5 text-sm text-foreground"
-              >
-                {turn.content}
-              </p>
-            ) : (
-              <div key={index} className="text-sm" data-revealing={revealing || undefined}>
-                <MarkdownRenderer content={text} />
-                {revealing ? (
-                  <button
-                    type="button"
-                    onClick={() => setReveal(null)}
-                    className="mt-1 text-[11px] font-medium text-primary hover:underline"
-                  >
-                    Show full answer
-                  </button>
-                ) : null}
-              </div>
-            );
-          })}
-          {pending ? (
-            <p
-              role="status"
-              className="inline-flex items-center gap-2 text-xs text-muted-foreground"
-            >
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Runink assistant is typing…
-            </p>
-          ) : null}
-        </div>
       ) : null}
     </section>
   );
