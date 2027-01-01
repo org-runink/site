@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/runi/user-guide/overview/"
 
 # What runi is
 
-Runi is a library of small Go packages for the data and AI work that shows up inside a running service. Every package uses only the Go standard library, and each one stands on its own. The code is licensed under Apache-2.0 and lives at [github.com/org-runink/runi](https://github.com/org-runink/runi).
+Runi is a library of twenty small Go packages for the data and AI work that shows up inside a running service. Every package uses only the Go standard library, and each one stands on its own. The code is licensed under Apache-2.0 and lives at [github.com/org-runink/runi](https://github.com/org-runink/runi).
 
 The jobs it covers include describing a column of numbers, ranking documents, getting JSON out of a language model's reply, forecasting a series, versioning a table and deciding whether a signal has really changed. [Choosing a package](choosing.md) lists every job and the package that does it.
 

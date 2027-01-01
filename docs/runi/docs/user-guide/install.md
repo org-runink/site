@@ -14,7 +14,7 @@ resource: "https://docs.runink.org/runi/user-guide/install/"
 
 # Installing
 
-Runi is a library of small Go packages with no dependencies. You install it as one Go module and then import only the packages you need. It requires Go 1.24 or newer.
+Runi is a library of twenty small Go packages with no dependencies. You install it as one Go module and then import only the packages you need. It requires Go 1.24 or newer.
 
 ```bash
 go get github.com/org-runink/runi
