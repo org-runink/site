@@ -88,6 +88,20 @@ if [ "$want_docs" -eq 1 ]; then
   }
   echo "publish: docs assets resolve (${ref})"
 
+  # A truncated prerender is the failure this catches. The docs prerender could die part way
+  # through on an unhandled fetch rejection, and failOnError is false, so a short build still
+  # exited 0 and published a partial site. vite.config.ts now lowers the crawl parallelism that
+  # caused it; this check is here so a recurrence cannot ship silently.
+  #
+  # index.html being the SPA shell is NOT a fault: spa.enabled puts it there on purpose and it
+  # hydrates the home route in the browser. Do not "fix" that.
+  docs_pages=$(find docs/dist/client -name '*.html' | wc -l)
+  [ "$docs_pages" -ge 700 ] || {
+    echo "publish: docs built only ${docs_pages} pages, which is a truncated prerender." >&2
+    exit 1
+  }
+  echo "publish: docs prerender complete, ${docs_pages} pages"
+
   # The assistant's endpoint and site key are NOT in this repo. The docs app reads
   # assistant.json at runtime (src/lib/docs/ask-client.ts, loadAskConfig), so the value is
   # written into the built output here, at publish time, from a file the operator keeps

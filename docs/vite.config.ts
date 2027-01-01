@@ -39,7 +39,19 @@ export default defineConfig({
       // calls docsagent directly.
       // Broken internal links are caught before this step by `npm run check-links` (part of
       // `npm run build`), so a missing page is not left to the prerender crawl to discover.
-      prerender: { enabled: true, crawlLinks: true, failOnError: false },
+      // concurrency and retryCount are here because the default settings crash this build.
+      // Prerendering ~2500 pages, the server that answers the crawl drops connections under the
+      // default parallelism and the fetch rejection is unhandled, so node exits part way through.
+      // The build still reports success: you get a short site, sometimes missing its own front
+      // page, and nothing says so. Lower parallelism stops the resets; the retry covers a single
+      // unlucky page rather than letting it end the whole run.
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        failOnError: false,
+        concurrency: 4,
+        retryCount: 3,
+      },
       // The sitemap is linked from robots.txt only, which the crawl does not follow, so it is
       // named here; without it docs.runink.org/sitemap.xml was a 404 on the static host.
       pages: [{ path: "/sitemap.xml", prerender: { enabled: true } }],
