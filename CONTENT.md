@@ -96,11 +96,19 @@ leverage, synergy, holistic, turnkey, scalable, paradigm.
 
 Flesch reading ease is the check, and the site carries its own meter:
 
-**The meter is gone.** `readability.go` was Hugo-era tooling and was deleted with it, so
-nothing measures this now. The floor still stands as a rule; it is read for, not scored.
-If you want the number back, the tool is in git history and scored rendered HTML with the
-site chrome stripped out — the header and footer were the same words on 1100 pages, and
-scoring them scored the navigation rather than the argument.
+**The meter is back**, as `web/scripts/check-readability.mjs`, and runs as the last step of
+`npm run build`. It reads `dist/client`, strips the chrome for the same reason the Hugo tool
+did, and splits on block boundaries before scoring — joining a card grid into one string
+scores "15 yrs Critical Infra Regulated Banking" as a sentence, which is a measurement being
+invalid rather than copy being bad. Blocks under eight words are labels and are not scored.
+The banned-word check reads everything, labels and headings included, because a banned word
+in a heading still ships.
+
+Calibration against the present tool, measured 1 January 2027 against `web/`: `/pricing/`
+79.4, `/products/pulse/` 75.4, `/products/face/` 70.7, `/libraries/` 50.9, `/products/runi/`
+49.6, `/team/` 45.5, `/legal/` 39.4 and waived. The Hugo-era anchors below are kept because
+they say what a score means, but they were produced by a different tool against a site that
+no longer exists and should not be compared with the numbers above.
 
 Calibration, so the numbers can be trusted. Measured 8 September 2026 against `main`:
 
@@ -139,9 +147,20 @@ behind that flag, for two quite different reasons:
 26.5). Both were rewritten (54.2 and 63.9) and removed from the list; that is the only way
 a waiver here ends. Do not add a page to it without an argument of the same kind.
 
-**The banned-word list is enforced** (`-banned-fatal`, since 2026-09-12): a page carrying
-a banned word fails the build, excluded pages included — `-exclude` waives only the
-Flesch floor.
+**The banned-word list is enforced**: a page carrying a banned word fails the build, waived
+pages included — a waiver covers only the Flesch floor.
+
+One exception is recorded in the tool rather than here, with the phrases spelled out:
+"unlock" is also the ordinary verb for what you do to an encrypted disk, and "unlock it with
+your own key" is the plainest way to say it — which is what this rule is for. The literal
+sense is allowed by naming the exact phrases, so "unlock the value of your data" still
+fails. The implementation-vocabulary list is reported, not fatal: on a page about an
+open-source library some of those words are the subject rather than varnish.
+
+**Waived today:** `/legal/` at 39.4. That is real debt, not an invalid measurement — the way
+it ends is a rewrite, as it did for `/license/` and `/privacy/`. It is waived rather than
+rewritten because changing the wording of terms changes what they oblige, and that is not a
+lint's call.
 
 ## 4. If it needs a caveat, it does not go on the site
 
@@ -331,17 +350,18 @@ given rather than what a route file says, and it also checks that every asset th
 references exists in the build -- the check that would have caught docs.runink.org serving a
 404 stylesheet on every page for a day.
 
-So **ten of the thirteen rules are read for, three are tooled.** That is a real loss and worth
+So **nine of the thirteen rules are read for, four are tooled** — all four that earned their
+place are now back. That is a real loss and worth
 stating rather than discovering: this document exists because unenforced rules were how a
 nav pointing at three non-existent pages, four dead header fragments, and four drifted
 whitepaper covers all got to within one hand-run command of shipping.
 
 These were the ones that earned their place, in the order they caught things. The first,
-third and fourth are now `check-links.mjs`; the second is still only read for:
+third and fourth are `check-links.mjs`; the second is `check-readability.mjs`:
 
 1. ~~**Links and fragments** (rule 8)~~ — done, against `dist/client` after `npm run build`.
-2. **Plain language and banned words** (rule 3) — the floor is 45 Flesch on English body
-   copy, with the site chrome stripped before scoring. **Still untooled.**
+2. ~~**Plain language and banned words** (rule 3)~~ — done; 45 Flesch on English body copy,
+   chrome stripped, banned words fatal everywhere.
 3. ~~**Orphan pages** (rule 9)~~ — done; a page with no inbound link is named, not fatal,
    because a page can legitimately be reached only from outside the site.
 4. ~~**One hostname**~~ — done; `runink.org`, never `runink.com` or `www.runink.org`.
