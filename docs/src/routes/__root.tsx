@@ -180,7 +180,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("runink-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+/*
+ * The docs open dark, because runink.org is dark and has no light mode at all. This used to follow
+ * the operating system, so a reader on a light-mode machine left a dark marketing site and landed
+ * on a white documentation site -- the single loudest way the two could fail to look like one
+ * product. The toggle still works and a choice made with it still wins; only the default changed,
+ * from "whatever your system says" to "ours".
+ */
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("runink-theme");document.documentElement.classList.toggle("dark",t!=="light");}catch(e){document.documentElement.classList.add("dark");}})();`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (

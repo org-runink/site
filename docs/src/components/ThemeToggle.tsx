@@ -22,7 +22,9 @@ function applyTheme(mode: ThemeMode) {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<ThemeMode>("light");
+  // Dark is the default now, so that is what the button should assume before the effect below
+  // reads the real state off the document. Starting at "light" showed the wrong icon on first paint.
+  const [theme, setTheme] = useState<ThemeMode>("dark");
 
   useEffect(() => {
     setTheme(readCurrentTheme());
