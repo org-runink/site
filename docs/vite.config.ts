@@ -24,7 +24,7 @@ import tsConfigPaths from "vite-tsconfig-paths";
 // DOCS_BASE carries it so the decision is not welded into the build: set DOCS_BASE=/ and rebuild
 // the day a custom domain (docs.runink.org) serves this at the root. src/router.tsx reads the
 // same value back through import.meta.env.BASE_URL, so the router and the assets cannot disagree.
-const BASE = process.env.DOCS_BASE ?? "/docs/";
+const BASE = process.env["DOCS_BASE"] ?? "/docs/";
 
 export default defineConfig({
   base: BASE,

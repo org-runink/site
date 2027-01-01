@@ -261,3 +261,129 @@ export const PLAIN = [
  * was checked and found wanting -- that is a map for somebody. The detail sits
  * with the team that owns those systems.
  */
+
+/*
+ * THE RUST NUMBERS.
+ *
+ * Everything above measures the Go packages against the Python libraries people would otherwise
+ * reach for. This measures something different, and the difference matters when reading it: these
+ * are runi-barn's own latencies and throughputs, not a race against another library. There is no
+ * "we beat X" here because nothing was raced.
+ *
+ * Every figure is copied from rust/crates/runi-barn/benches/results/ in the runi repository, which
+ * holds the raw TSVs and the harness that produced them: medians over ten runs of each run's p50
+ * and p99, the read-path and commit-path work of December 2026 in place. `cargo bench -p runi-barn
+ * --bench latency` reproduces them.
+ *
+ * The machine is given as its hardware and nothing else. Naming the host would put one of our
+ * machines on a public page, and the hardware is the part a reader can actually compare against.
+ */
+export const RUST_METHOD =
+  "AMD Ryzen AI MAX+ 395, 32 logical CPUs, 62.4 GiB RAM, Linux 7.2. Medians over ten runs. " +
+  "One machine, one afternoon: read them as a shape, not a specification.";
+
+export type RustRow = {
+  backend: string;
+  operation: string;
+  p50: string;
+  p99: string;
+  throughput: string;
+};
+
+/** runi-barn, the append-only versioned table. Kept in memory. */
+export const RUST_MEMORY: RustRow[] = [
+  {
+    backend: "memory",
+    operation: "Read one record",
+    p50: "1.1 µs",
+    p99: "1.4 µs",
+    throughput: "863,931/s",
+  },
+  {
+    backend: "memory",
+    operation: "Read from 32 threads at once",
+    p50: "3.2 µs",
+    p99: "8.9 µs",
+    throughput: "4,448,843/s",
+  },
+  {
+    backend: "memory",
+    operation: "Write one record",
+    p50: "6.0 µs",
+    p99: "117.6 µs",
+    throughput: "76,171/s",
+  },
+  {
+    backend: "memory",
+    operation: "Write a hundred records",
+    p50: "24.6 µs",
+    p99: "109.0 µs",
+    throughput: "32,483/s",
+  },
+  {
+    backend: "memory",
+    operation: "Scan ten thousand rows",
+    p50: "812.7 µs",
+    p99: "832.4 µs",
+    throughput: "1,225/s",
+  },
+];
+
+/** The same table, on files. */
+export const RUST_FILES: RustRow[] = [
+  {
+    backend: "files",
+    operation: "Read one record",
+    p50: "3.2 µs",
+    p99: "9.4 µs",
+    throughput: "282,072/s",
+  },
+  {
+    backend: "files",
+    operation: "Read from 32 threads at once",
+    p50: "44.3 µs",
+    p99: "61.4 µs",
+    throughput: "661,432/s",
+  },
+  {
+    backend: "files",
+    operation: "Write one record",
+    p50: "18.5 µs",
+    p99: "54.7 µs",
+    throughput: "44,960/s",
+  },
+  {
+    backend: "files",
+    operation: "Write a hundred records",
+    p50: "40.3 µs",
+    p99: "96.5 µs",
+    throughput: "21,048/s",
+  },
+  {
+    backend: "files",
+    operation: "Scan ten thousand rows",
+    p50: "851.2 µs",
+    p99: "1,661.3 µs",
+    throughput: "1,037/s",
+  },
+];
+
+/**
+ * What the December 2026 read-path and commit-path work changed, same harness, same machine.
+ * Measured against main at 23a7f1a, ten runs of each.
+ */
+export const RUST_GAINS = [
+  {
+    operation: "Reading from 32 threads at once, on files",
+    change: "-95.4%",
+    detail: "959.3 µs to 44.3 µs",
+  },
+  { operation: "Reading one record, in memory", change: "-94.6%", detail: "20.4 µs to 1.1 µs" },
+  { operation: "Reading one record, on files", change: "-90.4%", detail: "33.3 µs to 3.2 µs" },
+  { operation: "Writing one record, in memory", change: "-73.0%", detail: "22.2 µs to 6.0 µs" },
+  {
+    operation: "Scanning ten thousand rows, on files",
+    change: "-55.5%",
+    detail: "1,914.2 µs to 851.2 µs",
+  },
+];

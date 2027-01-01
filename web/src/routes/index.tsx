@@ -100,69 +100,87 @@ function Index() {
           // phone the 640px floor plus a footer that stacks to 237px came to 877px
           // in an 844px window. There is no floor now; the picture is object-cover
           // and crops, which is what it is for.
-          className="relative w-full flex-1 min-h-0 overflow-hidden border-b border-hair bg-ground"
+          className="relative w-full flex-1 min-h-0 flex flex-col md:block overflow-hidden border-b border-hair bg-ground"
         >
-          <img
-            ref={heroBgRef}
-            data-hero-bg
-            src={CAMPUS_IMAGE()}
-            alt="Runink golden-hour industrial campus with the central Runink tower, logistics dock, server facility, and port terminal"
-            className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
-          />
-          {/* The lobby's own glass leaves, painted on the same frame as the
+          {/*
+           * THE PICTURE AREA.
+           *
+           * From md up this covers the section and the copy is laid over it, as
+           * before. Below md it is a band of its own with a 16:9 box, and the
+           * copy sits underneath on solid ground.
+           *
+           * The reason is the crop. object-cover scales the plate to fill its
+           * box, so a 1920x1088 landscape inside a 320x505 portrait was being
+           * cut to about a third of its width: a narrow vertical slice with the
+           * composition gone. At 16:9 the box matches the artwork and nearly all
+           * of it is shown. It also ends the collision -- the campus has its own
+           * Runink sign painted on the billboard, and centred on a phone that
+           * sign landed directly behind the headline, so the page appeared to
+           * carry two competing logos and a headline over busy detail.
+           */}
+          <div className="relative w-full aspect-[2/1] sm:aspect-[16/9] shrink-0 overflow-hidden md:absolute md:inset-0 md:aspect-auto md:w-auto md:h-auto">
+            <img
+              ref={heroBgRef}
+              data-hero-bg
+              src={CAMPUS_IMAGE()}
+              alt="Runink golden-hour industrial campus with the central Runink tower, logistics dock, server facility, and port terminal"
+              className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
+            />
+            {/* The lobby's own glass leaves, painted on the same frame as the
               campus and clipped to their doorway, so they pocket into the wall
               instead of sliding across it. The doorway was measured off the
               sprite's own alpha: 36.2-41.2% across, 56.2-64.5% down. */}
-          <div
-            ref={campusDoorsRef}
-            className="absolute inset-0 overflow-hidden pointer-events-none"
-            aria-hidden="true"
-          >
             <div
-              data-campus-leaf="a"
-              className="absolute inset-0 overflow-hidden"
-              style={{ clipPath: "inset(56.2% 61.3% 35.5% 36.2%)" }}
+              ref={campusDoorsRef}
+              className="absolute inset-0 overflow-hidden pointer-events-none"
+              aria-hidden="true"
             >
-              <img
-                data-campus-glass="a"
-                src={CAMPUS_DOORS()}
-                alt=""
-                className="absolute inset-0 w-full h-full object-cover object-center"
-              />
+              <div
+                data-campus-leaf="a"
+                className="absolute inset-0 overflow-hidden"
+                style={{ clipPath: "inset(56.2% 61.3% 35.5% 36.2%)" }}
+              >
+                <img
+                  data-campus-glass="a"
+                  src={CAMPUS_DOORS()}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+              </div>
+              <div
+                data-campus-leaf="b"
+                className="absolute inset-0 overflow-hidden"
+                style={{ clipPath: "inset(56.2% 58.8% 35.5% 38.7%)" }}
+              >
+                <img
+                  data-campus-glass="b"
+                  src={CAMPUS_DOORS()}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+              </div>
             </div>
+            {/* The traffic and the banner, under the scrim and the copy. */}
+            <CampusScene />
+
             <div
-              data-campus-leaf="b"
-              className="absolute inset-0 overflow-hidden"
-              style={{ clipPath: "inset(56.2% 58.8% 35.5% 38.7%)" }}
+              className="campus-hero-scrim absolute inset-0 pointer-events-none"
+              aria-hidden="true"
+            />
+
+            {/* Desktop Interactive Hotspot over the Main Runink Tower */}
+            <button
+              type="button"
+              onClick={openTower}
+              aria-label="Select the main Runink building to open the 7-room cutaway view"
+              className="tower-hotspot hidden md:block group absolute left-[24.5%] top-[14%] w-[21.5%] h-[54%] z-20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-bright text-left"
             >
-              <img
-                data-campus-glass="b"
-                src={CAMPUS_DOORS()}
-                alt=""
-                className="absolute inset-0 w-full h-full object-cover object-center"
-              />
-            </div>
+              <div className="tower-outline w-full h-full rounded-xl relative"></div>
+            </button>
           </div>
-          {/* The traffic and the banner, under the scrim and the copy. */}
-          <CampusScene />
-
-          <div
-            className="campus-hero-scrim absolute inset-0 pointer-events-none"
-            aria-hidden="true"
-          />
-
-          {/* Desktop Interactive Hotspot over the Main Runink Tower */}
-          <button
-            type="button"
-            onClick={openTower}
-            aria-label="Select the main Runink building to open the 7-room cutaway view"
-            className="tower-hotspot hidden md:block group absolute left-[24.5%] top-[14%] w-[21.5%] h-[54%] z-20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-bright text-left"
-          >
-            <div className="tower-outline w-full h-full rounded-xl relative"></div>
-          </button>
 
           {/* Hero Copy Overlay (Left) */}
-          <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 h-full flex flex-col justify-center py-10 sm:py-12 pointer-events-none">
+          <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 flex flex-1 md:flex-none flex-col justify-center pt-6 pb-24 sm:pt-8 sm:pb-10 md:py-12 md:h-full pointer-events-none">
             {/* From md up the building is a target on the left, so the copy moves to
                 the right half and stops sitting on top of it. */}
             <div className="max-w-[460px] md:ml-auto pointer-events-auto">
@@ -177,7 +195,7 @@ function Index() {
               <h1
                 data-hero-reveal
                 data-sheen-headline
-                className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-ink text-balance"
+                className="font-display font-bold text-[26px] sm:text-4xl lg:text-5xl leading-tight tracking-tight text-ink text-balance"
               >
                 <span className="inline-flex items-center gap-3">
                   <img
@@ -199,7 +217,7 @@ function Index() {
 
               <p
                 data-hero-reveal
-                className="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed text-pretty max-w-[42ch]"
+                className="mt-3 sm:mt-4 text-[13px] sm:text-base text-ink-muted leading-relaxed text-pretty max-w-[42ch]"
               >
                 A shipment overcharged. A problem nobody can trace. A warm lead still waiting for a
                 reply. Click the main building to step inside and see how each room solves one real
@@ -207,7 +225,7 @@ function Index() {
               </p>
 
               {/* Mobile Primary CTA to Open 7-Room Tower */}
-              <div data-hero-reveal className="mt-6 md:hidden">
+              <div data-hero-reveal className="mt-4 sm:mt-6 md:hidden">
                 <button
                   type="button"
                   onClick={openTower}
@@ -219,7 +237,10 @@ function Index() {
                 </button>
               </div>
 
-              <div data-hero-reveal className="mt-5 md:mt-7 flex flex-wrap items-center gap-3">
+              <div
+                data-hero-reveal
+                className="mt-3 sm:mt-5 md:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3"
+              >
                 <button
                   type="button"
                   onClick={openTower}

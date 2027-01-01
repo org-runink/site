@@ -261,8 +261,8 @@ export function SubHeader({
 
 export function SubFooter() {
   return (
-    <footer className="border-t border-hair bg-ground py-10 px-4 sm:px-6">
-      <div className="max-w-[1360px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <footer className="border-t border-hair bg-ground py-6 sm:py-10 px-4 sm:px-6">
+      <div className="max-w-[1360px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
         <div className="flex flex-col gap-1.5">
           <Link
             to="/"

@@ -107,3 +107,61 @@ cd runi/benchmarks
 `verify_classical` pair is worth a look on its own: it writes both libraries'
 seasonal components and compares them, which is how the seasonal row was made an
 honest like-for-like comparison rather than a flattering one.
+
+## The Rust crates
+
+Everything above is the Go packages measured against the Python libraries people
+would otherwise reach for. This section is a different kind of measurement and
+should be read differently: these are `runi-barn`'s own latencies and
+throughputs. Nothing is raced here, so there is no "faster than" to report.
+
+Every figure comes from `rust/crates/runi-barn/benches/results/` in the same
+repository, which holds the raw TSVs and the harness that produced them.
+`cargo bench -p runi-barn --bench latency` runs it again.
+
+### How it was measured
+
+An AMD Ryzen AI MAX+ 395 with 32 logical CPUs and 62.4 GiB of RAM, on Linux 7.2.
+Medians over ten runs of each run's p50 and p99, with the read-path and
+commit-path work of December 2026 in place. One machine on one afternoon: the
+shape is the portable part, not the absolute microseconds.
+
+### Kept in memory
+
+| Operation | Typical | Worst in 100 | Per second |
+|---|---|---|---|
+| Read one record | 1.1 µs | 1.4 µs | 863,931 |
+| Read from 32 threads at once | 3.2 µs | 8.9 µs | 4,448,843 |
+| Write one record | 6.0 µs | 117.6 µs | 76,171 |
+| Write a hundred records | 24.6 µs | 109.0 µs | 32,483 |
+| Scan ten thousand rows | 812.7 µs | 832.4 µs | 1,225 |
+
+### Kept on files
+
+| Operation | Typical | Worst in 100 | Per second |
+|---|---|---|---|
+| Read one record | 3.2 µs | 9.4 µs | 282,072 |
+| Read from 32 threads at once | 44.3 µs | 61.4 µs | 661,432 |
+| Write one record | 18.5 µs | 54.7 µs | 44,960 |
+| Write a hundred records | 40.3 µs | 96.5 µs | 21,048 |
+| Scan ten thousand rows | 851.2 µs | 1,661.3 µs | 1,037 |
+
+The file figures were taken on tmpfs, so they measure the code rather than a
+disk. On a real disk the commit numbers will be worse and the cached reads will
+not move much.
+
+### What one month of work moved
+
+The same harness on the same machine, before and after the read-path and
+commit-path optimisations, ten runs of each.
+
+| Operation | Change | From → to |
+|---|---|---|
+| Read from 32 threads at once, on files | −95.4% | 959.3 µs → 44.3 µs |
+| Read one record, in memory | −94.6% | 20.4 µs → 1.1 µs |
+| Read one record, on files | −90.4% | 33.3 µs → 3.2 µs |
+| Write one record, in memory | −73.0% | 22.2 µs → 6.0 µs |
+| Scan ten thousand rows, on files | −55.5% | 1,914.2 µs → 851.2 µs |
+
+The repository's own results file carries the rows that moved least as well,
+including the two commit paths that improved by under twenty per cent.

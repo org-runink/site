@@ -39,8 +39,18 @@ function assetDescriptors(): Plugin {
     load(id) {
       if (!id.endsWith(".asset.json.runink-asset.js")) return null;
       const file = id.slice(0, -".runink-asset.js".length);
-      const d = JSON.parse(readFileSync(file, "utf8")) as { original_filename: string };
-      return `export default ${JSON.stringify({ url: `${BASE}images/${d.original_filename}`, name: d.original_filename, original_filename: d.original_filename })};`;
+      const d = JSON.parse(readFileSync(file, "utf8")) as {
+        original_filename: string;
+        size?: number;
+      };
+      // `size` rides along so a page can state a download size without anybody typing a number
+      // by hand that then goes stale the next time the file is replaced.
+      return `export default ${JSON.stringify({
+        url: `${BASE}images/${d.original_filename}`,
+        name: d.original_filename,
+        original_filename: d.original_filename,
+        size: d.size ?? 0,
+      })};`;
     },
   };
 }

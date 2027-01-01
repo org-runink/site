@@ -54,7 +54,7 @@ The descriptions are the ones shown on each crate's crates.io page. Versions mov
 
 ## Crates with similar names that are not Runi
 
-Three crates on crates.io have names that look like ours but belong to other, unrelated projects, with different owners and licences: `runi`, `runi-core` and `runi-cli-macros`. The Runink libraries are only the seventeen `runi-<topic>` crates in the table above. If you type `cargo add runi` you get someone else's crate, so always use the full crate name from the table.
+Three crates on crates.io have names that look like ours but belong to other, unrelated projects, with different owners and licences: `runi`, `runi-core` and `runi-cli-macros`. The Runink libraries are only the twenty-one `runi-<topic>` crates in the table above. If you type `cargo add runi` you get someone else's crate, so always use the full crate name from the table.
 
 ## Where to go next
 

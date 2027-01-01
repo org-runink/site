@@ -35,6 +35,7 @@ import { RoomStage } from "@/components/RoomStage";
 import { ProductScreens } from "@/components/ProductScreens";
 import { ProductInstall } from "@/components/ProductInstall";
 import { LibraryMetrics } from "@/components/LibraryMetrics";
+import { LibraryCatalog } from "@/components/LibraryCatalog";
 import { PRODUCT_INSTALL } from "@/data/install";
 import { ProductPricing } from "@/components/ProductPricing";
 import { ROOM_STAGE } from "@/data/room-stage";
@@ -140,7 +141,7 @@ export function ProductRoomView({ room }: { room: RoomDefinition }) {
       backTo="/"
       backLabel="Back to Tower"
       ctaLabel={room.isOpenSource ? "Explore Libraries" : "Request a demo"}
-      ctaSearch={room.isOpenSource ? { product: "open-source" } : { product: contactProduct }}
+      ctaSearch={room.isOpenSource ? { product: "runi" } : { product: contactProduct }}
     >
       <div ref={roomRootRef}>
         {/* Hero: Full-Bleed Room Background with Dolly Entry */}
@@ -698,6 +699,7 @@ export function ProductRoomView({ room }: { room: RoomDefinition }) {
          * there is nothing equivalent to show for a commercial product.
          */}
         {room.isOpenSource ? <LibraryMetrics /> : null}
+        {room.isOpenSource ? <LibraryCatalog /> : null}
         <ProductInstall room={room.id} accent={isOlive ? "olive" : "amber"} />
 
         <ProductPricing room={room.id} accent={isOlive ? "olive" : "amber"} />

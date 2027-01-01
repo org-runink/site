@@ -102,7 +102,9 @@ function renderInline(text: string): ReactNode[] {
       nodes.push(<em key={key++}>{renderInline(token.slice(1, -1))}</em>);
     } else if (token.startsWith("![")) {
       const imageMatch = /^!\[([^\]]*)\]\(([^)\s]+)[^)]*\)$/.exec(token);
-      const publicPath = imageMatch ? resolveImage(imageMatch[2] ?? "", currentDocId ?? "") : undefined;
+      const publicPath = imageMatch
+        ? resolveImage(imageMatch[2] ?? "", currentDocId ?? "")
+        : undefined;
       if (imageMatch && publicPath) {
         nodes.push(
           <img
@@ -133,7 +135,9 @@ function renderInline(text: string): ReactNode[] {
                 guide: docParts[1]!,
                 slug: docParts[2]!,
               }}
-              hash={target.hash.replace(/^#/, "") || undefined}
+              // The router's `hash` does not accept undefined under exactOptionalPropertyTypes:
+              // an absent hash means leaving the prop off, not passing nothing to it.
+              {...(target.hash.replace(/^#/, "") ? { hash: target.hash.replace(/^#/, "") } : {})}
             >
               {label}
             </Link>,
