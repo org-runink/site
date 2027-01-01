@@ -8051,3 +8051,54 @@ html:has(.libraries-page) {
 
 /* A still campus for anyone who asked for one. */
 /* A still campus keeps its banner; only the traffic stops. */
+
+/*
+ * THE LIBRARY CAROUSEL (phones only).
+ *
+ * Forty-one cards will not sit in a grid on a 320px screen without becoming a scroll of its own,
+ * so below sm each shelf drifts sideways instead. The track holds the list twice and travels
+ * exactly -50%, which lands the second copy where the first began: the loop has no seam and no
+ * jump. The mask fades both ends so cards enter and leave rather than being chopped by the edge.
+ *
+ * It stops when a finger or a pointer is on it and when anything inside takes keyboard focus --
+ * without that last one a card could drift out from under the person tabbing to it. Anyone who has
+ * asked their system for less motion gets no drift at all, just a row they swipe themselves.
+ */
+.lib-carousel {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.lib-carousel-track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: lib-drift 75s linear infinite;
+}
+
+@keyframes lib-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.lib-carousel:hover .lib-carousel-track,
+.lib-carousel:focus-within .lib-carousel-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-carousel {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .lib-carousel-track {
+    animation: none;
+  }
+}

@@ -561,30 +561,54 @@ export const libraries: Library[] = [
   },
 ];
 
+/*
+ * The two dropdowns on the contact form.
+ *
+ * The products are the seven rooms of the tower, in the order the tower shows them. RUNI carries
+ * "open-source libraries" in its label because it IS the libraries: there used to be a separate
+ * "Libraries" entry beside it, so the same thing appeared twice and the reader had to guess which
+ * one to pick. The old `open-source` value still arrives from older links and is mapped to runi
+ * rather than dropped, so those links keep working.
+ *
+ * `tide` is TIDDE's value. It is the legacy spelling and it is wired through the whole site, so it
+ * stays until that rename is done properly in one pass.
+ */
 export const productOptions = [
   { value: "face", label: "Runink FACE" },
-  { value: "barn", label: "Runink BARN" },
   { value: "tide", label: "Runink TIDDE" },
-  { value: "river", label: "Runink River" },
-  { value: "runi", label: "Runink RUNI (Open source)" },
-  { value: "luna", label: "Runink LUNA" },
   { value: "pulse", label: "Runink PULSE" },
-  { value: "open-source", label: "Libraries" },
+  { value: "luna", label: "Runink LUNA" },
+  { value: "river", label: "Runink River" },
+  { value: "barn", label: "Runink BARN" },
+  { value: "runi", label: "Runink RUNI — open-source libraries" },
   { value: "not-sure", label: "Not sure yet" },
 ] as const;
 
+/*
+ * What someone wants from us. Every entry has to make sense for every product: the list used to
+ * carry "Send one month of invoices", which is a FACE request and reads as nonsense next to RIVER
+ * or BARN. It is now "Try it on my own data", which is the same offer in words that fit all seven,
+ * and self-hosting has an entry of its own because RIVER, BARN and RUNI are installed rather than
+ * bought.
+ */
 export const requestTypes = [
-  { value: "demo", label: "Demo" },
-  { value: "invoices", label: "Send one month of invoices" },
-  { value: "quote", label: "Quote" },
-  { value: "partnership", label: "Partnership" },
-  { value: "information", label: "Information" },
+  { value: "demo", label: "A demo" },
+  { value: "invoices", label: "Try it on my own data" },
+  { value: "install", label: "Help installing or self-hosting" },
+  { value: "quote", label: "Pricing or a quote" },
   { value: "support", label: "Support" },
+  { value: "partnership", label: "Partnership" },
+  { value: "information", label: "Something else" },
 ] as const;
 
 /** Read ?product= and ?intent= into valid form defaults. */
 export function contactDefaults(search: { product?: unknown; intent?: unknown }) {
-  const normalized = search.product === "tidde" ? "tide" : search.product;
+  const normalized =
+    search.product === "tidde"
+      ? "tide"
+      : search.product === "open-source"
+        ? "runi"
+        : search.product;
   const product = productOptions.some((o) => o.value === normalized) ? (normalized as string) : "";
   const intent = requestTypes.some((o) => o.value === search.intent)
     ? (search.intent as string)
@@ -690,9 +714,9 @@ export const barn = {
       },
     ],
   },
-  cratesHeading: "The open Rust building blocks",
+  cratesHeading: "The crates BARN is built from",
   cratesLead:
-    "Developers can use the engine's parts directly. These five crates are published on crates.io under Apache-2.0.",
+    "The five BARN itself is assembled from, which you can use on their own. They are part of the twenty-one crates listed further down, on crates.io under Apache-2.0.",
   crates: [
     {
       name: "runi-barn",

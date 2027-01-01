@@ -4,6 +4,7 @@ import { Fragment, useEffect } from "react";
 import { SubPage } from "@/components/SiteChrome";
 import { libraries, GITHUB_ORG, barn, crateUrl } from "@/data/site";
 import { LibraryAtelier } from "@/components/libraries/LibraryAtelier";
+import { LibraryCatalog } from "@/components/LibraryCatalog";
 import riverLogo from "@/assets/river-logo.png.asset.json";
 import runiLogo from "@/assets/runi-logo.png.asset.json";
 import barnLogo from "@/assets/barn-logo.png.asset.json";
@@ -94,11 +95,7 @@ function Libraries() {
             <a href={GITHUB_ORG} className="sub-btn" target="_blank" rel="noreferrer">
               View on GitHub <ArrowUpRight size={14} />
             </a>
-            <Link
-              to="/contact"
-              search={{ product: "open-source" }}
-              className="sub-btn sub-btn-ghost"
-            >
+            <Link to="/contact" search={{ product: "runi" }} className="sub-btn sub-btn-ghost">
               Request a demo
             </Link>
           </div>
@@ -312,6 +309,7 @@ function Libraries() {
             </a>
           </div>
         </section>
+        <LibraryCatalog />
       </SubPage>
     </div>
   );

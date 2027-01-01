@@ -1,5 +1,16 @@
 import { Check } from "lucide-react";
-import { ACCURACY, METHOD, QUALITY, SPEED, STAMPEDE, THIN } from "@/data/library-metrics";
+import {
+  ACCURACY,
+  METHOD,
+  QUALITY,
+  RUST_FILES,
+  RUST_GAINS,
+  RUST_MEMORY,
+  RUST_METHOD,
+  SPEED,
+  STAMPEDE,
+  THIN,
+} from "@/data/library-metrics";
 
 /**
  * The open-source libraries, measured.
@@ -200,6 +211,105 @@ export function LibraryMetrics() {
               </p>
             </div>
           </aside>
+        </div>
+
+        {/*
+         * THE RUST HALF.
+         *
+         * Everything above raced the Go packages against the Python libraries people would
+         * otherwise use. This does not race anything: it is what runi-barn itself does, so it is
+         * kept visibly apart rather than folded into the tables above, where it would read as
+         * another win over somebody.
+         */}
+        <div className="mt-16 pt-12 border-t border-hair">
+          <p className="font-mono text-xs uppercase tracking-widest text-amber-bright">
+            The Rust crates
+          </p>
+          <h3 className="mt-2 font-display font-bold text-xl sm:text-2xl text-ink">
+            What the storage layer does, in microseconds
+          </h3>
+          <p className="mt-3 text-sm text-ink-muted max-w-[72ch]">
+            These are runi-barn&apos;s own timings rather than a race against another library.
+            Nothing here is compared to anybody; it is simply what an append-only versioned table
+            costs to read and write, once in memory and once on files.
+          </p>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {[
+              { rows: RUST_MEMORY, title: "Kept in memory" },
+              { rows: RUST_FILES, title: "Kept on files" },
+            ].map((g) => (
+              <div key={g.title} className="rounded-2xl border border-hair bg-ground p-5">
+                <h4 className="font-display font-bold text-sm text-ink">{g.title}</h4>
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <caption className="sr-only">
+                      runi-barn latency and throughput, {g.title.toLowerCase()}
+                    </caption>
+                    <thead>
+                      <tr className="text-ink-muted text-left">
+                        <th scope="col" className="font-medium pb-2 pr-3">
+                          Operation
+                        </th>
+                        <th scope="col" className="font-medium pb-2 pr-3 whitespace-nowrap">
+                          Typical
+                        </th>
+                        <th scope="col" className="font-medium pb-2 pr-3 whitespace-nowrap">
+                          Worst in 100
+                        </th>
+                        <th scope="col" className="font-medium pb-2 whitespace-nowrap">
+                          Per second
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {g.rows.map((r) => (
+                        <tr key={r.operation} className="border-t border-hair/60">
+                          <td className="py-2 pr-3 text-ink">{r.operation}</td>
+                          <td className="py-2 pr-3 font-mono text-ink-muted whitespace-nowrap">
+                            {r.p50}
+                          </td>
+                          <td className="py-2 pr-3 font-mono text-ink-muted whitespace-nowrap">
+                            {r.p99}
+                          </td>
+                          <td className="py-2 font-mono text-amber-bright whitespace-nowrap">
+                            {r.throughput}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+            <div className="lg:col-span-2 rounded-2xl border border-hair bg-ground p-5">
+              <h4 className="font-display font-bold text-sm text-ink">
+                What one month of work moved
+              </h4>
+              <p className="mt-1.5 text-xs text-ink-muted">
+                The same harness on the same machine, before and after the read-path and commit-path
+                work of December 2026.
+              </p>
+              <ul className="mt-4 flex flex-col gap-2.5">
+                {RUST_GAINS.map((g) => (
+                  <li key={g.operation} className="flex items-baseline gap-3 text-xs">
+                    <span className="font-mono text-olive-bright w-16 shrink-0">{g.change}</span>
+                    <span className="text-ink">{g.operation}</span>
+                    <span className="ml-auto font-mono text-ink-muted whitespace-nowrap hidden sm:inline">
+                      {g.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-hair bg-ground p-5">
+              <h4 className="font-display font-bold text-sm text-ink">How it was measured</h4>
+              <p className="mt-2 text-xs text-ink-muted leading-relaxed">{RUST_METHOD}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
