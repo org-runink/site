@@ -1,0 +1,8 @@
+{
+  "assistant": {
+    "endpoint": "https://pulse.runink.org"
+  },
+  "contact": {
+    "endpoint": ""
+  }
+}

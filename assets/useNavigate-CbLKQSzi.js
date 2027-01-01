@@ -1,0 +1,1 @@
+import{N as e,ct as t,dt as n}from"./SiteChrome-CN4xFUxe.js";var r=n(t(),1);function i(t){let n=e();return r.useCallback(e=>n.navigate({...e,from:e.from??t?.from}),[t?.from,n])}export{i as t};

@@ -1,0 +1,1 @@
+import{L as e,n as t}from"./SiteChrome-CN4xFUxe.js";var n=e(),r=()=>(0,n.jsx)(t,{crumb:`Lore`,badge:`Knowledge`,badgeTone:`olive`,children:(0,n.jsx)(`section`,{className:`max-w-[1360px] mx-auto px-4 sm:px-6 py-20`,children:(0,n.jsx)(`h1`,{className:`font-display font-bold text-4xl text-ink`,children:`Not found`})})});export{r as notFoundComponent};
