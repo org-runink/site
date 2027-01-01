@@ -68,8 +68,25 @@ fi
 
 if [ "$want_docs" -eq 1 ]; then
   echo "publish: building docs/"
-  ( cd docs && npm run build >/dev/null )
+  # DOCS_BASE=/ for the same reason web gets SITE_BASE=/: docs.runink.org serves this at the
+  # domain root. Without it the build defaults to /docs/ (the project-path case) and every asset
+  # reference in the HTML points at /docs/assets/..., which 404s on the custom domain. The pages
+  # still render, which is what makes this so easy to miss: the HTML is correct and complete, only
+  # the stylesheet and the scripts are missing, so a status-code or grep check passes happily.
+  ( cd docs && DOCS_BASE=/ npm run build >/dev/null )
   [ -s docs/dist/client/index.html ] || { echo "publish: docs build produced no index.html" >&2; exit 1; }
+
+  # Prove the built HTML points at assets that exist in the build. A base mismatch leaves a site
+  # that serves 200 on every page and is completely unstyled, so check the reference resolves
+  # rather than trusting the build.
+  ref=$(grep -ao '/[a-z/]*assets/[A-Za-z0-9_-]*\.css' docs/dist/client/index.html | head -1)
+  [ -n "$ref" ] || { echo "publish: docs index.html references no stylesheet at all" >&2; exit 1; }
+  [ -f "docs/dist/client${ref}" ] || {
+    echo "publish: docs index.html asks for ${ref}, which this build does not contain." >&2
+    echo "publish: that is a base mismatch -- the pages would serve 200 and render unstyled." >&2
+    exit 1
+  }
+  echo "publish: docs assets resolve (${ref})"
 
   # The assistant's endpoint and site key are NOT in this repo. The docs app reads
   # assistant.json at runtime (src/lib/docs/ask-client.ts, loadAskConfig), so the value is
