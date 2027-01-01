@@ -323,20 +323,28 @@ the four token checks, `check-dead-states.mjs`, and
 `packages/runink-ui/scripts/check-contrast.mjs` and `check-usage.mjs`.
 `check-whitepaper-mirrors.sh` went with them, and so did the whitepapers it compared.
 
-So **all thirteen rules are now read for, none are tooled.** That is a real loss and worth
+Three of them have since been rebuilt against `web/`, in `web/scripts/check-links.mjs`, which
+runs as the last step of `npm run build` and fails it: **links and fragments** (rule 8),
+**orphan pages** (rule 9, reported rather than fatal) and **one hostname** (rule 4, which was
+never tooled even under Hugo). It reads `dist/client`, so it sees what a reader's browser is
+given rather than what a route file says, and it also checks that every asset the HTML
+references exists in the build -- the check that would have caught docs.runink.org serving a
+404 stylesheet on every page for a day.
+
+So **ten of the thirteen rules are read for, three are tooled.** That is a real loss and worth
 stating rather than discovering: this document exists because unenforced rules were how a
 nav pointing at three non-existent pages, four dead header fragments, and four drifted
 whitepaper covers all got to within one hand-run command of shipping.
 
-If the gates are re-tooled against `web/`, these are the ones that earned their place,
-in the order they caught things:
+These were the ones that earned their place, in the order they caught things. The first,
+third and fourth are now `check-links.mjs`; the second is still only read for:
 
-1. **Links and fragments** (rule 8) — against `dist/client` after `npm run build`.
+1. ~~**Links and fragments** (rule 8)~~ — done, against `dist/client` after `npm run build`.
 2. **Plain language and banned words** (rule 3) — the floor is 45 Flesch on English body
-   copy, with the site chrome stripped before scoring.
-3. **Orphan pages** (rule 9) — every route reachable by an inbound link.
-4. **One hostname** — `runink.org`, never `runink.com` or `www.runink.org`. This half was
-   never tooled even under Hugo; grep for it.
+   copy, with the site chrome stripped before scoring. **Still untooled.**
+3. ~~**Orphan pages** (rule 9)~~ — done; a page with no inbound link is named, not fatal,
+   because a page can legitimately be reached only from outside the site.
+4. ~~**One hostname**~~ — done; `runink.org`, never `runink.com` or `www.runink.org`.
 
 Rules 1, 2, 4, 5, 6, 10, 11 and 12 never had a tool and still do not. They are read for.
 
