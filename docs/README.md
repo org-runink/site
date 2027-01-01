@@ -110,3 +110,19 @@ Google Analytics is loaded **only** after a reader accepts, and is never loaded 
 decline or send a Global Privacy Control signal — not loaded-and-disabled. Declining leaves the
 site setting no cookie. The assistant stores nothing either way. `src/lib/analytics.ts` and
 `src/lib/consent.ts` hold this; `/privacy` describes it to readers and must be kept true.
+
+## The assistant's config (assistant.json)
+
+The Ask panel reads `assistant.json` from the site root at runtime, not from a build-time
+variable. That file holds the relay endpoint and the docs site key, and it is **not in this
+repo** — `.gitignore` keeps it out, and `scripts/publish.sh` writes it into the built output at
+publish time from `~/.config/runink/assistant.json` (override with `ASSISTANT_JSON=<path>`).
+
+For local development, copy that file into `docs/public/assistant.json`; it is ignored, so it
+cannot be committed by accident. Without it the Ask panel renders as not configured.
+
+This is hygiene rather than secrecy. A docs chat open to anonymous readers has to hand its key to
+every visitor's browser, so whatever is in this file is readable at `/assistant.json` as soon as it
+is published. Keeping it out of git means it is not also indexed and permanent in a public
+history, and it can be changed without a commit. What bounds abuse is the rate limiting in
+docsagent and the relay, not this file.

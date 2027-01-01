@@ -8,3 +8,8 @@ web/dist
 # publishing pipeline"), content.zip is a 192-file archive of the deleted site.
 serve.env
 content.zip
+
+# The docs assistant's endpoint and site key. Written at publish time by
+# scripts/publish.sh from ~/.config/runink/assistant.json (or ASSISTANT_JSON), never committed:
+# site/CLAUDE.md says app URLs come from the publishing pipeline, not this repo.
+docs/public/assistant.json
