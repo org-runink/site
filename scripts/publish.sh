@@ -37,6 +37,7 @@ for a in "$@"; do
     --yes) go=1 ;;
     --web) want_docs=0 ;;
     --docs) want_web=0 ;;
+    --no-assistant) allow_no_assistant=1 ;;
     *) echo "publish: unknown argument $a" >&2; exit 2 ;;
   esac
 done
@@ -69,6 +70,31 @@ if [ "$want_docs" -eq 1 ]; then
   echo "publish: building docs/"
   ( cd docs && npm run build >/dev/null )
   [ -s docs/dist/client/index.html ] || { echo "publish: docs build produced no index.html" >&2; exit 1; }
+
+  # The assistant's endpoint and site key are NOT in this repo. The docs app reads
+  # assistant.json at runtime (src/lib/docs/ask-client.ts, loadAskConfig), so the value is
+  # written into the built output here, at publish time, from a file the operator keeps
+  # outside the tree. site/CLAUDE.md: app URLs come from the publishing pipeline.
+  #
+  # This is hygiene, not secrecy. A docs chat open to anonymous readers has to hand its key
+  # to every visitor's browser, so whatever goes in this file is readable at
+  # docs.runink.org/assistant.json the moment it is published. What it buys is that the value
+  # is not also in a public git history, indexed and permanent, and that it can be changed
+  # without a commit. What BOUNDS abuse is docsagent's rate limits and the relay's cooldown,
+  # not this file.
+  assistant_src="${ASSISTANT_JSON:-$HOME/.config/runink/assistant.json}"
+  if [ -s "$assistant_src" ]; then
+    cp "$assistant_src" docs/dist/client/assistant.json
+    echo "publish: docs assistant configured from $assistant_src"
+  else
+    # Refuse rather than quietly ship a docs site whose assistant is dead. Every page offers
+    # an Ask button; publishing without the config leaves all of them answering nothing.
+    echo "publish: no assistant config at $assistant_src" >&2
+    echo "publish: set ASSISTANT_JSON=<path>, or pass --no-assistant to publish without it." >&2
+    [ "$allow_no_assistant" -eq 1 ] || exit 1
+    echo "publish: WARNING publishing docs with no assistant; the Ask panel will be inert."
+  fi
+
   echo "publish: docs/ built, $(find docs/dist/client -type f | wc -l | tr -d ' ') files"
 fi
 
