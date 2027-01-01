@@ -451,20 +451,27 @@ export function PulseLanding() {
               outcome fee.
             </p>
             <div className="td-grid2 pl-prices">
+              {/*
+                The two plans we sell, under their current names. This page used to show a Lite
+                tier beside a Dedicated one; the free trial took Lite's place, so that card was
+                quoting a price for something a buyer could no longer be sold. Keep these in step
+                with web/src/data/product-pricing.ts, which carries the same two plans.
+              */}
               <article className="td-card">
-                <h3>PULSE Lite</h3>
-                <p className="pl-price">
-                  $55 <small>a seat a month, yearly</small>
-                </p>
-                <p className="pl-price">
-                  $65 <small>a seat a month, month to month</small>
-                </p>
-              </article>
-              <article className="td-card">
-                <h3>PULSE Dedicated</h3>
+                <h3>PULSE Cloud</h3>
                 <p className="pl-price">
                   $109 <small>a seat a month</small>
                 </p>
+                <p className="td-small">
+                  Runs in your own cloud, on your own compute. Support and updates are in the seat.
+                </p>
+              </article>
+              <article className="td-card">
+                <h3>PULSE On-Premises</h3>
+                <p className="pl-price">
+                  A quote <small>priced for your estate</small>
+                </p>
+                <p className="td-small">Onboarding is included.</p>
               </article>
             </div>
             <p className="td-small">
