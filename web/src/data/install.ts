@@ -39,10 +39,15 @@ export const PRODUCT_INSTALL: Partial<Record<RoomId, ProductInstall>> = {
     title: "Run BARN on your own machine",
     intro:
       "A single-node BARN with a read-only SQL endpoint and a sample table, in one line. It installs under your home directory and needs no administrator rights.",
+    /*
+     * What install.sh actually checks, not what it would be nice to need. `gpg` belongs on this
+     * list: the script verifies SHA256SUMS against a pinned key fingerprint, and a signature IS
+     * published, so a machine without gpg is refused rather than falling back to the plain sums.
+     */
     requirements: [
-      "Linux on x86_64",
-      "`curl` or `wget`, plus `tar` and `sha256sum`",
-      "No `sudo`: everything lands in your home directory",
+      "Linux on x86_64 — aarch64 is not built yet",
+      "`curl` or `wget`, plus `tar`, `sha256sum` and `gpg`",
+      "No `sudo`: everything lands in `~/.local/bin`, and it refuses to run as root",
     ],
     steps: [
       {
@@ -132,11 +137,18 @@ func main() {
     title: "Install Runink River",
     intro:
       "River is a workstation that lives on a USB stick. Boot it, use it, and install it from there when you are ready. The image carries the whole system, so nothing is downloaded while it installs.",
+    /*
+     * These are the installer's own minimums, from river's
+     * crates/river-guide/bundles/river/10-before-you-begin.md. They are not advisory: the install
+     * plan measures the machine and REFUSES one below them, so understating any of these here
+     * sends somebody to a download that cannot install. This page previously said 8 GB and two
+     * cores, which are both below the floor.
+     */
     requirements: [
-      "UEFI firmware",
-      "An x86-64-v3 processor (AVX2, FMA, F16C) with at least two physical cores",
-      "At least 8 GB of memory",
-      "A whole disk of at least 64 GiB",
+      "UEFI firmware — legacy BIOS boot is not supported",
+      "An x86-64-v3 processor (AVX2, FMA, F16C, BMI1/2, MOVBE) with at least 4 physical cores",
+      "At least 16 GB of memory — the models a node serves can raise that, and the install plan says by how much",
+      "A whole disk of at least 64 GiB, and about 200 GiB usable in the pool",
     ],
     steps: [
       {

@@ -61,6 +61,13 @@ export const SPEED: Benchmark[] = [
     factor: "19.6×",
   },
   {
+    operation: "ARIMAX fit, n=500",
+    runi: "1.17 ms",
+    other: "14.78 ms",
+    otherLib: "statsmodels",
+    factor: "12.6×",
+  },
+  {
     operation: "ARIMAX fit, n=2,000",
     runi: "3.34 ms",
     other: "49.93 ms",
@@ -141,7 +148,7 @@ export const THIN: Benchmark[] = [
 ];
 
 export const METHOD =
-  "Measured October 2026 on one machine, an ASUS Ascent GX10 (NVIDIA GB10) with 20 cores, aarch64, Linux 6.17, running Go 1.27.2 and Python 3.12.3, on the same generated data in the same session. Everything ran on CPU; medians of repeated runs, warm-up discarded. The data is generated, never captured. Absolute figures belong to that machine; the ratios are the portable part, and even those move with your data.";
+  "Measured October 2026 on one machine, an ASUS Ascent GX10 (NVIDIA GB10) with 20 cores and 119 GB, aarch64, Linux 6.17, running Go 1.27.2 and Python 3.12.3, on the same generated data in the same session. Everything ran on CPU; medians of repeated runs, warm-up discarded. The data is generated, never captured. Absolute figures belong to that machine; the ratios are the portable part, and even those move with your data.";
 
 /**
  * Speed means nothing if the answer is worse, so the ARIMAX benchmark checks
